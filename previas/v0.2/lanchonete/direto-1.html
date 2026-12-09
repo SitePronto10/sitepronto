@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, cardápio, entrega e fotos.
+     Preços em número (19 = R$ 19,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Toninho Lanches",
+    apelido: "Toninho",                 // usado nas mensagens do WhatsApp
+    tipo: "lanchonete",
+    schema: "FastFoodRestaurant",       // tipo do Google: FastFoodRestaurant, Restaurant, Bakery...
+    resumo: "Hambúrguer na chapa na Rua das Margaridas, 186, Vila Carandá. Salão e entrega.",
+    endereco: "Rua das Margaridas, 186",
+    bairro: "Vila Carandá",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000070",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0070",        // como aparece na tela
+    instagram: "@toninholanches",
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, cartão de débito e crédito, vale-refeição e dinheiro. Na entrega, o motoboy leva a maquininha."
+  },
+  tema: {
+    cores: {
+      mostarda: "#e2a82a", "mostarda-2": "#d39a1c", ink: "#1c1a17",
+      quadro: "#22211e", "quadro-2": "#2d2b27", letra: "#f3f2f0", "letra-2": "#d3d0c8",
+      moldura: "#6e4f30", papel: "#ecebe8", "papel-2": "#e2dfd6"
+    },
+    fontes: { texto: "Bricolage Grotesque:400;600" }
+  },
+  horarios: {
+    principal: { rotulo: "Salão", dias: { 0: [[17, 23.5]], 2: [[18, 23]], 3: [[18, 23]], 4: [[18, 23]], 5: [[18, 23]], 6: [[17, 23.5]] } },
+    entrega: { rotulo: "Entrega", dias: { 0: [[18, 22.5]], 2: [[18, 22.5]], 3: [[18, 22.5]], 4: [[18, 22.5]], 5: [[18, 22.5]], 6: [[18, 22.5]] }, obs: "Último pedido às 22h15" }
+  },
+  links: { ifood: "#", food99: "#" },   // deixe "" para esconder o botão
+  wa: {
+    pedido: "Olá, Toninho, quero fazer um pedido",
+    montar: "Olá, Toninho, quero montar um lanche"
+  },
+  destaques: [                          // preços que aparecem na primeira tela
+    { nome: "X-Burger", preco: 19 },
+    { nome: "X-Bacon", preco: 26 },
+    { nome: "X-Tudo", preco: 32 },
+    { nome: "Entrega, a partir de", preco: 4 }
+  ],
+  textos: {
+    cardapioNota: "Pão de hambúrguer, carne de 120 g feita na chapa e maionese da casa em todos os lanches. Preço de balcão e de entrega é o mesmo.",
+    monteTitulo: "Monte o seu",
+    monteTexto: "Escolha pão, carne, queijo e o que vai dentro. A conta aparece embaixo e o pedido segue pronto para o WhatsApp do Toninho.",
+    monteItem: "Seu lanche"
+  },
+  cardapio: [
+    { categoria: "Lanches", itens: [
+      { nome: "X-Burger", desc: "Carne, queijo prato e maionese da casa", preco: 19 },
+      { nome: "X-Salada", desc: "O X-Burger com alface e tomate", preco: 22 },
+      { nome: "X-Egg", desc: "O X-Salada com ovo na chapa", preco: 23 },
+      { nome: "X-Calabresa", desc: "Calabresa acebolada, queijo e salada", preco: 25 },
+      { nome: "X-Bacon", desc: "Bacon em tira, queijo e salada", preco: 26 },
+      { nome: "X-Frango", desc: "Filé de frango na chapa no lugar da carne", preco: 24 },
+      { nome: "X-Vegetal", desc: "Hambúrguer de grão-de-bico, queijo e salada", preco: 24 },
+      { nome: "X-Tudo", desc: "Duas carnes, bacon, ovo, presunto, queijo e salada", preco: 32 }
+    ]},
+    { categoria: "Para acompanhar", foto: "batata", itens: [
+      { nome: "Batata frita pequena", desc: "Serve uma pessoa", preco: 12 },
+      { nome: "Batata frita grande", desc: "Serve duas ou três", preco: 20 },
+      { nome: "Batata com cheddar e bacon", desc: "Porção grande coberta", preco: 26 },
+      { nome: "Anéis de cebola", desc: "Empanados na hora, 12 unidades", preco: 18 },
+      { nome: "Maionese da casa extra", desc: "Pote de 50 ml", preco: 3 }
+    ]},
+    { categoria: "Para beber", itens: [
+      { nome: "Refrigerante lata", desc: "350 ml", preco: 6 },
+      { nome: "Refrigerante 2 litros", desc: "Para a mesa ou para a entrega", preco: 14 },
+      { nome: "Suco natural", desc: "Laranja, limão ou maracujá, 300 ml", preco: 9 },
+      { nome: "Mate gelado", desc: "Copo de 400 ml", preco: 7 },
+      { nome: "Água", desc: "Com ou sem gás", preco: 4 }
+    ]},
+    { categoria: "Sobremesa", foto: "sobremesa", itens: [
+      { nome: "Milk-shake", desc: "Chocolate, morango ou baunilha, 400 ml", preco: 16 },
+      { nome: "Pudim de leite", desc: "Fatia", preco: 9 },
+      { nome: "Brownie", desc: "Com ou sem sorvete (+R$ 4)", preco: 10 }
+    ]}
+  ],
+  combos: {
+    titulo: "Combos", foto: "combo",
+    itens: [
+      { nome: "Combo X-Burger", desc: "X-Burger, batata pequena e refrigerante lata", preco: 33 },
+      { nome: "Combo X-Bacon", desc: "X-Bacon, batata pequena e refrigerante lata", preco: 40 },
+      { nome: "Combo da família", desc: "Quatro X-Salada, batata grande e refrigerante 2 litros", preco: 112 }
+    ]
+  },
+  // "Monte o seu": cada grupo é uma escolha. tipo "um" = escolhe uma opção; "varios" = marca quantas quiser.
+  // Em grupo com base: true, o preço da opção é o preço do item (não um adicional).
+  monte: [
+    { grupo: "Pão", tipo: "um", opcoes: [
+      { nome: "Tradicional", valor: "Pão tradicional", preco: 0, padrao: true },
+      { nome: "Australiano", valor: "Pão australiano", preco: 2 },
+      { nome: "Brioche", valor: "Pão brioche", preco: 3 } ]},
+    { grupo: "Carne de 120 g", tipo: "um", base: true, opcoes: [
+      { nome: "Uma carne", valor: "1 carne", preco: 19, padrao: true },
+      { nome: "Duas carnes", valor: "2 carnes", preco: 27 },
+      { nome: "Três carnes", valor: "3 carnes", preco: 34 } ]},
+    { grupo: "Queijo", tipo: "um", opcoes: [
+      { nome: "Prato", valor: "queijo prato", preco: 0, padrao: true },
+      { nome: "Cheddar", valor: "cheddar", preco: 2 },
+      { nome: "Sem queijo", valor: "sem queijo", preco: 0 } ]},
+    { grupo: "Dentro", tipo: "varios", opcoes: [
+      { nome: "Bacon", valor: "bacon", preco: 6 },
+      { nome: "Ovo na chapa", valor: "ovo", preco: 3 },
+      { nome: "Alface e tomate", valor: "salada", preco: 3 },
+      { nome: "Cebola na chapa", valor: "cebola na chapa", preco: 3 },
+      { nome: "Calabresa", valor: "calabresa", preco: 5 } ]},
+    { grupo: "Molho", tipo: "um", opcoes: [
+      { nome: "Maionese da casa", valor: "maionese da casa", preco: 0, padrao: true },
+      { nome: "Barbecue", valor: "barbecue", preco: 0 },
+      { nome: "Sem molho", valor: "sem molho", preco: 0 } ]},
+    { grupo: "Virar combo", tipo: "varios", combo: true, opcoes: [
+      { nome: "Batata pequena e lata", valor: "batata pequena e refrigerante lata", preco: 14 } ]}
+  ],
+  entrega: {
+    titulo: "Taxa de entrega por bairro",
+    bairros: [
+      { nome: "Vila Carandá", tempo: "25–35 min", taxa: 4 },
+      { nome: "Vila Sabiá", tempo: "30–40 min", taxa: 5 },
+      { nome: "Jardim Paineiras", tempo: "30–40 min", taxa: 6 },
+      { nome: "Parque Jequitibá", tempo: "35–45 min", taxa: 7 },
+      { nome: "Conjunto Bem-te-vi", tempo: "40–50 min", taxa: 8 },
+      { nome: "Alto do Sabiá", tempo: "40–55 min", taxa: 9 }
+    ],
+    obs: "Fora desses bairros, chame no WhatsApp antes de pedir. Pedido acima de R$ 80 na Vila Carandá não paga entrega."
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Smash_burger_-_Cambridge%2C_MA.jpg/960px-Smash_burger_-_Cambridge%2C_MA.jpg", alt: "Hambúrguer prensado com queijo derretido, visto de cima", legenda: "Foto ilustrativa de um hambúrguer na chapa", credito: "“Smash burger - Cambridge, MA”, Daderot, CC0" },
+    batata: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/French_fries_box.jpg/960px-French_fries_box.jpg", alt: "Batata frita ondulada em close", legenda: "Foto ilustrativa", credito: "“French fries box”, Benreis, CC BY-SA 4.0" },
+    sobremesa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Chocolate_Milkshake_%28Rudford%27s_Restaurant%29.jpg/960px-Chocolate_Milkshake_%28Rudford%27s_Restaurant%29.jpg", alt: "Milk-shake de chocolate com chantili num copo alto", legenda: "Foto ilustrativa", credito: "“Chocolate Milkshake (Rudford's Restaurant)”, Visitor7, CC BY-SA 3.0" },
+    combo: { src: "https://upload.wikimedia.org/wikipedia/commons/a/a6/Onion_rings_with_ketchup.jpg", alt: "Anéis de cebola empanados ao lado de ketchup", legenda: "Foto ilustrativa", credito: "“Onion rings with ketchup”, jeffreyw, CC BY 2.0" },
+    rodape: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Fresh_burger_buns_%286211726607%29.jpg/500px-Fresh_burger_buns_%286211726607%29.jpg", alt: "Pães de hambúrguer num prato", credito: "“Fresh burger buns”, jeffreyw, CC BY 2.0" }
+  },
+  aviso: "Exemplo fictício: negócio, endereço, bairros, telefone e preços são de exemplo. Os links de iFood e 99Food são de exemplo."
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --mostarda:#e2a82a;--mostarda-2:#d39a1c;--ink:#1c1a17;
+  --quadro:#22211e;--quadro-2:#2d2b27;--letra:#f3f2f0;--letra-2:#d3d0c8;
+  --moldura:#6e4f30;--papel:#ecebe8;--papel-2:#e2dfd6;
+  --s-disp:clamp(3rem,1.4rem + 6.4vw,6.75rem);
+  --s-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --s-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --s-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --s-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --m:clamp(16px,2.4vw,32px);
+  --f:var(--fonte-texto,"Bricolage Grotesque",system-ui,sans-serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mostarda);color:var(--ink);font:400 var(--s-body)/1.5 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:.92;text-wrap:balance}
+p{text-wrap:pretty;max-width:58ch}
+.preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--mostarda);color:var(--ink);font:600 var(--s-lead)/1 var(--f);letter-spacing:-.01em;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#efbd4b}
+.btn:active{transform:scale(.97)}
+.btn.escuro{background:var(--ink);color:var(--letra)}
+.btn.escuro:hover{background:#3a3631}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* topo no campo mostarda */
+.topo{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:0 var(--m);max-width:1240px;margin:0 auto}
+.topo .marca{font-weight:600;font-size:var(--s-lead);letter-spacing:-.03em;text-decoration:none}
+.topo nav{display:flex;gap:24px;font-size:var(--s-small)}
+.topo nav a{text-decoration:none;padding:12px 0}
+.topo nav a:hover{text-decoration:underline}
+
+/* o painel de letrinhas: moldura de madeira + feltro preto */
+.painel{max-width:1240px;margin:8px auto 0;padding:0 var(--m)}
+.moldura{background:var(--moldura);padding:14px}
+.feltro{background:var(--quadro);color:var(--letra)}
+.abre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding:56px 56px 64px;min-height:calc(100svh - 112px)}
+.abre .texto{display:flex;flex-direction:column;gap:24px;min-width:0}
+.abre h1{font-size:var(--s-disp)}
+.abre .apoio{font-size:var(--s-lead);line-height:1.3;max-width:30ch}
+.linhas{list-style:none;display:grid;gap:6px;font-size:var(--s-lead);max-width:26em}
+.linhas li{display:flex;justify-content:space-between;gap:16px;min-width:0}
+.linhas li span:first-child{min-width:0}
+.status{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--s-body)}
+.status b{font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:4px}
+.acoes .outros{font-size:var(--s-small);color:var(--letra-2)}
+.acoes .outros a{color:var(--letra);padding:12px 2px}
+.abre figure{min-width:0;display:flex;flex-direction:column}
+.abre figure img{width:100%;flex:1;min-height:0;height:100%;object-fit:cover}
+figcaption{font-size:var(--s-small);color:var(--letra-2);margin-top:8px}
+
+/* cardápio, no mesmo feltro */
+.cardapio{padding:24px 56px 80px}
+.cardapio>h2{font-size:var(--s-head);margin-top:56px}
+.cardapio>.nota{margin-top:12px;color:var(--letra-2);max-width:56ch}
+.colunas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px;margin-top:48px}
+.grupo{min-width:0}
+.grupo h3{font-size:var(--s-lead);letter-spacing:-.02em;margin-bottom:12px}
+.grupo ul{list-style:none}
+.grupo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:9px 0}
+.grupo li .nome{font-weight:600}
+.grupo li small{grid-column:1;font-size:var(--s-small);color:var(--letra-2);line-height:1.4}
+.grupo li .preco{grid-column:2;grid-row:1}
+.grupo figure{margin-top:20px}
+.grupo figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.combos{grid-column:1/-1;background:var(--quadro-2);padding:36px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.combos h3{grid-column:1/-1}
+.combos figure{margin:0}
+
+/* monte o seu */
+.monte{background:var(--papel);margin-top:160px;padding:120px var(--m)}
+.monte-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}
+.monte h2{font-size:var(--s-head)}
+.monte .lado{align-self:start;position:sticky;top:32px}
+.monte .lado p{margin-top:20px;max-width:34ch}
+.monte form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;min-width:0}
+fieldset{border:0;min-width:0}
+legend{font-weight:600;font-size:var(--s-lead);letter-spacing:-.02em;margin-bottom:10px}
+.op{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;margin:0 -14px;cursor:pointer;transition:background-color .15s ease-out}
+.op:hover{background:var(--papel-2)}
+.op input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.op span{flex:1;min-width:0}
+.op em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.conta{grid-column:1/-1;background:var(--ink);color:var(--letra);padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.conta p{font-size:var(--s-lead);line-height:1.3;min-width:0}
+.conta #resumo{font-size:var(--s-body);color:var(--letra-2);flex-basis:100%}
+.conta .total{font-weight:600}
+
+/* entrega: cupom recortado */
+.entrega{padding:160px var(--m)}
+.cupom{max-width:1240px;margin:0 auto;background:var(--papel);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);position:relative}
+.cupom::before,.cupom::after{content:"";position:absolute;left:41.6%;width:36px;height:36px;border-radius:50%;background:var(--mostarda);transform:translateX(-50%)}
+.cupom::before{top:-18px}.cupom::after{bottom:-18px}
+.cupom .esq{padding:56px 48px;background:var(--papel-2)}
+.cupom .dir{padding:56px 48px;min-width:0}
+.cupom h2{font-size:var(--s-head)}
+.horas{margin-top:28px;display:grid;gap:18px}
+.horas h3{font-size:var(--s-lead);letter-spacing:-.02em;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:600;font-size:var(--s-lead);letter-spacing:-.02em;margin-bottom:12px}
+th,td{text-align:left;padding:12px 8px 12px 0;border-bottom:1px solid #cbc2ae;vertical-align:top}
+th{font-weight:600}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+.cupom .obs{margin-top:20px}
+
+/* verso */
+.verso{background:var(--ink);color:var(--letra);padding:120px var(--m) 48px}
+.verso-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 64px}
+.verso .nome{font-size:var(--s-disp);font-weight:600;letter-spacing:-.045em;line-height:.9;grid-column:1/-1}
+.verso ul{list-style:none;display:grid;gap:10px}
+.verso ul a{text-decoration:none;display:inline-block;padding:4px 0}
+.verso ul a:hover{text-decoration:underline}
+.verso h2{font-size:var(--s-lead);letter-spacing:-.02em;margin-bottom:12px}
+.selo{display:flex;gap:20px;align-items:flex-start}
+.selo img{width:120px;aspect-ratio:3/4;object-fit:cover;flex:none}
+.creditos{grid-column:1/-1;font-size:var(--s-small);color:var(--letra-2)}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:60ch;margin-top:8px}
+.creditos a{color:var(--letra)}
+
+/* barra fixa no celular, só depois da primeira tela */
+.fixo{display:none}
+
+@media (max-width:900px){
+  .topo nav a:not(.sempre){display:none}
+  .abre{grid-template-columns:minmax(0,1fr);padding:32px 24px 40px;gap:28px;min-height:0}
+  .abre .texto{display:contents}
+  .abre h1{order:1}.abre .apoio{order:2}.linhas{order:3}.status{order:4}.acoes{order:5}.abre figure{order:6}
+  .abre figure img{aspect-ratio:4/3;flex:none;height:auto}
+  .cardapio{padding:8px 24px 56px}
+  .colunas{grid-template-columns:minmax(0,1fr);gap:48px}
+  .combos{grid-template-columns:minmax(0,1fr);padding:28px 20px;margin:0 -10px}
+  .monte{margin-top:96px;padding:80px var(--m)}
+  .monte-in{grid-template-columns:minmax(0,1fr);gap:32px}
+  .monte .lado{position:static}
+  .monte form{grid-template-columns:minmax(0,1fr)}
+  .entrega{padding:96px var(--m)}
+  .cupom{grid-template-columns:minmax(0,1fr)}
+  .cupom::before,.cupom::after{display:none}
+  .cupom .esq,.cupom .dir{padding:36px 22px}
+  .verso{padding:80px var(--m) 112px}
+  .verso-in{grid-template-columns:minmax(0,1fr)}
+  .fixo{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px;background:var(--ink);transform:translateY(110%);transition:transform .25s ease-out}
+  .js .fixo{display:block}
+  .fixo.on{transform:none}
+  .fixo .btn{width:100%}
+}
+@media (max-width:420px){.moldura{padding:8px}.painel{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#" data-texto="negocio.nome"></a>
+  <nav aria-label="Seções"><a href="#cardapio" class="sempre">Cardápio</a><a href="#monte" data-se="monte">Monte o seu</a><a href="#entrega">Entrega</a><a href="#endereco">Endereço</a></nav>
+</header>
+<main>
+<div class="painel">
+ <div class="moldura">
+  <div class="feltro">
+   <section class="abre" data-attr="aria-label:negocio.nome">
+    <div class="texto">
+      <h1 data-texto="negocio.nome"></h1>
+      <p class="apoio" data-texto="negocio.resumo"></p>
+      <ul class="linhas" aria-label="Preços principais" data-lista="destaques">
+        <template><li><span data-texto=".nome"></span><span class="preco" data-preco=".preco"></span></li></template>
+      </ul>
+      <p class="status"><span><span data-texto="horarios.principal.rotulo"></span>: <b data-status="horarios.principal"></b></span><span data-se="horarios.entrega"><span data-texto="horarios.entrega.rotulo"></span>: <b data-status="horarios.entrega"></b></span></p>
+      <div class="acoes">
+        <a class="btn" data-wa="wa.pedido">Pedir no WhatsApp</a>
+        <p class="outros" data-se="links.ifood">ou no <a data-attr="href:links.ifood">iFood</a><span data-se="links.food99"> e no <a data-attr="href:links.food99">99Food</a></span></p>
+      </div>
+    </div>
+    <figure data-se="fotos.capa">
+      <img data-foto="capa" width="960" height="960">
+      <figcaption data-texto="fotos.capa.legenda"></figcaption>
+    </figure>
+   </section>
+
+   <section class="cardapio" id="cardapio" aria-labelledby="t-cardapio">
+    <h2 id="t-cardapio">Cardápio</h2>
+    <p class="nota" data-texto="textos.cardapioNota"></p>
+    <div class="colunas" data-lista="cardapio">
+      <template>
+      <div class="grupo" data-sobe>
+        <h3 data-texto=".categoria"></h3>
+        <ul data-lista=".itens">
+          <template><li><span class="nome" data-texto=".nome"></span><span class="preco" data-preco=".preco"></span><small data-texto=".desc"></small></li></template>
+        </ul>
+        <figure data-se=".foto">
+          <img data-foto=".foto" width="960" height="680" loading="lazy">
+          <figcaption>Foto ilustrativa</figcaption>
+        </figure>
+      </div>
+      </template>
+      <div class="grupo combos" data-sobe data-fixo data-se="combos.itens">
+        <h3 data-texto="combos.titulo"></h3>
+        <ul data-lista="combos.itens">
+          <template><li><span class="nome" data-texto=".nome"></span><span class="preco" data-preco=".preco"></span><small data-texto=".desc"></small></li></template>
+        </ul>
+        <figure data-se="combos.foto">
+          <img data-foto="combos.foto" width="1600" height="1063" loading="lazy">
+          <figcaption>Foto ilustrativa</figcaption>
+        </figure>
+      </div>
+    </div>
+   </section>
+  </div>
+ </div>
+</div>
+
+<section class="monte" id="monte" aria-labelledby="t-monte" data-se="monte">
+  <div class="monte-in">
+    <div class="lado" data-sobe>
+      <h2 id="t-monte" data-texto="textos.monteTitulo"></h2>
+      <p data-texto="textos.monteTexto"></p>
+    </div>
+    <form id="montador" onsubmit="return false">
+      <div class="conta" aria-live="polite">
+        <p><span data-texto="textos.monteItem"></span>: <span class="total preco" id="total"></span></p>
+        <a class="btn" id="enviar" data-wa="wa.montar">Pedir este no WhatsApp</a>
+        <p id="resumo"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="entrega" id="entrega" aria-labelledby="t-entrega">
+  <div class="cupom" data-sobe>
+    <div class="esq">
+      <h2 id="t-entrega">Horários</h2>
+      <div class="horas">
+        <div><h3 data-texto="horarios.principal.rotulo"></h3><p data-horario="horarios.principal"></p></div>
+        <div data-se="horarios.entrega"><h3 data-texto="horarios.entrega.rotulo"></h3><p><span data-horario="horarios.entrega"></span><span data-se="horarios.entrega.obs"><br><span data-texto="horarios.entrega.obs"></span></span></p></div>
+      </div>
+    </div>
+    <div class="dir" data-se="entrega.bairros">
+      <table>
+        <caption data-texto="entrega.titulo"></caption>
+        <thead><tr><th scope="col">Bairro</th><th scope="col">Chega em</th><th scope="col">Taxa</th></tr></thead>
+        <tbody data-lista="entrega.bairros">
+          <template><tr><td data-texto=".nome"></td><td data-texto=".tempo"></td><td data-preco=".taxa"></td></tr></template>
+        </tbody>
+      </table>
+      <p class="obs" data-texto="entrega.obs"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="verso" id="endereco">
+  <div class="verso-in">
+    <p class="nome" data-texto="negocio.nome"></p>
+    <div>
+      <h2>Onde fica</h2>
+      <ul>
+        <li><a data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></a></li>
+        <li><a data-wa="">WhatsApp <span data-texto="negocio.telefone"></span></a></li>
+        <li><a data-tel>Ligar para o balcão</a></li>
+        <li data-se="negocio.instagram"><a data-attr="href:negocio.linkInstagram">Instagram <span data-texto="negocio.instagram"></span></a></li>
+        <li><a data-attr="href:negocio.linkMapa">Como chegar</a></li>
+      </ul>
+    </div>
+    <div class="selo">
+      <img data-foto="rodape" width="500" height="343" loading="lazy">
+      <div>
+        <h2>Pagamento</h2>
+        <p data-texto="negocio.pagamento"></p>
+      </div>
+    </div>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+</footer>
+<div class="fixo" id="fixo"><a class="btn" data-wa="wa.pedido">Pedir no WhatsApp</a></div>
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+// "Monte o seu": monta o formulário a partir de SITE.monte e calcula a conta.
+(function(){
+  var M=SITE.monte, f=document.getElementById('montador');
+  if(M&&M.length){
+    var conta=f.querySelector('.conta'), brl=MOTOR.brl;
+    M.forEach(function(g,gi){
+      var fs=document.createElement('fieldset'),lg=document.createElement('legend');
+      lg.textContent=g.grupo;fs.appendChild(lg);
+      g.opcoes.forEach(function(o,oi){
+        var l=document.createElement('label');l.className='op';
+        var i=document.createElement('input');i.type=g.tipo==='um'?'radio':'checkbox';i.name='g'+gi;i.value=oi;
+        if(o.padrao||(g.tipo==='um'&&oi===0&&!g.opcoes.some(function(x){return x.padrao})))i.checked=true;
+        var s=document.createElement('span');s.textContent=o.nome;
+        var e=document.createElement('em');e.textContent=g.base?brl(o.preco,true):(o.preco?'+'+brl(o.preco,true):(g.tipo==='um'&&oi===0?'incluso':'R$ 0'));
+        l.appendChild(i);l.appendChild(s);l.appendChild(e);fs.appendChild(l);
+      });
+      f.insertBefore(fs,conta);
+    });
+    function calc(){
+      var t=0,partes=[],combo=[];
+      M.forEach(function(g,gi){
+        var vals=[].map.call(f.querySelectorAll('input[name="g'+gi+'"]:checked'),function(i){var o=g.opcoes[+i.value];t+=o.preco;return o.valor||o.nome});
+        if(!vals.length)return;
+        if(g.combo)combo=combo.concat(vals);else if(g.tipo==='varios')partes.push('com '+vals.join(', '));else partes.push(vals.join(', '));
+      });
+      var linha=partes.join(', ');
+      document.getElementById('total').textContent=brl(t);
+      document.getElementById('resumo').textContent=linha+(combo.length?'. Combo com '+combo.join(', '):'');
+      var msg=(SITE.wa.montar||SITE.wa.pedido)+':\n'+linha+(combo.length?'\nCombo com '+combo.join(', '):'')+'\nTotal: '+brl(t)+'\nEntrega ou retirada: ';
+      document.getElementById('enviar').href=MOTOR.wa(msg);
+    }
+    f.addEventListener('change',calc);calc();
+  }
+  var fixo=document.getElementById('fixo'),abre=document.querySelector('.abre');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){fixo.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(abre)}
+})();
+</script>
+</body>
+</html>

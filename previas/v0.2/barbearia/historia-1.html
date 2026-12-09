@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, serviços, equipe, história e fotos.
+     Preços em número (50 = R$ 50,00). Horários em horas decimais
+     (18.5 = 18h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Barbearia Ponto Final",
+    apelido: "Ponto Final",             // aparece grande no rodapé
+    tipo: "barbearia",
+    schema: "HairSalon",                // tipo do Google: HairSalon, BeautySalon...
+    resumo: "Corte de cabelo e barba na Rua Coronel Taveira, 41, no Alto do Cambará. A mesma porta desde 1958, onde o bonde fazia a volta.",
+    endereco: "Rua Coronel Taveira, 41",
+    bairro: "Alto do Cambará",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000041",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0041",        // como aparece na tela
+    instagram: "@pontofinal.barbearia", // deixe "" para esconder
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, cartão de débito e crédito, dinheiro"
+  },
+  meta: {
+    titulo: "Barbearia Ponto Final · desde 1958 (prévia)",
+    descricao: "Barbearia na Rua Coronel Taveira, 41, Alto do Cambará, no ponto final do antigo bonde desde 1958. Corte a R$ 50. Agende pelo WhatsApp."
+  },
+  tema: {
+    // fundo azul-marinho, letra rosa; "paper" é o cartão da primeira tela
+    cores: {
+      bg: "#1a2039", surface: "#212846", ink: "#f9a3c0", muted: "#c896ab",
+      accent: "#f9a3c0", "accent-ink": "#1a2039", paper: "#f9a3c0", "paper-ink": "#1a2039"
+    },
+    fontes: { texto: "EB Garamond:400;500" },
+    reserva: { texto: "Georgia, serif" }  // fonte usada enquanto a do Google carrega
+  },
+  horarios: {
+    principal: { rotulo: "Barbearia", dias: { 2: [[9, 19]], 3: [[9, 19]], 4: [[9, 19]], 5: [[9, 19]], 6: [[8, 17]] } }
+  },
+  wa: {
+    pedido: "Olá, quero agendar um corte na Ponto Final. Qual horário tem livre?"   // botões "Agendar no WhatsApp"
+  },
+  // Serviços: o primeiro aparece na primeira tela ("Corte R$ 50, 40 minutos"). duracao em minutos.
+  servicos: [
+    { nome: "Corte", desc: "Tesoura ou máquina, com lavagem", preco: 50, duracao: 40 },
+    { nome: "Barba na navalha", desc: "Toalha quente, navalha e loção", preco: 40, duracao: 30 },
+    { nome: "Corte e barba", desc: "Os dois na mesma cadeira", preco: 80, duracao: 70 },
+    { nome: "Pezinho", desc: "Acabamento de nuca e costeleta entre um corte e outro", preco: 20, duracao: 15 },
+    { nome: "Corte infantil", desc: "Até 12 anos", preco: 40, duracao: 30 },
+    { nome: "Sobrancelha", desc: "Na navalha ou na pinça", preco: 15, duracao: 10 }
+  ],
+  // Plano mensal (opcional): entra no fim da tabela, em destaque. planos: [] esconde.
+  clube: {
+    titulo: "Clube do ponto", texto: "",
+    planos: [ { nome: "Clube do ponto", preco: 180, desc: "Quatro cortes no mês com o mesmo barbeiro, horário fixo na semana" } ]
+  },
+  // Equipe: desc é a linha que aparece embaixo do nome. dias: 0 = domingo ... 6 = sábado.
+  equipe: [
+    { nome: "Rafael Alves", papel: "barbeiro e dono", dias: [2, 3, 4, 5, 6], desc: "Corte social, degradê e barba. Terça a sábado." },
+    { nome: "Júlia Prado", papel: "barbeira", dias: [2, 3, 4, 5, 6], desc: "Corte, corte infantil e sobrancelha. Terça a sábado." },
+    { nome: "Benedito “Dito” Alves", papel: "barbeiro", dias: [5], desc: "Barba na navalha. Sextas, das 9h às 12h." }
+  ],
+  // Galeria arrastável (opcional): nomes de fotos de "fotos", na ordem. A página alterna os
+  // formatos sozinha (alta, par, larga, par, larga...). [] esconde a seção.
+  galeria: ["carroca", "bonde", "barbeiros", "trilhos", "salao", "rua", "largo"],
+  textos: {
+    historiaTitulo: "De 1958 até hoje",
+    historiaIntro: "Três barbeiros passaram a tesoura de mão em mão na mesma loja de baixo do sobrado. As fotos desta história são de arquivo, do ofício e da cidade, e não da barbearia.",
+    anoTitulo: "Quem cortava no seu ano?",
+    anoSemJs: "Abílio cortou de 1958 a 1985. O Dito, de 1973 até hoje. Rafael está na cadeira desde 2009 e a Júlia desde 2021.",
+    servicosNota: "O tempo de cada serviço já está contado na agenda. Pix, cartão de débito e crédito, e dinheiro.",
+    galeriaTitulo: "A rua e o ofício",
+    galeriaTexto: "Seis fotos de arquivo de bondes, ruas e barbearias antigas. Nenhuma é da Ponto Final. Arraste para o lado.",
+    contatoFrase: "Na Rua Coronel Taveira, 41, onde o ônibus 14 para. A porta azul-marinho, com a placa rosa."
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // As entradas que são só um nome ("rua") apontam para outra foto da lista.
+  fotos: {
+    bonde: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Bonde_com_dire%C3%A7%C3%A3o_ao_Silvestre_%280072430cx061-09%29.jpg/1280px-Bonde_com_dire%C3%A7%C3%A3o_ao_Silvestre_%280072430cx061-09%29.jpg", alt: "Foto de arquivo: bonde subindo uma rua arborizada no Rio de Janeiro, início do século XX", legenda: "Foto de arquivo: bonde a caminho do Silvestre, Rio de Janeiro. Acervo IMS.", credito: "“Bonde com direção ao Silvestre”, Acervo do Instituto Moreira Salles, domínio público" },
+    trilhos: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Rua_Almirante_Alexandrino%3B_trilhos_do_bonde_%28002080Vol05Cx0324%29.jpg/1280px-Rua_Almirante_Alexandrino%3B_trilhos_do_bonde_%28002080Vol05Cx0324%29.jpg", alt: "Foto de arquivo: trilhos de bonde numa rua de calçamento", legenda: "Foto de arquivo: trilhos do bonde na Rua Almirante Alexandrino, Rio de Janeiro. Acervo IMS.", credito: "“Rua Almirante Alexandrino; trilhos do bonde”, Acervo do Instituto Moreira Salles, domínio público" },
+    barbeiros: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/At_the_barber_shop%2C_Essex_County_%28I0015263%29.tiff/lossy-page1-1280px-At_the_barber_shop%2C_Essex_County_%28I0015263%29.tiff.jpg", alt: "Foto de arquivo: dois barbeiros de avental branco dentro de uma barbearia antiga", legenda: "Foto de arquivo: dois barbeiros na sua barbearia, Essex County, EUA.", credito: "“At the barber shop, Essex County”, autor desconhecido, domínio público" },
+    carroca: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Horse-drawn_carriage_in_front_of_unidentified_barber_shop._-_DPLA_-_a424a2e71b344e611f008f8f0f421bc5.jpg/1280px-Horse-drawn_carriage_in_front_of_unidentified_barber_shop._-_DPLA_-_a424a2e71b344e611f008f8f0f421bc5.jpg", alt: "Foto de arquivo: poste listrado de barbearia numa calçada molhada, com uma carroça na rua", legenda: "Foto de arquivo: carroça diante de uma barbearia, William G. Swekosky.", credito: "“Horse-drawn carriage in front of unidentified barber shop”, William G. Swekosky, domínio público" },
+    salao: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Barbershop%2C_Mankato%2C_Minnesota_-_DPLA_-_3f7ceb249cdeddec966be439fdb3a7fb.jpg/1280px-Barbershop%2C_Mankato%2C_Minnesota_-_DPLA_-_3f7ceb249cdeddec966be439fdb3a7fb.jpg", alt: "Foto de arquivo: salão de barbearia antiga com cadeiras e espelhos", legenda: "Foto de arquivo: barbearia em Mankato, Minnesota, EUA.", credito: "“Barbershop, Mankato, Minnesota”, autor desconhecido, domínio público" },
+    largo: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Bonde_da_linha_do_Largo_de_S%C3%A3o_Francisco_%28001AM012002%29.jpg/1280px-Bonde_da_linha_do_Largo_de_S%C3%A3o_Francisco_%28001AM012002%29.jpg", alt: "Foto de arquivo: bonde lotado parado numa rua com sobrados", legenda: "Foto de arquivo: bonde da linha do Largo de São Francisco, Rio de Janeiro. Acervo IMS.", credito: "“Bonde da linha do Largo de São Francisco”, Acervo do Instituto Moreira Salles, domínio público" },
+    rua: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Rua_do_Senado%2C_Acervo_do_Instituto_Moreira_Salles.jpg/1280px-Rua_do_Senado%2C_Acervo_do_Instituto_Moreira_Salles.jpg", alt: "Foto de arquivo: rua com trilhos de bonde, lojas e um automóvel antigo", legenda: "Foto de arquivo: Rua do Senado, Rio de Janeiro. Acervo IMS.", credito: "“Rua do Senado”, Acervo do Instituto Moreira Salles, domínio público" },
+    servicos: "rua",                    // foto ao lado da tabela de serviços
+    contato: "rua",                     // foto pequena do endereço
+    rodape: "bonde"                     // foto grande do rodapé
+  },
+  aviso: "Exemplo fictício: a barbearia, as pessoas, a rua e o bairro são fictícios. Todas as fotos são de arquivo, via Wikimedia Commons, e mostram o ofício e a cidade, não esta barbearia.",
+  extra: {
+    // Listras de poste de barbearia no cartão e antes do rodapé. false tira as listras (bom para salão).
+    listras: true,
+    // História da casa, de cima para baixo. ano é texto livre ("1958", "Hoje").
+    // foto: nome em "fotos"; ela fica parada ao lado e troca conforme o ano passa na tela.
+    historia: [
+      { ano: "1958", titulo: "Seu Abílio abre a porta", texto: "Abílio Torres aluga a loja de baixo do sobrado de 1931, bem no ponto final da linha 14. Duas cadeiras, um espelho e a placa pintada à mão. Quem descia do bonde dava de cara com a porta.", foto: "bonde" },
+      { ano: "1967", titulo: "O bonde para de passar", texto: "A linha 14 é desativada e os trilhos ficam no calçamento até 1974. O ponto vira ponto de ônibus, e o nome da barbearia fica onde estava.", foto: "trilhos" },
+      { ano: "1971", titulo: "Chega o Dito, com 15 anos", texto: "Benedito Alves começa varrendo o salão e afiando navalha no couro. Corta o primeiro cabelo em 1973, num sábado de chuva, com o Seu Abílio olhando do lado.", foto: "barbeiros" },
+      { ano: "1985", titulo: "A tesoura muda de mão", texto: "Seu Abílio se aposenta e passa a chave para o Dito. A placa é repintada nas cores de sempre: porta azul-marinho, letra rosa.", foto: "carroca" },
+      { ano: "2016", titulo: "O filho assume a casa", texto: "Rafael Alves, filho do Dito, fica com a chave. Entra a agenda pelo WhatsApp e uma terceira cadeira. A navalha de 1985 continua na gaveta da esquerda.", foto: "salao" },
+      { ano: "Hoje", titulo: "A mesma porta, outra geração", texto: "Rafael e Júlia cortam de terça a sábado. O Dito aparece às sextas de manhã, só para fazer barba na navalha dos clientes antigos.", foto: "largo" }
+    ],
+    // "Quem cortava no seu ano?" (opcional; null esconde). A pessoa digita o ano e a página monta a frase:
+    // "Em 1990 a barbearia tinha 32 anos e <texto do período>.<marco>"
+    anoVivo: {
+      abertura: 1958,
+      casa: "a barbearia",
+      antes: "Em {ano} a porta ainda não existia. A barbearia abriu em 1958, e o bonde da linha 14 já fazia a volta na rua.",
+      // cada período vale do ano "de" até o próximo período
+      periodos: [
+        { de: 1958, texto: "quem cortava era o Seu Abílio, e o Dito ainda varria o salão (ele só chegou em 1971)" },
+        { de: 1971, texto: "quem cortava era o Seu Abílio, e o Dito ainda varria o salão" },
+        { de: 1973, texto: "o Seu Abílio e o Dito dividiam as cadeiras" },
+        { de: 1985, texto: "quem cortava era o Dito, já dono da casa" },
+        { de: 2009, texto: "o Dito e o Rafael dividiam as cadeiras" },
+        { de: 2021, texto: "o Rafael, a Júlia e o Dito estavam no salão" }
+      ],
+      // frases que entram no fim, entre os anos "de" e "ate" (os dois opcionais)
+      marcos: [ { ate: 1966, texto: "O bonde ainda parava na porta." } ]
+    },
+    // Carta do dono (opcional; null esconde)
+    carta: {
+      texto: [
+        "Eu cresci sentado no banco de espera desta barbearia. Meu pai cortava, o Seu Abílio fazia barba, e eu ficava olhando o ônibus parar onde, me contaram, parava o bonde.",
+        "Comecei a cortar em 2009, com dezenove anos, na cadeira do meio. Em 2016 o meu pai me passou a chave do mesmo jeito que recebeu: sem cerimônia, numa terça-feira.",
+        "Mudamos pouco. A porta continua azul, a placa continua rosa, e quem marca às três senta às três. O que entrou foi a agenda no celular e a Júlia, que veio de outra barbearia do bairro e hoje cuida do corte infantil."
+      ],
+      nome: "Rafael Alves",
+      papel: "barbeiro e dono desde 2016"
+    }
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#1a2039;--surface:#212846;--ink:#f9a3c0;--muted:#c896ab;--accent:#f9a3c0;--accent-ink:#1a2039;
+  --paper:#f9a3c0;--paper-ink:#1a2039;
+  --step-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --step-body:clamp(1.125rem,1.05rem + .3vw,1.3125rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.25rem,1.4rem + 3vw,4rem);
+  --step-huge:clamp(3.5rem,13vw,13rem);
+  --m:12px;--col:clamp(24px,5vw,72px);
+  --font:var(--fonte-texto,"EB Garamond",Georgia,serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.5 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance}
+p{text-wrap:pretty}
+.preco,.tab{font-variant-numeric:tabular-nums lining-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--accent-ink);font:500 var(--step-body)/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#ffc2d6}.btn:active{transform:scale(.97)}
+.btn.escuro{background:var(--paper-ink);color:var(--paper)}.btn.escuro:hover{background:#2c355c}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* o palco: coluna que rola + foto parada */
+.palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--m);padding:var(--m)}
+.fixo{grid-column:2;grid-row:1/span 3;position:sticky;top:var(--m);height:calc(100svh - 2*var(--m));align-self:start;overflow:hidden;background:var(--surface)}
+.fixo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:grayscale(1) contrast(1.05);opacity:0;transition:opacity 1.2s ease-out}
+.fixo img.on{opacity:1}
+.fixo figcaption{position:absolute;left:0;bottom:0;max-width:100%;padding:10px 14px;background:var(--bg);color:var(--ink);font-size:var(--step-small);line-height:1.35}
+
+.cartao{grid-column:1;min-height:calc(100svh - 2*var(--m));background:var(--paper);color:var(--paper-ink);display:flex;flex-direction:column}
+.listras{display:flex;height:56px;overflow:hidden}
+.listras i{flex:0 0 28px;height:100%;background:var(--paper-ink)}
+.listras i:nth-child(even){background:var(--paper)}
+.cartao .dentro{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px var(--col) 32px}
+.cartao h1{font-size:var(--step-head);max-width:12ch}
+.cartao .apoio{margin-top:20px;max-width:36ch}
+.cartao .corte{margin-top:28px;font-size:var(--step-lead);font-weight:500}
+.status{margin-top:6px;font-size:var(--step-small)}
+.cartao .btn{margin-top:28px}
+.cartao nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:0 24px 28px;font-size:var(--step-small)}
+.cartao nav a{padding:10px 0;text-decoration:none}.cartao nav a:hover{text-decoration:underline}
+
+/* linha do tempo */
+.tempo{grid-column:1;padding:160px var(--col) 40px}
+.tempo>h2{font-size:var(--step-head);max-width:14ch}
+.tempo>.intro{margin-top:20px;max-width:46ch}
+.anos{list-style:none;margin-top:96px;display:grid;gap:120px}
+.ano{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 28px;max-width:62ch}
+.ano .n{font-size:var(--step-head);grid-column:1;grid-row:1;min-width:2.3em;line-height:.9;font-variant-numeric:lining-nums;color:var(--muted);transition:color .3s ease-out}
+.ano.on .n{color:var(--ink)}
+.ano h3{font-size:var(--step-lead);font-weight:500;line-height:1.2}
+.ano p{margin-top:10px}
+.ano .so-cel{display:none}
+.ano>div{grid-column:2;grid-row:1}
+
+/* o ano em que você nasceu */
+.vivo{grid-column:1;margin:80px 0 0;padding:56px var(--col);background:var(--surface)}
+.vivo h2{font-size:var(--step-head)}
+.vivo .campo{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:end}
+.vivo label{display:block;font-size:var(--step-small);margin-bottom:8px;width:100%}
+.vivo input{font:500 var(--step-lead)/1 var(--font);width:6em;min-height:52px;padding:0 14px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:0;font-variant-numeric:tabular-nums}
+.vivo output{display:block;margin-top:24px;font-size:var(--step-lead);line-height:1.35;max-width:34ch;min-height:4.1em}
+.vivo .semjs{margin-top:20px}
+.js .vivo .semjs{display:none}
+.vivo form{display:none}.js .vivo form{display:block}
+
+/* serviços: sai da divisão e ocupa a largura */
+.servicos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:200px var(--col) 0}
+.servicos figure{grid-column:1/6;position:sticky;top:12vh;align-self:start}
+.servicos figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.servicos figcaption,.legenda{margin-top:10px;font-size:var(--step-small);color:var(--muted)}
+.servicos .lista{grid-column:7/13}
+.servicos h2{font-size:var(--step-head)}
+.servicos .nota{margin-top:16px;max-width:44ch}
+.tabela{list-style:none;margin-top:48px}
+.tabela li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:18px 0}
+.tabela li+li{margin-top:4px}
+.tabela .nome{font-size:var(--step-lead);font-weight:500;line-height:1.2}
+.tabela .preco{font-size:var(--step-lead);text-align:right}
+.tabela .desc{color:var(--muted);font-size:var(--step-small)}
+.tabela .dur{color:var(--muted);font-size:var(--step-small);text-align:right}
+.tabela li.clube{background:var(--surface);padding:18px 20px;margin-top:24px}
+
+/* carta */
+.carta{padding:200px var(--col) 0}
+.carta .folha{max-width:560px;margin:0 auto}
+.carta p+p{margin-top:1em}
+.carta .ass{margin-top:32px;font-weight:500;font-size:var(--step-lead)}
+.carta .ass span{display:block;font-weight:400;font-size:var(--step-small);color:var(--muted)}
+.equipe{list-style:none;margin:56px auto 0;max-width:560px;display:grid;gap:20px}
+.equipe b{font-weight:500;display:block;font-size:var(--step-lead)}
+
+/* galeria arrastável */
+.galeria{padding:200px 0 0}
+.galeria .topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding:0 var(--col) 32px}
+.galeria h2{font-size:var(--step-head)}
+.galeria .topo p{max-width:44ch;font-size:var(--step-small)}
+.fila{display:flex;gap:12px;height:68svh;min-height:380px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--col);scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.fila>*{flex:0 0 auto;height:100%;scroll-snap-align:start}
+.fila img{height:100%;width:auto;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.fila .alto{aspect-ratio:3/4}
+.fila .largo{aspect-ratio:16/10}
+.fila .par{display:grid;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:2/3}
+.fila .par img{height:100%;width:100%;min-height:0}
+
+/* contato */
+.contato{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:200px var(--col) 140px;align-items:start}
+.contato .frase{grid-column:1/6;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);line-height:1.15}
+.contato img{grid-column:7/9;transform:scale(1);width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.contato .dados{grid-column:9/13;display:grid;gap:14px}
+.contato .dados b{font-weight:500}
+.contato .dados a{text-underline-offset:3px}
+.contato .btn{justify-self:start;margin-top:8px}
+
+/* rodapé */
+.listras.fino{height:8px}
+footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:80svh}
+footer>img{width:100%;height:100%;min-height:420px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.rod{background:var(--surface);padding:64px var(--col) 32px;display:flex;flex-direction:column;gap:40px}
+.rod nav{display:grid;gap:12px}
+.rod nav a{font-size:var(--step-lead);text-decoration:none;transition:transform .2s ease-out;display:inline-block;padding:4px 0}
+.rod nav a:hover{transform:translateX(12px)}
+.rod .blocos{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:var(--step-small)}
+.creditos{font-size:var(--step-small);color:var(--muted);margin-top:auto}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:8px}
+.nomao{grid-column:1/-1;font-size:var(--step-huge);line-height:.85;letter-spacing:-.03em;padding:40px var(--m) 24px;white-space:nowrap;overflow:hidden}
+
+@media (max-width:860px){
+  :root{--col:20px}
+  .palco{grid-template-columns:minmax(0,1fr)}
+  .fixo{grid-column:1;grid-row:1;position:relative;top:0;height:48svh;min-height:280px}
+  .fixo figcaption{display:none}
+  .cartao{grid-row:2;margin-top:-24px;position:relative;margin-inline:8px;min-height:0}
+  .listras{height:40px}
+  .cartao .dentro{padding:36px 20px 24px}
+  .cartao h1{font-size:clamp(2.25rem,9vw,3rem)}
+  .cartao .btn{width:100%}
+  .tempo{grid-row:3;padding:120px var(--col) 24px}
+  .vivo{grid-row:4;margin-top:56px}
+  .anos{gap:72px;margin-top:56px}
+  .ano{grid-template-columns:minmax(0,1fr)}
+  .ano .n,.ano>div{grid-column:1;grid-row:auto}
+  .ano .so-cel{margin-bottom:16px}
+  .ano .so-cel{display:block}
+  .ano .so-cel img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  .servicos,.contato{grid-template-columns:minmax(0,1fr);padding-top:140px}
+  .servicos>*,.contato>*{grid-column:1!important}
+  .servicos figure{position:relative;top:0}
+  .servicos figure img{aspect-ratio:4/3}
+  .carta,.galeria{padding-top:140px}
+  .fila{height:62svh;gap:8px;padding:0 20px}
+  .fila .alto{width:72vw;aspect-ratio:auto}
+  .fila .largo{width:88vw;aspect-ratio:auto;height:60%;align-self:center}
+  .fila .par{width:64vw;aspect-ratio:auto;gap:8px}
+  .contato{padding-bottom:96px}
+  .contato img{max-width:160px}
+  footer{grid-template-columns:minmax(0,1fr)}
+  footer>img{height:50svh;min-height:280px}
+  .rod .blocos{grid-template-columns:1fr}
+  .nomao{font-size:14vw;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<div class="palco">
+  <figure class="fixo" aria-label="Fotos da história da casa" data-lista="extra.historia">
+    <template><img data-foto=".foto" width="1280" height="960"></template>
+    <figcaption id="leg" data-fixo></figcaption>
+  </figure>
+
+  <header class="cartao">
+    <div class="listras" aria-hidden="true" data-se="extra.listras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dentro">
+      <h1 data-texto="negocio.nome"></h1>
+      <p class="apoio" data-texto="negocio.resumo"></p>
+      <p class="corte preco" data-se="servicos.0"><span data-texto="servicos.0.nome"></span> <span data-preco-curto="servicos.0.preco"></span>, <span data-texto="servicos.0.duracao"></span>&nbsp;minutos</p>
+      <p class="status" id="status" data-status="horarios.principal"></p>
+      <a class="btn escuro" data-wa="wa.pedido">Agendar no WhatsApp</a>
+    </div>
+    <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#historia" data-se="extra.historia">História</a><a href="#endereco">Endereço</a></nav>
+  </header>
+
+  <section class="tempo" id="historia" aria-labelledby="t-hist" data-se="extra.historia">
+    <h2 id="t-hist" data-texto="textos.historiaTitulo"></h2>
+    <p class="intro" data-texto="textos.historiaIntro"></p>
+    <ol class="anos" data-lista="extra.historia">
+      <template><li class="ano"><figure class="so-cel" data-se=".foto"><img data-foto=".foto" alt="" width="960" height="720" loading="lazy"></figure><span class="n" data-texto=".ano"></span><div><h3 data-texto=".titulo"></h3><p data-texto=".texto"></p></div></li></template>
+    </ol>
+  </section>
+
+  <section class="vivo" aria-labelledby="t-vivo" data-se="extra.anoVivo">
+    <h2 id="t-vivo" data-texto="textos.anoTitulo"></h2>
+    <form id="ano-form" novalidate>
+      <div class="campo">
+        <label for="ano">Digite o ano em que você nasceu</label>
+        <input id="ano" name="ano" type="number" inputmode="numeric" min="1900" max="2026" value="1990" autocomplete="off">
+      </div>
+      <output id="resposta" for="ano" aria-live="polite"></output>
+    </form>
+    <p class="semjs" data-texto="textos.anoSemJs"></p>
+  </section>
+</div>
+
+<section class="servicos" id="servicos" aria-labelledby="t-serv">
+  <figure data-se="fotos.servicos">
+    <img data-foto="fotos.servicos" width="1280" height="961" loading="lazy">
+    <figcaption data-leg="servicos"></figcaption>
+  </figure>
+  <div class="lista" data-sobe>
+    <h2 id="t-serv">Serviços e preços</h2>
+    <p class="nota" data-texto="textos.servicosNota"></p>
+    <ul class="tabela" id="tabela" data-lista="servicos">
+      <template><li><span class="nome" data-texto=".nome"></span><span class="preco" data-preco-curto=".preco"></span><span class="desc" data-texto=".desc"></span><span class="dur"><span data-texto=".duracao"></span>&nbsp;min</span></li></template>
+    </ul>
+    <template id="tpl-clube"><li class="clube"><span class="nome" data-texto=".nome"></span><span class="preco"><span data-preco-curto=".preco"></span>/mês</span><span class="desc" data-texto=".desc"></span><span class="dur">mensal</span></li></template>
+  </div>
+</section>
+
+<section class="carta" id="carta" aria-label="Carta do barbeiro e equipe">
+  <div class="folha" data-sobe data-se="extra.carta" data-lista="extra.carta.texto">
+    <template><p data-texto="."></p></template>
+    <p class="ass" data-fixo><bdi data-texto="extra.carta.nome"></bdi><span data-texto="extra.carta.papel"></span></p>
+  </div>
+  <ul class="equipe" data-sobe data-se="equipe" data-lista="equipe">
+    <template><li><b data-texto=".nome"></b><span data-texto=".desc"></span></li></template>
+  </ul>
+</section>
+
+<section class="galeria" aria-labelledby="t-gal" data-se="galeria">
+  <div class="topo">
+    <h2 id="t-gal" data-texto="textos.galeriaTitulo"></h2>
+    <p data-texto="textos.galeriaTexto"></p>
+  </div>
+  <div class="fila" id="fila" tabindex="0" aria-label="Fotos, role para o lado"></div>
+</section>
+
+<section class="contato" id="endereco" aria-labelledby="t-end">
+  <p class="frase" id="t-end" data-texto="textos.contatoFrase"></p>
+  <img data-foto="fotos.contato" width="960" height="720" loading="lazy">
+  <div class="dados">
+    <p><b>Endereço</b><br><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></p>
+    <p><b>Horário</b><br><span data-horas="longo"></span></p>
+    <p><b>Pagamento</b><br><span data-texto="negocio.pagamento"></span></p>
+    <p><a data-attr="href:negocio.linkMapa">Como chegar</a> &nbsp; <a data-tel>Ligar <span data-texto="negocio.telefone"></span></a><span data-se="negocio.instagram"> &nbsp; <a data-attr="href:negocio.linkInstagram">Instagram</a></span></p>
+    <a class="btn" data-wa="wa.pedido">Agendar no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<div class="listras fino" aria-hidden="true" data-se="extra.listras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<footer>
+  <img data-foto="fotos.rodape" width="1280" height="1595" loading="lazy">
+  <div class="rod">
+    <nav aria-label="Rodapé"><a href="#servicos">Serviços e preços</a><a href="#historia" data-se="extra.historia" data-texto="textos.historiaTitulo"></a><a href="#endereco">Endereço e horário</a><a data-wa="">WhatsApp</a></nav>
+    <div class="blocos">
+      <p><span data-texto="negocio.endereco"></span><br><span data-texto="negocio.bairro"></span><br><span data-texto="negocio.telefone"></span></p>
+      <p><span data-horas="curto"></span><span data-se="negocio.instagram"><br>Instagram <span data-texto="negocio.instagram"></span></span></p>
+    </div>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+  <p class="nomao" aria-hidden="true" data-texto="negocio.apelido"></p>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+(function(){
+  var S=SITE,E=S.extra||{};
+  function foto(k){var f=(S.fotos||{})[k];return typeof f==='string'?S.fotos[f]:f;}
+  function h(x){var a=Math.floor(x),m=Math.round((x-a)*60);return a+'h'+(m?String(m).padStart(2,'0'):'');}
+  // horários em linhas; começa no primeiro dia aberto depois de um dia fechado, para juntar os dias fechados.
+  // modo "longo": "Terça a sexta, 9h–19h" + dias fechados; "curto": "Ter a sex, 9h–19h", só os dias abertos.
+  function horas(dias,modo){
+    var L=modo==='curto'?['dom','seg','ter','qua','qui','sex','sáb']:['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+    function t(d){return (dias[d]||[]).map(function(f){return h(f[0])+'–'+h(f[1]);}).join(' e ');}
+    var ini=1;for(var d=0;d<7;d++){if(t(d)&&!t((d+6)%7)){ini=d;break;}}
+    var g=[];for(var i=0;i<7;i++){var k=(ini+i)%7,x=t(k),u=g[g.length-1];if(u&&u.t===x){u.fim=k;u.n++;}else g.push({ini:k,fim:k,n:1,t:x});}
+    return g.filter(function(x){return x.t||modo==='longo';}).map(function(x){
+      var n=L[x.ini].charAt(0).toUpperCase()+L[x.ini].slice(1);
+      if(x.n>1)n+=(x.n===2?' e ':' a ')+L[x.fim];
+      return n+', '+(x.t||'fechado');
+    });
+  }
+  var dias=(S.horarios.principal||{}).dias||{};
+  document.querySelectorAll('[data-horas]').forEach(function(el){
+    horas(dias,el.getAttribute('data-horas')).forEach(function(l,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(l));});
+  });
+  document.querySelectorAll('[data-leg]').forEach(function(el){var f=foto(el.getAttribute('data-leg'));el.textContent=f&&f.legenda||'';});
+
+  // sem carta e sem equipe, a seção some
+  if(!E.carta&&!(S.equipe||[]).length)document.getElementById('carta').hidden=true;
+
+  // plano mensal no fim da tabela de serviços
+  var tab=document.getElementById('tabela'),tc=document.getElementById('tpl-clube');
+  ((S.clube&&S.clube.planos)||[]).forEach(function(p,i){var li=tc.content.firstElementChild.cloneNode(true);MOTOR.montar(li,{item:p,i:i});tab.appendChild(li);});
+  // "R$ 50" sem quebra de linha
+  document.querySelectorAll('.preco').forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/R\$ /g,'R$ ');});
+
+  // galeria: alterna os formatos alto, par, largo, par, largo
+  var G=(S.galeria||[]).map(foto).filter(function(f){return f&&f.src;}),fila=document.getElementById('fila'),forma=['alto','par','largo','par','largo'],gi=0,fi=0;
+  function img(f){var m=document.createElement('img');m.src=f.src;m.alt=f.alt||'';m.loading='lazy';return m;}
+  while(gi<G.length){
+    var tipo=forma[fi++%forma.length];
+    if(tipo==='par'&&gi+1<G.length){var d2=document.createElement('div');d2.className='par';d2.appendChild(img(G[gi++]));d2.appendChild(img(G[gi++]));fila.appendChild(d2);}
+    else{var m=img(G[gi++]);m.className=tipo==='par'?'alto':tipo;fila.appendChild(m);}
+  }
+
+  // foto parada que troca com o ano
+  var fotos=document.querySelectorAll('.fixo img'),leg=document.getElementById('leg');
+  var anos=document.querySelectorAll('.ano'),H=E.historia||[];
+  function mostra(i){fotos.forEach(function(f,k){f.classList.toggle('on',k===i)});var f=foto(H[i]&&H[i].foto);leg.textContent=f&&f.legenda||'';leg.hidden=!leg.textContent;}
+  fotos.forEach(function(f,k){if(k)f.loading='lazy';});
+  document.querySelectorAll('.so-cel img').forEach(function(m){m.alt='';});
+  if(anos.length){anos[0].classList.add('on');mostra(0);}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;anos.forEach(function(a){a.classList.toggle('on',a===e.target)});mostra([].indexOf.call(anos,e.target));});},{rootMargin:'-45% 0px -45% 0px'});
+    anos.forEach(function(a){io.observe(a)});
+  }
+
+  // quem cortava no seu ano
+  var V=E.anoVivo,inp=document.getElementById('ano'),out=document.getElementById('resposta');
+  if(!V)return;
+  var atual=new Date().getFullYear();
+  function quem(y){
+    if(y<V.abertura)return V.antes.replace(/\{ano\}/g,y);
+    var idade=y-V.abertura,casa=idade===0?'acabava de abrir':'tinha '+idade+(idade===1?' ano':' anos');
+    var b='';(V.periodos||[]).forEach(function(p){if(y>=p.de)b=p.texto;});
+    var extra=(V.marcos||[]).filter(function(m){return (m.de==null||y>=m.de)&&(m.ate==null||y<=m.ate);}).map(function(m){return ' '+m.texto;}).join('');
+    return 'Em '+y+' '+V.casa+' '+casa+(b?' e '+b:'')+'.'+extra;
+  }
+  function responde(){
+    var v=inp.value.trim(),y=parseInt(v,10);
+    if(!v){out.textContent='Digite um ano com quatro números, por exemplo 1987.';return;}
+    if(isNaN(y)||v.length!==4||y<1900){out.textContent='Esse ano não parece certo. Use quatro números, de 1900 a '+atual+'.';return;}
+    if(y>atual){out.textContent='Esse ano ainda não chegou. Digite um ano até '+atual+'.';return;}
+    out.textContent=quem(y);
+  }
+  inp.max=atual;
+  inp.addEventListener('input',responde);
+  document.getElementById('ano-form').addEventListener('submit',function(e){e.preventDefault();responde();});
+  responde();
+})();
+</script>
+</body>
+</html>

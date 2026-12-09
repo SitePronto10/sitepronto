@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, cardápio, entrega e fotos.
+     Preços em número (19 = R$ 19,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Chapa 47",
+    apelido: "Chapa 47",                // usado nas mensagens do WhatsApp
+    tipo: "hamburgueria",
+    schema: "FastFoodRestaurant",       // tipo do Google: FastFoodRestaurant, Restaurant, Bakery...
+    resumo: "Hambúrguer prensado na chapa de ferro, no número 47 da Rua dos Ipês. Monte a comanda aqui e mande pelo WhatsApp.",
+    endereco: "Rua dos Ipês, 47",
+    bairro: "Jardim Aurora",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000047",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0047",        // como aparece na tela
+    instagram: "@chapa47",              // deixe "" para esconder
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, cartão e dinheiro no balcão."  // aparece no rodapé, depois de textos.rodapeMsg
+  },
+  regras: { precos: true },             // false: nenhum preço aparece (e a comanda não soma valores)
+  tema: {
+    // bg = papel dos cartões; ink = fundo da página e cor do texto; surface = comanda e foto;
+    // muted = texto de apoio; ink-2 = botão com o mouse em cima; aberto = bolinha "aberto agora";
+    // destaque = marca-texto da carta
+    cores: {
+      bg: "#ecebe7", surface: "#e1dfd9", ink: "#38450f", muted: "#5d683a",
+      accent: "#38450f", "accent-ink": "#ecebe7", "ink-2": "#2a340b",
+      aberto: "#3f8f2a", destaque: "#d9e0b8"
+    },
+    fontes: { texto: "Switzer" },       // nome da fonte; o arquivo vem de linkFontes (não é do Google Fonts)
+    linkFontes: "https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap"
+  },
+  horarios: {
+    // principal: aparece no status "aberto agora" e na linha de horário do cardápio
+    principal: { rotulo: "Salão", dias: { 0: [[18, 23.5]], 2: [[18, 23.5]], 3: [[18, 23.5]], 4: [[18, 23.5]], 5: [[18, 23.5]], 6: [[18, 23.5]] } },
+    // secundario (opcional, ex.: entrega): o rótulo abre a segunda linha ("Entrega até 4 km, das 18h30 às 23h")
+    secundario: { rotulo: "Entrega até 4 km", dias: { 0: [[18.5, 23]], 2: [[18.5, 23]], 3: [[18.5, 23]], 4: [[18.5, 23]], 5: [[18.5, 23]], 6: [[18.5, 23]] }, obs: "" }
+  },
+  // textos de interface; sem eles ficam os padrões do modelo
+  rotulos: { catalogo: "Cardápio", acao: "Pedir no WhatsApp", montarBotao: "Montar pedido", montarTitulo: "Comanda", montarNota: "Toque num item para pôr na comanda", montarPor: "Pôr na comanda", montarNa: "na comanda" },
+  links: [ { rotulo: "iFood", url: "#" } ],   // só o primeiro aparece, embaixo da comanda ("Ou peça pelo iFood"); [] esconde
+  wa: {
+    principal: "Olá, quero fazer um pedido",
+    montar: "Olá, quero pedir"          // abre a mensagem da comanda; depois vêm os itens e o total
+  },
+  // parte interativa: "montar" usa a comanda deste modelo; "agendar" e "checklist" usam a versão genérica; "nenhum" some
+  viva: { tipo: "montar" },
+  textos: {
+    titulo: "Smash de chapa, balcão e entrega",
+    // carta da casa: um parágrafo por linha; o trecho entre *asteriscos* ganha marca-texto. Deixe [] para esconder a seção.
+    carta: [
+      "A chapa veio de um boteco que fechou na esquina, em 2014. Ferro de dois dedos de espessura, que segura o calor quando a carne bate.",
+      "A carne é moída todo dia de manhã, 90 gramas por bola. Prensa, sal, vira uma vez. *Ninguém mexe no ponto*: sai como a chapa deixa.",
+      "São oito banquetas no balcão. Quem prefere comer em casa monta a comanda aí em cima e a gente entrega até 4 km."
+    ],
+    cartaAssina: "Rosa e Davi",
+    cartaPapel: "Na chapa desde 2014",
+    rodapeTitulo: "Até mais tarde",
+    rodapeMsg: "A chapa acende às 17h30."
+  },
+  // Catálogo (cardápio): cada item tocado vai para a comanda.
+  catalogo: [
+    { categoria: "Smash", itens: [
+      { nome: "Simples", desc: "Uma carne, queijo prato, picles", preco: 24 },
+      { nome: "Duplo", desc: "Duas carnes, queijo dobrado", preco: 32 },
+      { nome: "Cebola na chapa", desc: "Cebola fatiada prensada junto com a carne", preco: 29 },
+      { nome: "Bacon", desc: "Duas carnes, bacon em tira", preco: 36 },
+      { nome: "Do balcão", desc: "Três carnes, maionese da casa, picles", preco: 41 },
+      { nome: "Vegetal", desc: "Grão-de-bico prensado, queijo, picles", preco: 27 }
+    ]},
+    { categoria: "Junto", itens: [
+      { nome: "Batata fina", desc: "Porção para um", preco: 14 },
+      { nome: "Batata com queijo", desc: "Queijo derretido por cima", preco: 19 },
+      { nome: "Anéis de cebola", desc: "Empanados na hora", preco: 17 },
+      { nome: "Maionese da casa", desc: "Pote de 50 ml", preco: 4 }
+    ]},
+    { categoria: "Para beber", itens: [
+      { nome: "Refrigerante lata", desc: "350 ml", preco: 7 },
+      { nome: "Guaraná da casa", desc: "Garrafa de 300 ml", preco: 9 },
+      { nome: "Mate gelado", desc: "Copo de 400 ml", preco: 8 },
+      { nome: "Água", desc: "Com ou sem gás", preco: 5 }
+    ]}
+  ],
+  // Pacotes (combos, opcional): entram como mais um grupo do catálogo, também vão para a comanda.
+  pacotes: { titulo: "", itens: [] },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // A ordem em "galeria" diz onde cada uma aparece: da 1ª à 3ª se revezam na primeira tela, a 4ª é a faixa,
+  // a 5ª é o retrato da carta e a 6ª é o selo do rodapé. Foto que faltar some.
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Cheeseburger_with_fries.jpg/1920px-Cheeseburger_with_fries.jpg", alt: "Cheeseburger com batata frita sobre a mesa", credito: "“Cheeseburger with fries”, Mark Miller, CC BY-SA 4.0" },
+    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/2022-05-18_11_58_58_Hamburgers%2C_hot_dogs_and_hamburger_buns_on_a_grill_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/1920px-2022-05-18_11_58_58_Hamburgers%2C_hot_dogs_and_hamburger_buns_on_a_grill_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg", alt: "Hambúrgueres e pães na grelha", credito: "“Hamburgers, hot dogs and hamburger buns on a grill”, Famartin, CC BY-SA 4.0" },
+    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Steamed_cheeseburger.jpg/1920px-Steamed_cheeseburger.jpg", alt: "Cheeseburger em close", credito: "“Steamed cheeseburger”, Connie Ma, CC BY-SA 2.0" },
+    extra1: { src: "https://pd.w.org/2025/02/28267a22e06c4db96.15197246-2048x1365.jpg", alt: "Bisnagas de molho e pães de hambúrguer empilhados", credito: "foto das bisnagas de molho, Moin Uddin Ahmed, CC0, via WordPress Photos" },
+    extra2: { src: "https://upload.wikimedia.org/wikipedia/commons/1/10/Sesame_seed_hamburger_buns.jpg", alt: "Pães de hambúrguer com gergelim", credito: "“Sesame seed hamburger buns”, jeffreyw, CC BY 2.0" },
+    extra3: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/French_fries_with_salt.jpg/1920px-French_fries_with_salt.jpg", alt: "Batata frita com sal", credito: "“French fries with salt”, MichalPL, CC BY-SA 4.0, via Wikimedia Commons" }
+  },
+  galeria: ["capa", "ambiente", "detalhe", "extra1", "extra2", "extra3"],
+  aviso: "Exemplo fictício: negócio, endereço, telefone e preços são de exemplo. O link do iFood é de exemplo.",
+  extra: {}   // este modelo não precisa de recursos exclusivos
+};
+</script>
+<script src="../exemplo.js"></script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#ecebe7;--surface:#e1dfd9;--ink:#38450f;--muted:#5d683a;--accent:#38450f;--accent-ink:#ecebe7;
+  --step-small:clamp(.8125rem,.79rem + .1vw,.875rem);--step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --m:12px;--font:var(--fonte-texto,"Switzer",system-ui,sans-serif);
+  --ink-2:#2a340b;--aberto:#3f8f2a;--destaque:#d9e0b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ink);font-family:var(--font);font-size:var(--step-body);line-height:1.5;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--ink);color:var(--accent-ink);font:500 var(--step-body)/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:var(--ink-2)}.btn:active{transform:scale(.98)}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:.95;text-wrap:balance}
+p{text-wrap:pretty}
+.preco{font-variant-numeric:tabular-nums}
+.listra{display:flex;height:56px;overflow:hidden}
+.listra i{flex:0 0 28px;background:var(--ink)}.listra i:nth-child(even){background:var(--bg)}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--m);padding:var(--m);background:var(--ink)}
+.cartao{min-width:0;overflow:hidden;background:var(--bg);min-height:calc(100svh - 24px);display:flex;flex-direction:column}
+.cartao-corpo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 40px;gap:28px}
+.marca{font-size:clamp(3rem,6vw,5.5rem);font-weight:600;letter-spacing:-.05em;line-height:.9}
+.marca.longa{font-size:clamp(2.25rem,4.4vw,4.25rem)}
+.hero h1{font-size:clamp(2.25rem,3.6vw,3.5rem);max-width:16ch}
+.hero .apoio{max-width:36ch;color:var(--ink)}
+.status{display:inline-flex;gap:10px;align-items:center;font-weight:500}
+.status b{width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.status.aberto b{background:var(--aberto)}
+.links{display:flex;gap:28px;justify-content:center;padding:0 24px 28px;font-size:var(--step-small)}
+.links a{text-decoration:none;padding:12px 0}.links a:hover{text-decoration:underline}
+.foto{position:sticky;top:var(--m);height:calc(100svh - 24px);overflow:hidden;background:var(--surface)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease-in-out}
+.foto img.on{opacity:1}
+.hero.sem-foto{grid-template-columns:minmax(0,1fr)}
+
+/* cardápio */
+.cardapio{background:var(--ink);padding:160px var(--m);display:grid;grid-template-columns:1fr 640px 360px 1fr;gap:24px;align-items:start}
+.folha{grid-column:2;background:var(--bg);padding:72px 64px;--esc:radial-gradient(circle at 12px 0,transparent 11px,#000 12px);-webkit-mask:var(--esc) top/24px 51% repeat-x,radial-gradient(circle at 12px 100%,transparent 11px,#000 12px) bottom/24px 51% repeat-x;mask:var(--esc) top/24px 51% repeat-x,radial-gradient(circle at 12px 100%,transparent 11px,#000 12px) bottom/24px 51% repeat-x} /* taste-skill-ignore: máscara recorta a borda em festão, não é preenchimento */
+.folha>h2{font-size:var(--step-head);text-align:center}
+.folha>.nota{text-align:center;color:var(--muted);margin-top:12px}
+.grupo{margin-top:56px}
+.grupo h3{font-size:1.375rem;text-align:center;letter-spacing:-.02em;margin-bottom:16px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;padding:12px 14px;margin:0 -14px;cursor:pointer;transition:background-color .15s ease-out}
+.item:hover{background:var(--surface)}
+.item:active{transform:scale(.99)}
+.item .nome{font-weight:500}
+.item small{grid-column:1;color:var(--muted);font-size:var(--step-small);line-height:1.4}
+.item .mais{grid-column:2;grid-row:2;font-size:var(--step-small);color:var(--muted);text-align:right}
+.item.no-pedido .mais{color:var(--ink);font-weight:500}
+.horas{text-align:center;margin-top:56px;line-height:1.6}
+.comanda{grid-column:3;position:sticky;top:24px;background:var(--surface);padding:32px 28px}
+.comanda h2{font-size:2rem}
+.comanda ul{list-style:none;margin:20px 0;min-height:48px}
+.comanda li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.comanda .vazio{color:var(--muted)}
+.comanda .total{display:flex;justify-content:space-between;font-weight:600;font-size:var(--step-lead);padding:16px 0;margin-bottom:20px;border-top:4px dotted var(--ink)}
+.comanda .btn{width:100%}
+.comanda .alt{display:block;text-align:center;margin-top:16px;font-size:var(--step-small)}
+/* parte interativa genérica (agendar, checklist) no lugar da comanda */
+:root{--viva-acento:var(--ink);--viva-sobre-acento:var(--bg);--viva-raio:0}
+.viva-lugar{display:contents}
+.viva-generica{grid-column:2;background:var(--surface);padding:56px 64px}
+.viva-generica .viva h3{font-size:2rem;letter-spacing:-.04em;line-height:.95}
+.viva .resumo:empty{display:none}
+.so-leitura{grid-template-columns:1fr 640px 1fr}
+.so-leitura .item{cursor:default}
+.so-leitura .item:hover{background:none}
+.so-leitura .item:active{transform:none}
+.registro{font-size:var(--step-small);color:var(--muted)}
+
+/* faixa */
+.faixa-foto{background:var(--ink);padding:0 var(--m) 160px}
+.faixa-foto img{width:100%;height:clamp(280px,46vw,680px);object-fit:cover}
+
+/* carta */
+.carta-fundo{background:var(--ink);padding:0 var(--m) 120px}
+.carta{max-width:640px;margin:0 auto;background:var(--bg);padding:60px}
+.carta img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.carta p{margin-top:20px;max-width:58ch}
+.carta .assina{font-size:1.375rem;font-weight:500;margin-top:32px}
+.carta .papel{color:var(--muted);font-size:var(--step-small)}
+.destaque{background:var(--destaque)}
+
+/* rodapé */
+.verso{background:var(--ink);padding:0 var(--m) var(--m)}
+.verso .listra{height:8px}
+.verso-corpo{background:var(--bg);display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding:64px;position:relative}
+.verso h2{font-size:clamp(2.5rem,7vw,6rem)}
+.verso .msg{margin-top:20px;max-width:38ch}
+.endereco{list-style:none;display:grid;gap:12px;font-size:1.125rem;align-content:start}
+.endereco a{text-decoration:none}.endereco a:hover{text-decoration:underline}
+.selo{position:absolute;top:32px;right:32px;width:88px;background:var(--bg);padding:6px}
+.selo img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.creditos{grid-column:1/-1;font-size:var(--step-small);color:var(--muted);line-height:1.5}
+.creditos a{color:var(--muted)}
+
+@media (max-width:1100px){
+  .cardapio{grid-template-columns:1fr;padding:96px 10px}
+  .folha,.comanda,.viva-generica{grid-column:1}
+  .viva-generica{padding:40px 28px;max-width:640px;width:100%;justify-self:center}
+  .folha{padding:56px 28px;max-width:640px;width:100%;justify-self:center}
+  .comanda{position:sticky;bottom:0;top:auto;z-index:5}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .foto{order:-1;position:relative;top:0;height:48svh}
+  .cartao{min-height:0;margin-top:-24px;position:relative;z-index:2;margin-inline:12px}
+  .listra{height:40px}
+  .cartao-corpo{padding:36px 20px}
+  .hero h1{font-size:9vw}
+  .carta{padding:28px 24px}
+  .verso-corpo{grid-template-columns:1fr;padding:40px 24px}
+  .selo{position:static;width:96px;order:-1}
+  .comanda{padding:20px}
+}
+
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="hero" data-attr="aria-label:negocio.nome">
+  <div class="cartao">
+    <div class="listra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cartao-corpo">
+      <p class="marca" data-texto="negocio.nome"></p>
+      <h1 id="titulo" data-texto="textos.titulo"></h1>
+      <p class="apoio" data-texto="negocio.resumo"></p>
+      <p class="status" id="status"><b aria-hidden="true"></b><span></span></p>
+      <a class="btn" id="hero-btn" href="#cardapio" data-rotulo="montarBotao">Montar pedido</a>
+    </div>
+    <nav class="links" aria-label="Seções"><a href="#cardapio" data-rotulo="catalogo">Cardápio</a><a href="#carta" data-se="textos.carta" data-rotulo="casa">A casa</a><a href="#endereco" data-rotulo="comoChegar">Como chegar</a></nav>
+  </div>
+  <div class="foto" id="foto"></div>
+</section>
+
+<section class="cardapio" id="cardapio" aria-label="Cardápio e comanda" data-se="catalogo">
+  <div class="folha" data-sobe>
+    <h2 data-rotulo="catalogo">Cardápio</h2>
+    <p class="nota" id="nota" data-rotulo="montarNota">Toque num item para pôr na comanda</p>
+    <div id="lista" data-lista="catalogo">
+      <template>
+      <div class="grupo">
+        <h3 data-texto=".categoria"></h3>
+        <div data-lista=".itens">
+          <template><button type="button" class="item" data-attr="data-nome:.nome;data-valor:.preco"><span class="nome" data-texto=".nome"></span><span class="preco" data-se=".preco" data-preco=".preco"></span><small data-se=".desc" data-texto=".desc"></small><span class="mais" data-rotulo="montarPor">Pôr na comanda</span></button></template>
+        </div>
+      </div>
+      </template>
+      <div class="grupo" data-fixo data-se="pacotes.itens">
+        <h3 data-texto="pacotes.titulo"></h3>
+        <div data-lista="pacotes.itens">
+          <template><button type="button" class="item" data-attr="data-nome:.nome;data-valor:.preco"><span class="nome" data-texto=".nome"></span><span class="preco" data-se=".preco" data-preco=".preco"></span><small data-se=".desc" data-texto=".desc"></small><span class="mais" data-rotulo="montarPor">Pôr na comanda</span></button></template>
+        </div>
+      </div>
+    </div>
+    <p class="horas" id="horas"></p>
+  </div>
+  <div class="viva-lugar" data-viva-secao>
+    <aside class="comanda" aria-live="polite" data-viva-nativo="montar">
+      <h2 data-rotulo="montarTitulo">Comanda</h2>
+      <ul id="itens"><li class="vazio" data-rotulo="montarVazio">Nada ainda</li></ul>
+      <p class="total" data-com-preco><span data-rotulo="total">Total</span><span class="preco" id="total"></span></p>
+      <a class="btn" id="enviar" data-wa="wa.principal" data-rotulo="acao">Pedir no WhatsApp</a>
+      <a class="alt" id="alt" data-se="links" data-attr="href:links.0.url"><span data-rotulo="linksPrefixo">Ou peça pelo</span> <span data-texto="links.0.rotulo"></span></a>
+    </aside>
+    <div class="viva-generica" data-viva></div>
+  </div>
+</section>
+
+<figure class="faixa-foto" data-se="galeria.3"><img data-foto="galeria.3" width="2048" height="1365" loading="lazy"></figure>
+
+<section class="carta-fundo" id="carta" aria-label="A casa" data-se="textos.carta">
+  <div class="carta" data-sobe>
+    <img data-foto="galeria.4" width="1600" height="1041" loading="lazy">
+    <p class="assina" data-texto="textos.cartaAssina"></p>
+    <p class="papel" data-texto="textos.cartaPapel"></p>
+  </div>
+</section>
+
+<footer class="verso" id="endereco">
+  <div class="listra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="verso-corpo">
+    <div>
+      <h2 id="rodape-titulo" data-texto="textos.rodapeTitulo"></h2>
+      <p class="msg" id="rodape-msg"><span data-texto="textos.rodapeMsg"></span> <span data-com-preco data-texto="negocio.pagamento"></span></p>
+    </div>
+    <ul class="endereco">
+      <li><a data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></a></li>
+      <li><a data-wa="" data-texto="negocio.telefone"></a></li>
+      <li data-se="negocio.instagram"><a data-attr="href:negocio.linkInstagram">Instagram <span data-texto="negocio.instagram"></span></a></li>
+      <li><a data-attr="href:negocio.linkMapa" data-rotulo="comoChegar">Como chegar</a></li>
+      <li data-se="negocio.registro" data-texto="negocio.registro" class="registro"></li>
+    </ul>
+    <div class="selo" data-se="galeria.5"><img data-foto="galeria.5" width="1920" height="1920" loading="lazy"></div>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p><p data-se="privacidade" data-texto="privacidade"></p></details>
+  </div>
+</footer>
+</main>
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script src="../viva.js"></script>
+<script>
+// Script da página: lê tudo de SITE. Fonte, fotos da capa, status, horários, carta e a comanda.
+(function(){
+  var S=SITE,brl=MOTOR.brl,R=MOTOR.rotulo,H=S.horarios||{},T=S.textos||{},N=S.negocio||{};
+  var V=window.VIVA||{},comanda=V.nativo&&V.tipo==='montar';
+  function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1)}
+  // fonte fora do Google Fonts
+  if(S.tema&&S.tema.linkFontes){var lf=document.createElement('link');lf.rel='stylesheet';lf.href=S.tema.linkFontes;document.head.appendChild(lf);}
+
+  // textos com reserva tirada dos campos universais
+  var h1=document.getElementById('titulo');if(!T.titulo)h1.textContent=cap(N.tipo)||N.nome||'';
+  if(String(N.nome||'').length>14)document.querySelector('.marca').classList.add('longa'); // nome longo não empurra o botão
+  var rt=document.getElementById('rodape-titulo');if(!T.rodapeTitulo)rt.textContent=N.apelido||N.nome||'';
+  var rm=document.getElementById('rodape-msg');if(!rm.textContent.trim()||[].every.call(rm.children,function(s){return s.hidden||!s.textContent}))rm.hidden=true;
+  document.getElementById('cardapio').setAttribute('aria-label',R('catalogo','Cardápio')+(comanda?' e '+R('montarTitulo','Comanda').toLowerCase():''));
+
+  // fotos que se revezam na primeira tela: as três primeiras da galeria
+  var box=document.getElementById('foto'),chaves=(S.galeria&&S.galeria.length?S.galeria:['capa']).slice(0,3);
+  chaves.forEach(function(k){
+    var f=(S.fotos||{})[k];if(!f||!f.src)return;
+    var im=document.createElement('img');im.src=f.src;im.alt=f.alt||'';
+    if(box.children.length)im.loading='lazy';else im.className='on';
+    box.appendChild(im);
+  });
+  if(!box.children.length){box.hidden=true;document.getElementById('hero').classList.add('sem-foto');}
+
+  // status "aberto agora" pelo horário principal
+  var st=document.getElementById('status');
+  if(H.principal&&H.principal.dias){var s=statusAberto(H.principal.dias);st.querySelector('span').textContent=s.texto;if(s.aberto)st.classList.add('aberto');}
+  else st.hidden=true;
+
+  // linhas de horário embaixo do catálogo ("Terça a domingo, 18h às 23h30")
+  function linhas(h){return MOTOR.linhasHorario(h.dias||{}).filter(function(l){return !/, fechado$/.test(l)}).map(function(l){return l.replace(/–/g,' às ')});}
+  var out=[],lp=H.principal?linhas(H.principal):[],H2=H.secundario;
+  out=out.concat(lp);
+  if(H2&&H2.dias){
+    var le=linhas(H2),dia=function(l){return l.slice(0,l.indexOf(', '))},hr=function(l){return l.slice(l.indexOf(', ')+2)};
+    var t=H2.rotulo||'';
+    if(le.length===1&&lp.length===1&&dia(le[0])===dia(lp[0]))t+=', das '+hr(le[0]);
+    else if(le.length)t+=': '+le.join('; ');
+    if(H2.obs)t+='. '+H2.obs;
+    out.push(t);
+  }
+  var horas=document.getElementById('horas');
+  out.forEach(function(l,i){if(i)horas.appendChild(document.createElement('br'));horas.appendChild(document.createTextNode(l));});
+  if(!out.length)horas.hidden=true;
+
+  // carta da casa: um <p> por parágrafo; *trecho* vira marca-texto
+  var carta=document.querySelector('.carta'),assina=carta.querySelector('.assina');
+  (T.carta||[]).forEach(function(txt){
+    var p=document.createElement('p');
+    String(txt).split('*').forEach(function(pd,i){
+      if(!pd)return;
+      if(i%2){var sp=document.createElement('span');sp.className='destaque';sp.textContent=pd;p.appendChild(sp);}
+      else p.appendChild(document.createTextNode(pd));
+    });
+    carta.insertBefore(p,assina);
+  });
+
+  var itensBtn=document.querySelectorAll('#lista .item');
+  if(!comanda){
+    // sem a comanda: o catálogo vira só leitura e a primeira tela chama para a ação do negócio
+    [].forEach.call(itensBtn,function(b){var d=document.createElement('div');d.className='item';while(b.firstChild)d.appendChild(b.firstChild);d.querySelector('.mais').remove();b.parentNode.replaceChild(d,b);});
+    document.getElementById('nota').hidden=true;
+    document.getElementById('cardapio').classList.add('so-leitura');
+    var hb=document.getElementById('hero-btn');
+    if(V.tipo&&V.tipo!=='nenhum'){hb.href='#cardapio';hb.textContent=R('acao',(S.viva&&S.viva.titulo)||'Falar no WhatsApp');}
+    else{hb.href=MOTOR.wa((S.wa||{}).principal||'');hb.target='_blank';hb.rel='noopener';hb.textContent=R('acao','Falar no WhatsApp');}
+    return;
+  }
+
+  // comanda: cada toque soma um item; o pedido segue pronto para o WhatsApp
+  var pedido={},valor={},na=R('montarNa','na comanda'),W=S.wa||{};
+  [].forEach.call(itensBtn,function(b){
+    var n=b.getAttribute('data-nome');valor[n]=+b.getAttribute('data-valor')||0;
+    b.addEventListener('click',function(){pedido[n]=(pedido[n]||0)+1;b.classList.add('no-pedido');b.querySelector('.mais').textContent=pedido[n]+' '+na;desenha();});
+  });
+  function desenha(){
+    var ul=document.getElementById('itens'),t=0,ls=[];ul.innerHTML='';
+    Object.keys(pedido).forEach(function(n){
+      var q=pedido[n],v=q*valor[n];t+=v;ls.push(q+'x '+n);
+      var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+      a.textContent=q+'× '+n;b.className='preco';b.textContent=brl(v);li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+    });
+    document.getElementById('total').textContent=brl(t);
+    document.getElementById('enviar').href=MOTOR.wa((W.montar||W.principal||'')+':\n'+ls.join('\n')+(MOTOR.semPreco?'':'\nTotal: '+brl(t)));
+  }
+  document.getElementById('total').textContent=brl(0);
+})();
+// troca as fotos da capa devagar
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var fotos=document.querySelectorAll('#foto img'),i=0;
+  if(fotos.length>1)setInterval(function(){if(document.hidden)return;fotos[i].classList.remove('on');i=(i+1)%fotos.length;fotos[i].classList.add('on')},5500);
+})();
+</script>
+</body>
+</html>

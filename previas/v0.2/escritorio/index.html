@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévias v0.2 · escritorio</title>
+<style>
+:root{--bg:#f4f4f2;--surface:#e9e9e6;--ink:#1b1b1a;--muted:#55554f;--m:clamp(16px,3vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding:56px var(--m) 32px;max-width:1100px}
+header h1{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.03em;line-height:1}
+header p{margin-top:16px;max-width:66ch}
+nav.indice{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:12px var(--m)}
+nav.indice a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;background:var(--surface);text-decoration:none;font-weight:500}
+nav.indice a:hover{background:#dcdcd8}
+.grupo{padding:56px var(--m) 24px}
+.grupo>h2{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.02em;line-height:1.05}
+.grupo>p{margin-top:10px;max-width:70ch;color:var(--muted)}
+.var{padding:40px 0 56px}
+.cab{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:baseline;max-width:1200px}
+.cod{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:.85;letter-spacing:-.04em;grid-row:1/4}
+.cab h3{font-size:clamp(1.25rem,2vw,1.75rem);letter-spacing:-.02em;line-height:1.15}
+.cab dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin-top:6px;max-width:90ch}
+.cab dt{font-weight:600}
+.telas{display:flex;gap:24px;align-items:flex-start;margin-top:24px;flex-wrap:wrap}
+.tela p{font-size:14px;color:var(--muted);margin-top:8px}
+.janela{overflow:hidden;background:#fff}
+.janela iframe{border:0;transform-origin:0 0;display:block}
+.pc .janela{width:900px;height:562px}
+.pc iframe{width:1440px;height:900px;transform:scale(.625)}
+.cel .janela{width:293px;height:633px}
+.cel iframe{width:390px;height:844px;transform:scale(.75)}
+.abrir{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.abrir:hover{background:#333}
+.grupo:nth-of-type(even){background:var(--surface)}
+footer{padding:48px var(--m);color:var(--muted);font-size:15px;max-width:90ch}
+@media (max-width:1280px){.pc .janela{width:640px;height:400px}.pc iframe{transform:scale(.4444)}}
+@media (max-width:720px){.pc{display:none}.cab{grid-template-columns:1fr}.cod{grid-row:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Escritório: 17 modelos</h1>
+  <p>Os dois modelos aprovados na v0.1 (advocacia e contabilidade), mais 5 estilos com 3 variações cada. Cada modelo novo serve para advocacia ou contabilidade: basta trocar a profissão no bloco de configuração no topo do arquivo, e mudam os rótulos (OAB ou CRC), as seções e as regras (advocacia nunca mostra preço). Exemplos fictícios, com telefone DDD 00, sem depoimentos nem promessa de resultado. Para escolher, diga o código, por exemplo “D2”.</p>
+</header>
+<nav class="indice" aria-label="Estilos" id="indice"></nav>
+<main id="lista"></main>
+<footer>Fotos de acervos abertos, com autor e licença no rodapé de cada modelo. As janelas mostram a página em 1440 px e em 390 px. Role dentro de cada janela para ver a página inteira.</footer>
+<script>
+var grupos=[
+ {id:"atual",nome:"Atual",desc:"As pegadas aprovadas na v0.1 (ainda sem bloco de configuração).",itens:[
+   {cod:"V1",arq:"../../v0.1/d-advocacia.html",nome:"Moura Teles Advocacia",dir:"Pegada da v0.1, advocacia",ideia:"Modelo de advocacia da v0.1",viva:"Ver na página"},
+   {cod:"V2",arq:"v2.html",nome:"Dia 20 Contabilidade",dir:"Pegada da v0.1, contabilidade",ideia:"Modelo de contabilidade da v0.1",viva:"Ver na página"}]},
+ {id:"direto",nome:"Direto",desc:"Áreas ou serviços, como marcar a primeira conversa, horário e endereço logo na primeira tela.",itens:[
+   {cod:"D1",arq:"direto-1.html",nome:"Lemos Arruda Advocacia",dir:"Relatório impresso",ideia:"A pasta de documentos para a primeira conversa vira um informativo impresso",viva:"Escolhe a área e marca os documentos; a mensagem lista o que já tem e o que falta"},
+   {cod:"D2",arq:"direto-2.html",nome:"Prado Rocha Contabilidade",dir:"Categoria emprestada",ideia:"O escritório perto da estação vestido de quadro de partidas",viva:"Próximos períodos de atendimento calculados pelos horários"},
+   {cod:"D3",arq:"direto-3.html",nome:"Caldeira Viana Advocacia",dir:"Só tipografia",ideia:"O nome das duas sócias em duas linhas e duas cores é a primeira tela",viva:"“Quem atende o seu assunto”: profissional, o que cobre e o que levar"}]},
+ {id:"tecnologico",nome:"Tecnológico",desc:"O escritório apresentado como uma ferramenta digital bem feita, sempre informativa.",itens:[
+   {cod:"T1",arq:"tecnologico-1.html",nome:"Prumo Contabilidade",dir:"O produto em ação",ideia:"A lista de documentos de cada serviço vira o app da primeira tela",viva:"Checklist com progresso “2 de 5 prontos” e mensagem com o que falta"},
+   {cod:"T2",arq:"tecnologico-2.html",nome:"Valadares Leme Advocacia",dir:"Instrumento discreto",ideia:"As etapas de um processo trabalhista acompanham a leitura",viva:"Linha do tempo informativa; a mensagem cita a etapa escolhida"},
+   {cod:"T3",arq:"tecnologico-3.html",nome:"Balanço Contabilidade",dir:"Só tipografia",ideia:"“Contas em dia” dividido entre dois campos de cor",viva:"“Qual é o seu caso”: chaves que mostram o que cada situação implica"}]},
+ {id:"historia",nome:"História do local",desc:"A trajetória do escritório e da rua, sem autoelogio e sem ostentação.",itens:[
+   {cod:"H1",arq:"historia-1.html",nome:"Cordeiro & Vasques",dir:"A página é o objeto",ideia:"A placa de latão da escada, com os nomes mudando a cada geração",viva:"Controle por ano que troca a placa e a foto da época"},
+   {cod:"H2",arq:"historia-2.html",nome:"Organização Contábil Bettio",dir:"Capítulos de cor",ideia:"As cores das capas dos livros contábeis separam os capítulos",viva:"Folhinha do mês com dias de atendimento e prazos"},
+   {cod:"H3",arq:"historia-3.html",nome:"Prates Ramos Advocacia",dir:"A frase é o layout",ideia:"“Advocacia na Rua Direita” dividido em volta de fotos antigas da rua",viva:"O que levar na primeira conversa, por área"}]},
+ {id:"animado",nome:"Animado",desc:"Movimento discreto nos elementos, com cores sóbrias. Se o Windows estiver com “Efeitos de animação” desligado, o navegador mostra só esmaecimentos.",itens:[
+   {cod:"A1",arq:"animado-1.html",nome:"Vieira Lacerda Advocacia",dir:"A página é o objeto",ideia:"A pasta de documentos sobe e as áreas viram abas de arquivo",viva:"“O que levar”: marca tenho ou falta, e a mensagem sai pronta"},
+   {cod:"A2",arq:"animado-2.html",nome:"Mattos Teodoro Contabilidade",dir:"Relatório impresso",ideia:"A troca de contador como barra que se preenche por etapas",viva:"Calendário de obrigações por perfil, com “faltam N dias”"},
+   {cod:"A3",arq:"animado-3.html",nome:"Barreto Nogueira Advocacia",dir:"Só tipografia",ideia:"Cores da carteira de trabalho; a barra do topo muda a cada capítulo",viva:"Linha do tempo do processo, com o que fazer em cada etapa"}]},
+ {id:"premium",nome:"Premium",desc:"Acabamento de site de grande marca, sem ostentar estrutura.",itens:[
+   {cod:"P1",arq:"premium-1.html",nome:"Leme & Arruda Advocacia",dir:"Sala escura",ideia:"Os papéis para a primeira conversa como peças iluminadas",viva:"O que levar na primeira conversa, com mensagem pronta"},
+   {cod:"P2",arq:"premium-2.html",nome:"Prado Nunes Contabilidade",dir:"Um motivo só",ideia:"O dia de vencimento circulado vira o círculo de toda a página",viva:"“Trocar de contador” em 5 etapas"},
+   {cod:"P3",arq:"premium-3.html",nome:"Bastos Lima Advocacia",dir:"A frase é o layout",ideia:"“Advocacia [foto] na Vila Ipê”; o contato é uma frase para completar",viva:"A primeira conversa numa frase: área, dia e período"}]}
+];
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var ind=document.getElementById('indice'),lista=document.getElementById('lista');
+grupos.forEach(function(g){
+  ind.insertAdjacentHTML('beforeend','<a href="#'+g.id+'">'+esc(g.nome)+'</a>');
+  var h='<section class="grupo" id="'+g.id+'"><h2>'+esc(g.nome)+'</h2><p>'+esc(g.desc)+'</p>';
+  g.itens.forEach(function(it){
+    h+='<article class="var"><div class="cab"><span class="cod">'+esc(it.cod)+'</span><h3>'+esc(it.nome)+'</h3><p class="meta">'+esc(it.dir)+'</p><dl><dt>Ideia</dt><dd>'+esc(it.ideia)+'</dd><dt>Coisa viva</dt><dd>'+esc(it.viva)+'</dd></dl></div>'+
+      '<div class="telas"><div class="tela pc"><div class="janela"><iframe src="'+it.arq+'" title="'+esc(it.cod)+' no computador" loading="lazy"></iframe></div><p>Computador</p></div>'+
+      '<div class="tela cel"><div class="janela"><iframe src="'+it.arq+'" title="'+esc(it.cod)+' no celular" loading="lazy"></iframe></div><p>Celular</p></div></div>'+
+      '<a class="abrir" href="'+it.arq+'" target="_blank" rel="noopener">Abrir '+esc(it.cod)+' em tela cheia</a></article>';
+  });
+  lista.insertAdjacentHTML('beforeend',h+'</section>');
+});
+</script>
+</body>
+</html>

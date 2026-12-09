@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Serve para advocacia ou contabilidade: mude negocio.profissao.
+     - "advocacia": rótulos com OAB e "Áreas de atuação"; planos e
+       formas de pagamento NUNCA aparecem (regra da OAB).
+     - "contabilidade": rótulos com CRC e "Serviços"; os planos só
+       aparecem se a lista "planos" estiver preenchida.
+     O nome curto (apelido) vira o letreiro de duas linhas da primeira
+     tela: a primeira palavra em cima, o resto embaixo.
+     Horários em horas decimais (17.5 = 17h30); dia 0 = domingo.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Caldeira Viana Advocacia",
+    apelido: "Caldeira Viana",
+    tipo: "escritório de advocacia",
+    profissao: "advocacia",             // "advocacia" ou "contabilidade"
+    resumo: "Escritório de advocacia na Rua Quinze de Novembro, 88, Alto do Cedro. Aluguel, imóveis, consumidor e inventário.",
+    endereco: "Rua Quinze de Novembro, 88, 2º andar",
+    bairro: "Alto do Cedro",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000012",
+    telefone: "(00) 90000-0012",
+    email: "contato@exemplo.com.br",
+    instagram: "",
+    linkInstagram: "#",
+    linkMapa: "#",
+    atendimento: "No escritório ou por vídeo",
+    pagamento: ""                       // só contabilidade; em advocacia não aparece
+  },
+  tema: {
+    cores: {
+      cinza: "#e2e2e2", "cinza-2": "#d6d6d6", "cinza-3": "#cbcbcb", vinho: "#7d0c14", "vinho-2": "#650a10",
+      escuro: "#1f1416", "sobre-vinho": "#ececec", "vinho-suave": "#6e4347"
+    },
+    fontes: { texto: "Bricolage Grotesque:400;500;600" }
+  },
+  horarios: {
+    principal: { rotulo: "Escritório", dias: { 1: [[9, 18]], 2: [[9, 18]], 3: [[9, 18]], 4: [[9, 18]], 5: [[9, 16]] }, obs: "Primeira conversa com hora marcada" }
+  },
+  wa: {
+    conversa: "Olá, quero marcar uma primeira conversa com o escritório Caldeira Viana"
+  },
+  textos: {
+    apoio: "Advocacia no Alto do Cedro: aluguel, imóveis, consumidor e inventário. Primeira conversa marcada pelo WhatsApp.",
+    listaTexto: "Cada assunto fica com uma pessoa do escritório, do primeiro contato ao fim.",
+    quemTitulo: "Quem atende o seu assunto",
+    quemTexto: "Escolha o assunto. Aparecem o nome de quem atende, o que o assunto cobre e os papéis para levar.",
+    sobre: "O escritório fica no segundo andar do número 88 da Rua Quinze, ao lado do cartório do Alto do Cedro. Helena e Otávio atendem imóveis e aluguel; Joana atende consumidor e inventário. A primeira conversa pode ser no escritório ou por vídeo.",
+    contatoSaudacao: "Chamar no WhatsApp",
+    planosNota: ""
+  },
+  areas: [
+    { nome: "Aluguel e condomínio", resumo: "Para quem aluga, é dono ou mora em condomínio",
+      cobre: ["Contrato de aluguel: leitura e revisão", "Atraso de aluguel e despejo", "Devolução de caução e vistoria de saída", "Cobranças e regras de condomínio"],
+      documentos: ["RG e CPF", "Contrato de aluguel", "Comprovantes de pagamento", "Laudos de vistoria", "Mensagens trocadas com o dono ou a imobiliária"] },
+    { nome: "Compra e venda de imóvel", resumo: "Antes de assinar e depois da escritura",
+      cobre: ["Leitura do contrato antes de assinar", "Pesquisa de certidões do imóvel e do vendedor", "Escritura e registro no cartório", "Atraso na entrega de imóvel na planta"],
+      documentos: ["Contrato ou proposta de compra", "Matrícula atualizada do imóvel", "IPTU do ano", "RG e CPF de compradores e vendedores"] },
+    { nome: "Usucapião e regularização", resumo: "Para imóvel sem escritura em nome de quem mora",
+      cobre: ["Usucapião em cartório ou na Justiça", "Regularização de imóvel herdado", "Divisão de terreno entre família", "Averbação de construção"],
+      documentos: ["Contas de luz e água antigas", "Carnês de IPTU pagos", "Recibos ou contrato de compra informal", "Fotos do imóvel e do terreno"] },
+    { nome: "Consumidor", resumo: "Problemas com loja, banco, plano ou serviço",
+      cobre: ["Produto com defeito ou não entregue", "Cobrança indevida e nome negativado", "Plano de saúde: negativa de cobertura", "Cancelamento de contrato"],
+      documentos: ["Nota fiscal ou contrato", "Protocolos de atendimento", "Prints de conversas e e-mails", "Extratos com a cobrança"] },
+    { nome: "Inventário", resumo: "Partilha de bens depois de um falecimento",
+      cobre: ["Inventário em cartório, quando todos concordam", "Inventário judicial", "Alvará para valores em conta", "Venda de imóvel durante o inventário"],
+      documentos: ["Certidão de óbito", "Documentos dos herdeiros", "Matrículas dos imóveis", "Extratos de contas e aplicações"] }
+  ],
+  equipe: [
+    { nome: "Helena Caldeira", registro: "OAB/XX 000.130", formacao: "Advogada. Direito imobiliário", areas: ["Aluguel e condomínio", "Compra e venda de imóvel", "Usucapião e regularização"] },
+    { nome: "Otávio Caldeira Neto", registro: "OAB/XX 000.132", formacao: "Advogado. Direito imobiliário e sucessões", areas: ["Compra e venda de imóvel", "Usucapião e regularização", "Inventário"] },
+    { nome: "Joana Viana Prates", registro: "OAB/XX 000.131", formacao: "Advogada. Direito do consumidor e sucessões", areas: ["Consumidor", "Inventário"] }
+  ],
+  faq: [
+    { pergunta: "O dono pode ficar com a caução?", resposta: "Só para cobrir aluguel atrasado ou dano registrado na vistoria. O resto volta corrigido no fim do contrato." },
+    { pergunta: "Imóvel sem escritura pode ser vendido?", resposta: "Pode haver contrato de compra, mas a propriedade só passa com a escritura registrada. A regularização costuma vir antes." },
+    { pergunta: "Quanto tempo leva uma usucapião em cartório?", resposta: "Depende do cartório e dos documentos. Na primeira conversa dá para ver o que já existe e o que falta." },
+    { pergunta: "Comprei pela internet e quero devolver. Pode?", resposta: "Compras fora da loja física podem ser canceladas em até sete dias do recebimento, sem precisar de motivo." },
+    { pergunta: "Meu nome foi negativado por uma dívida que não reconheço. E agora?", resposta: "Guarde os protocolos e peça à empresa a origem da cobrança por escrito. Esses papéis contam na conversa." },
+    { pergunta: "Inventário pode ser feito em cartório?", resposta: "Pode, quando todos os herdeiros são maiores, capazes e concordam com a divisão. É obrigatório ter advogado." },
+    { pergunta: "A primeira conversa pode ser por vídeo?", resposta: "Pode. O link chega pelo WhatsApp, e os documentos podem ser enviados antes em foto." }
+  ],
+  artigos: [
+    { titulo: "Vistoria de saída: o que fotografar", resumo: "Uma lista para o último dia no imóvel alugado.", data: "20/11/2026" },
+    { titulo: "Matrícula do imóvel, linha por linha", resumo: "Como ler o documento antes de comprar.", data: "06/11/2026" },
+    { titulo: "Direito de arrependimento nas compras on-line", resumo: "Os sete dias e como pedir o cancelamento.", data: "23/10/2026" },
+    { titulo: "Usucapião em cartório: os papéis", resumo: "O que juntar para começar o pedido.", data: "09/10/2026" }
+  ],
+  planos: [],                           // só contabilidade: [{ nome, preco, desc }]
+  privacidade: "Os dados enviados pelo formulário ou pelo WhatsApp (nome, telefone e assunto) servem só para marcar e fazer o atendimento. Responsável: Helena Caldeira. Para pedir a exclusão, escreva para contato@exemplo.com.br. Este site não usa cookies de rastreamento.",
+  formulario: { assuntos: [] },         // vazio = usa os nomes das áreas
+  fotos: {
+    livros: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Hampshire_County_Law_Books.jpg/960px-Hampshire_County_Law_Books.jpg", alt: "Lombadas de livros de registro antigos, em couro", credito: "“Hampshire County Law Books”, Whoisjohngalt, CC BY-SA 4.0" },
+    maquina: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Remington_typewriter_1907_%2802%29.jpg/960px-Remington_typewriter_1907_%2802%29.jpg", alt: "Máquina de escrever de 1907 sobre uma mesa de madeira", credito: "“Remington typewriter 1907 (02)”, Gianni Careddu, CC BY-SA 4.0" },
+    fichario: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Card_catalogue_drawers.jpg/1920px-Card_catalogue_drawers.jpg", alt: "Parede de gavetas de fichário com puxadores de metal", credito: "“Card catalogue drawers”, Carolina Prysyazhnyuk, CC BY-SA 2.0" },
+    salao: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Copyright_Card_Catalog_Files.jpg/960px-Copyright_Card_Catalog_Files.jpg", alt: "Sala de arquivo com móveis de fichário em madeira", credito: "“Copyright Card Catalog Files”, Michael Holley, domínio público" },
+    carbono: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Backlit_carbon_paper.jpg/960px-Backlit_carbon_paper.jpg", alt: "Papel-carbono contra a luz, com a escrita marcada", credito: "“Backlit carbon paper”, Brent Gilliard, CC BY-SA 2.0" }
+  },
+  aviso: "Exemplo fictício: escritório, nomes, números de OAB, endereço e telefone são de exemplo."
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<script>
+// Rótulos por profissão (não precisa mexer): troca OAB/CRC, "Áreas de atuação"/"Serviços" e o tipo do Google.
+(function (S) {
+  var n = S.negocio || (S.negocio = {}), c = n.profissao === 'contabilidade';
+  S.rotulos = c
+    ? { areas: 'Serviços', area: 'serviço', equipe: 'Equipe', responsaveis: 'Responsável técnico', aviso: 'As informações desta página são gerais e não substituem a análise do seu caso por um contador.' }
+    : { areas: 'Áreas de atuação', area: 'área', equipe: 'Advogados', responsaveis: 'Advogados responsáveis', aviso: 'As informações desta página são gerais e não substituem a conversa com um advogado.' };
+  n.schema = c ? 'AccountingService' : 'LegalService';
+  if (!c) { S.planos = []; n.pagamento = ''; }
+})(window.SITE);
+</script>
+<style>
+:root{
+  --cinza:#e2e2e2;--cinza-2:#d6d6d6;--cinza-3:#cbcbcb;--vinho:#7d0c14;--vinho-2:#650a10;
+  --escuro:#1f1416;--sobre-vinho:#ececec;--vinho-suave:#6e4347;
+  --s-disp:clamp(4.25rem,1rem + 12.6vw,13.5rem);
+  --s-head:clamp(2rem,1.3rem + 3vw,4rem);
+  --s-lead:clamp(1.3125rem,1.1rem + .8vw,1.875rem);
+  --s-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --s-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --m:clamp(16px,2.8vw,40px);
+  --f:var(--fonte-texto,"Bricolage Grotesque",system-ui,sans-serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cinza);color:var(--escuro);font:400 var(--s-body)/1.5 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:.92;text-wrap:balance}
+p{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--vinho);color:var(--sobre-vinho);font:500 var(--s-body)/1.1 var(--f);text-decoration:none;border:0;border-radius:999px;cursor:pointer;text-align:center;transition:background-color .15s ease-out,transform .15s ease-out}
+.btn:hover{background:var(--vinho-2)}
+.btn:active{transform:scale(.98)}
+.btn.claro{background:var(--sobre-vinho);color:var(--vinho)}
+.btn.claro:hover{background:#ffffff}
+.foto{filter:grayscale(1) contrast(1.05)}
+.js [data-sobe]>*{opacity:0;transform:translateY(20px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* primeira tela: o nome em duas linhas e duas tintas, a informação embaixo */
+.abre{min-height:100svh;display:grid;grid-template-rows:auto auto 1fr;padding:0 var(--m)}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-size:var(--s-small)}
+.topo .mono{font-weight:600;font-size:var(--s-body);text-decoration:none;letter-spacing:-.02em}
+.topo nav{display:flex;align-items:center;gap:24px}
+.topo nav a:not(.btn){text-decoration:none;padding:12px 0}
+.topo nav a:not(.btn):hover{text-decoration:underline}
+.topo .btn{min-height:44px;padding:0 18px;font-size:var(--s-small)}
+.abre h1{font-size:var(--s-disp);line-height:.84;letter-spacing:-.045em;margin-top:6vh}
+.abre h1 span{display:block}
+.abre h1 .l1{color:var(--vinho)}
+.abre h1 .l2{color:var(--escuro)}
+.base{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:end;padding:36px 0 40px}
+.base .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px}
+.base .info h2{font-size:var(--s-small);font-weight:600;letter-spacing:0;line-height:1.3;color:var(--vinho)}
+.base .info p,.base .info li{font-size:var(--s-body)}
+.base .info .areas-l{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:4px 0}
+.base .info .areas-l li:not(:last-child)::after{content:"\00a0·\00a0";color:var(--vinho)}
+.base .status{font-weight:600;color:var(--vinho)}
+.base .direita{display:grid;gap:22px;justify-items:end;text-align:right}
+.base .direita p{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);line-height:1.3;max-width:34ch}
+.planos-mini{grid-column:1/-1}
+.planos-mini ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 28px}
+.preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* lista de áreas em coluna estreita, com fotos ao lado */
+.lista{display:grid;grid-template-columns:22% minmax(0,560px) minmax(0,1fr);gap:0 56px;padding:170px var(--m) 170px 0;align-items:start}
+.lista .col{grid-column:2;min-width:0}
+.lista h2{font-size:var(--s-lead);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.lista .intro{margin-top:12px;color:var(--vinho-suave)}
+.lista ul{list-style:none;margin-top:32px}
+.lista li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:10px 0}
+.lista li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--vinho);align-self:center}
+.lista li b{font-weight:500}
+.lista li small{grid-column:2;font-size:var(--s-small);color:var(--vinho-suave)}
+.lista li .quem-l{grid-column:3;grid-row:1;font-size:var(--s-small);color:var(--vinho-suave);text-align:right}
+.lista .fotos{grid-column:3;display:grid;gap:12px}
+.lista .fotos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.lista .fotos img+img{width:72%;justify-self:end}
+
+/* quem atende: campo vinho inteiro */
+.quem{background:var(--vinho);color:var(--sobre-vinho);padding:150px var(--m)}
+.quem .cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:end}
+.quem h2{font-size:var(--s-head);max-width:16ch}
+.quem .cab p{max-width:42ch}
+.escolhas{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:48px}
+.escolhas label{position:relative;cursor:pointer}
+.escolhas input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.escolhas span{display:inline-flex;align-items:center;min-height:48px;font-size:var(--s-lead);font-weight:500;letter-spacing:-.02em;opacity:.72;text-decoration:underline transparent;text-decoration-thickness:3px;text-underline-offset:8px;transition:opacity .15s ease-out,text-decoration-color .15s ease-out}
+.escolhas label:hover span{opacity:1}
+.escolhas input:checked+span{opacity:1;text-decoration-color:currentColor}
+.escolhas input:focus-visible+span{outline:3px solid var(--sobre-vinho);outline-offset:3px}
+.resposta{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr);gap:40px 56px;margin-top:64px}
+.resposta .nomes{list-style:none;display:grid;gap:18px;align-content:start}
+.resposta .nomes b{display:block;font-size:var(--s-head);font-weight:600;letter-spacing:-.04em;line-height:.95}
+.resposta h3{font-size:var(--s-body);font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:10px}
+.resposta ul.l{list-style:none;display:grid;gap:8px}
+.resposta .acao{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+
+.largura img{width:100%;height:clamp(280px,46vw,680px);object-fit:cover}
+
+/* perguntas como texto corrido */
+.faq{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:32px 56px;padding:160px var(--m)}
+.faq h2{font-size:var(--s-lead);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.lado-faq img{margin-top:32px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.faq .cols{columns:2;column-gap:56px;line-height:1.55}
+.faq .cols p{break-inside:avoid;margin-bottom:20px}
+.faq .cols b{font-weight:600}
+.faq .aviso{color:var(--vinho-suave)}
+
+/* sobre: fatos ao lado, parágrafo largo, listas da equipe e dos artigos */
+.sobre{background:var(--cinza-2);padding:150px var(--m)}
+.sobre .linha{display:grid;grid-template-columns:34% minmax(0,1fr)}
+.sobre .linha+.linha{margin-top:110px}
+.fatos{list-style:none;display:grid;gap:18px;font-size:var(--s-small);align-content:start;padding-right:40px}
+.fatos span{display:block;color:var(--vinho-suave)}
+.fatos b{font-weight:500}
+.sobre .largo{font-size:var(--s-lead);line-height:1.35;max-width:46ch}
+.sobre h2{font-size:var(--s-small);font-weight:600;letter-spacing:0;line-height:1.3;color:var(--vinho)}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px}
+.duas ul{list-style:none;display:grid;gap:14px}
+.duas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.duas li b{font-weight:600}
+.duas li small{grid-column:1/-1;font-size:var(--s-small);color:var(--vinho-suave)}
+.duas li .r{font-size:var(--s-small);color:var(--vinho-suave);font-variant-numeric:tabular-nums}
+.duas h3{font-size:var(--s-small);font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:14px}
+
+/* contato: endereço em linhas grandes */
+.contato{padding:150px 0 0}
+.rotas #horas-curtas{display:block;padding-top:28px;font-size:var(--s-lead);line-height:1.25;letter-spacing:-.01em}
+.rotas>*{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:clamp(84px,10vw,150px);padding:0 var(--m) 18px;font-size:clamp(1.75rem,.8rem + 4.6vw,5.25rem);line-height:1;letter-spacing:-.035em;font-weight:400;text-decoration:none;overflow-wrap:anywhere}
+.rotas>:nth-child(odd){background:var(--cinza-2)}
+.rotas a:hover{color:var(--vinho)}
+.rotas .com-foto img{width:clamp(56px,8vw,120px);aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;align-self:center}
+.rotas .ola{background:var(--vinho)!important;color:var(--sobre-vinho)}
+.rotas .ola:hover{color:var(--sobre-vinho)}
+.rotas .ola .seta{flex:none;display:grid;place-items:center;width:.9em;height:.9em;border-radius:50%;background:var(--sobre-vinho);color:var(--vinho);transition:transform .15s ease-out}
+.rotas .ola:hover .seta{transform:translateX(6px)}
+.rotas .seta svg{width:50%;height:50%}
+.form{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:96px var(--m) 150px}
+.form h3{font-size:var(--s-lead);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.form .lado p{margin-top:12px;max-width:36ch}
+.form form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.form label{font-weight:500;font-size:var(--s-small)}
+.form input,.form select{display:block;width:100%;min-height:54px;margin-top:6px;padding:0 14px;background:#f2f2f2;color:var(--escuro);border:2px solid var(--escuro);font:400 var(--s-body) var(--f)}
+.form .envio{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font-size:var(--s-small)}
+
+/* rodapé no campo vinho */
+.pe{background:var(--vinho);color:var(--sobre-vinho);padding:64px var(--m) 28px;min-height:90svh;display:grid;grid-template-rows:auto 1fr auto}
+.pe .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;font-size:var(--s-small)}
+.pe h2{font-size:var(--s-small);font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:6px}
+.pe ul{list-style:none;display:grid;gap:6px}
+.pe a{text-underline-offset:3px}
+.pe .baixo{align-self:end}
+.pe .nome{font-size:clamp(3rem,13.2vw,14rem);font-weight:600;letter-spacing:-.05em;line-height:.85;white-space:nowrap;margin-top:72px}
+.pe .legal{margin-top:20px;font-size:var(--s-small);max-width:60ch}
+.creditos{font-size:var(--s-small);margin-top:6px}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:60ch;margin-top:6px}
+.fixo{display:none}
+
+@media (max-width:900px){
+  .topo nav a:not(.btn){display:none}
+  .abre{min-height:0}
+  .abre h1{font-size:clamp(3.5rem,19vw,10rem);margin-top:48px}
+  .base{grid-template-columns:minmax(0,1fr);padding:28px 0 48px;gap:28px}
+  .base .direita{order:-1;justify-items:start;text-align:left}
+  .base .direita p{font-size:var(--s-body)}
+  .base .info{grid-template-columns:minmax(0,1fr)}
+  .lista{grid-template-columns:minmax(0,1fr);padding:96px var(--m);gap:40px}
+  .lista .col,.lista .fotos{grid-column:1}
+  .lista li{grid-template-columns:16px minmax(0,1fr);padding:12px 0}
+  .lista li .quem-l{grid-column:2;grid-row:auto;text-align:left}
+  .quem{padding:96px var(--m)}
+  .quem .cab{grid-template-columns:minmax(0,1fr)}
+  .resposta{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:44px}
+  .faq{grid-template-columns:minmax(0,1fr);padding:96px var(--m)}
+  .faq .cols{columns:1}
+  .lado-faq img{max-width:320px;aspect-ratio:4/3}
+  .sobre{padding:96px var(--m)}
+  .sobre .linha{grid-template-columns:minmax(0,1fr);gap:28px}
+  .sobre .linha .largo{order:-1}
+  .sobre .linha+.linha{margin-top:64px}
+  .fatos{grid-template-columns:repeat(2,minmax(0,1fr));padding-right:0}
+  .duas{grid-template-columns:minmax(0,1fr);gap:40px}
+  .contato{padding-top:96px}
+  .rotas>*{font-size:clamp(1.375rem,6.6vw,2.75rem);min-height:84px}
+  .form{grid-template-columns:minmax(0,1fr);padding:72px var(--m) 96px;gap:24px}
+  .form form{grid-template-columns:minmax(0,1fr)}
+  .form .envio .btn{width:100%}
+  .pe{min-height:0;padding-bottom:96px}
+  .pe .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pe .nome{white-space:normal;font-size:clamp(3rem,19vw,9rem)}
+  .fixo{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px;background:var(--cinza);transform:translateY(110%);transition:transform .25s ease-out}
+  .js .fixo{display:block}
+  .fixo.on{transform:none}
+  .fixo .btn{width:100%}
+}
+@media (max-width:520px){.pe .cols{grid-template-columns:minmax(0,1fr)}.fatos{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="abre" data-attr="aria-label:negocio.nome">
+  <header class="topo">
+    <a class="mono" href="#" id="mono" data-texto="negocio.nome"></a>
+    <nav aria-label="Seções"><a href="#areas" data-texto="rotulos.areas"></a><a href="#quem">Quem atende</a><a href="#contato">Contato</a><a class="btn" data-wa="wa.conversa">Marcar conversa</a></nav>
+  </header>
+  <h1 id="nome"><span class="l1"></span><span class="l2"></span></h1>
+  <div class="base">
+    <div class="info">
+      <ul class="areas-l" data-attr="aria-label:rotulos.areas" data-lista="areas"><template><li data-texto=".nome"></li></template></ul>
+      <div><h2>Horário</h2><p class="status" data-status="horarios.principal"></p><p data-horario="horarios.principal"></p></div>
+      <div><h2>Endereço</h2><p><a data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></a></p><p data-texto="negocio.atendimento"></p></div>
+      <div class="planos-mini" data-se="planos"><h2>Planos, a partir de</h2>
+        <ul data-lista="planos"><template><li><span data-texto=".nome"></span> <span class="preco" data-preco-curto=".preco"></span></li></template></ul>
+        <p data-texto="textos.planosNota"></p>
+      </div>
+    </div>
+    <div class="direita">
+      <p data-texto="textos.apoio"></p>
+      <a class="btn" data-wa="wa.conversa">Marcar primeira conversa</a>
+    </div>
+  </div>
+</section>
+
+<section class="lista" id="areas" aria-labelledby="t-areas">
+  <div class="col" data-sobe>
+    <h2 id="t-areas" data-texto="rotulos.areas"></h2>
+    <p class="intro" data-texto="textos.listaTexto"></p>
+    <ul id="lista-areas" data-lista="areas"><template><li><b data-texto=".nome"></b><span class="quem-l"></span><small data-texto=".resumo"></small></li></template></ul>
+  </div>
+  <div class="fotos">
+    <img class="foto" data-foto="livros" width="960" height="686" loading="lazy">
+    <img class="foto" data-foto="maquina" width="960" height="640" loading="lazy">
+  </div>
+</section>
+
+<section class="quem" id="quem" aria-labelledby="t-quem">
+  <div class="cab">
+    <h2 id="t-quem" data-texto="textos.quemTitulo"></h2>
+    <p data-texto="textos.quemTexto"></p>
+  </div>
+  <div class="escolhas" role="radiogroup" aria-labelledby="t-quem" id="escolhas"></div>
+  <div class="resposta" aria-live="polite">
+    <ul class="nomes" id="r-nomes"></ul>
+    <div><h3>O que cobre</h3><ul class="l" id="r-cobre"></ul></div>
+    <div><h3>Papéis para levar</h3><ul class="l" id="r-docs"></ul></div>
+    <div class="acao"><a class="btn claro" id="r-marcar" data-wa="wa.conversa">Marcar conversa</a><span id="r-nota"></span></div>
+  </div>
+</section>
+
+<figure class="largura"><img class="foto" data-foto="fichario" width="1920" height="1285" loading="lazy"></figure>
+
+<section class="faq" id="perguntas" aria-labelledby="t-faq" data-se="faq">
+  <div class="lado-faq"><h2 id="t-faq">Perguntas</h2><img class="foto" data-foto="salao" width="960" height="720" loading="lazy"></div>
+  <div class="cols" data-lista="faq">
+    <template><p><b data-texto=".pergunta"></b> <span data-texto=".resposta"></span></p></template>
+    <p class="aviso" data-fixo data-texto="rotulos.aviso"></p>
+  </div>
+</section>
+
+<section class="sobre" aria-labelledby="t-sobre">
+  <h2 id="t-sobre" class="sr">O escritório</h2>
+  <div class="linha" data-sobe>
+    <ul class="fatos">
+      <li><span>Endereço</span><b data-texto="negocio.endereco"></b></li>
+      <li><span>Bairro</span><b data-texto="negocio.bairro"></b></li>
+      <li><span>Atendimento</span><b data-texto="negocio.atendimento"></b></li>
+    </ul>
+    <p class="largo" data-texto="textos.sobre"></p>
+  </div>
+  <div class="linha" data-sobe>
+    <h2 data-texto="rotulos.equipe"></h2>
+    <div class="duas">
+      <div><h3 class="sr" data-texto="rotulos.equipe"></h3>
+        <ul data-lista="equipe"><template><li><b data-texto=".nome"></b><span class="r" data-texto=".registro"></span><small data-texto=".formacao"></small></li></template></ul>
+      </div>
+      <div data-se="artigos"><h3>Artigos</h3>
+        <ul data-lista="artigos"><template><li><b data-texto=".titulo"></b><span class="r" data-texto=".data"></span><small data-texto=".resumo"></small></li></template></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato" aria-labelledby="t-cont">
+  <h2 id="t-cont" class="sr">Contato</h2>
+  <div class="rotas">
+    <p class="com-foto"><span data-texto="negocio.nome"></span><img class="foto" data-foto="carbono" width="960" height="720" loading="lazy"></p>
+    <a data-attr="href:negocio.linkMapa" data-texto="negocio.endereco"></a>
+    <p data-texto="negocio.bairro"></p>
+    <p id="horas-curtas"></p>
+    <a data-tel data-texto="negocio.telefone"></a>
+    <a class="ola" data-wa="wa.conversa"><span data-texto="textos.contatoSaudacao"></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+  <div class="form">
+    <div class="lado"><h3>Ou deixe o pedido aqui</h3><p>Nome, telefone e assunto. O formulário abre o WhatsApp com a mensagem pronta e nada fica guardado neste site.</p></div>
+    <form id="form" novalidate>
+      <label>Seu nome<input id="f-nome" autocomplete="name" required></label>
+      <label>Telefone<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <label>Assunto<select id="f-assunto"></select></label>
+      <div class="envio"><button class="btn" type="submit">Enviar pelo WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pe">
+  <div class="cols">
+    <div><h2>Endereço</h2><p><span data-texto="negocio.endereco"></span><br><span data-texto="negocio.bairro"></span></p><p><a data-attr="href:negocio.linkMapa">Como chegar</a></p></div>
+    <div><h2>Horário</h2><p data-horario="horarios.principal"></p></div>
+    <div><h2>Contato</h2><ul><li><a data-wa="wa.conversa">WhatsApp <span data-texto="negocio.telefone"></span></a></li><li><a data-tel>Ligar</a></li><li><a id="mail" data-texto="negocio.email"></a></li><li data-se="negocio.instagram"><a data-attr="href:negocio.linkInstagram" data-texto="negocio.instagram"></a></li><li data-se="negocio.pagamento" data-texto="negocio.pagamento"></li></ul></div>
+    <div><h2 data-texto="rotulos.responsaveis"></h2><ul data-lista="equipe"><template><li><span data-texto=".nome"></span>, <span data-texto=".registro"></span></li></template></ul></div>
+  </div>
+  <div></div>
+  <div class="baixo">
+    <p class="nome" aria-hidden="true" data-texto="negocio.apelido"></p>
+    <p class="legal"><b>Privacidade.</b> <span data-texto="privacidade"></span></p>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+</footer>
+<div class="fixo" id="fixo"><a class="btn" data-wa="wa.conversa">Marcar primeira conversa</a></div>
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+// Coisa viva: escolher o assunto e ver quem do escritório atende, o que cobre e o que levar; o pedido sai com o nome da pessoa.
+(function () {
+  var S = SITE, A = S.areas || [], E = S.equipe || [];
+  function el(t, txt, c) { var e = document.createElement(t); if (txt != null) e.textContent = txt; if (c) e.className = c; return e; }
+  function primeiro(n) { return String(n || '').split(' ')[0]; }
+  function lista(arr) { return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1]; }
+  function quem(a) { return E.filter(function (p) { return (p.areas || []).indexOf(a.nome) >= 0; }); }
+
+  // nome em duas linhas: primeira palavra em cima, o resto embaixo
+  var ap = S.negocio.apelido || S.negocio.nome || '', partes = ap.split(' ');
+  var h1 = document.getElementById('nome');
+  h1.querySelector('.l1').textContent = partes[0];
+  h1.querySelector('.l2').textContent = partes.slice(1).join(' ');
+  h1.setAttribute('aria-label', S.negocio.nome);
+  var ini = ap.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 3);
+  document.getElementById('mono').textContent = ini;
+  document.getElementById('mono').setAttribute('aria-label', S.negocio.nome);
+  var mail = document.getElementById('mail');
+  if (S.negocio.email) mail.href = 'mailto:' + S.negocio.email; else mail.parentNode.hidden = true;
+  var hc = document.getElementById('horas-curtas');
+  MOTOR.linhasHorario((S.horarios.principal || {}).dias || {}).filter(function (l) { return !/fechado$/.test(l); }).forEach(function (l, i) {
+    if (i) hc.appendChild(document.createTextNode('; '));
+    var sp = el('span', l); sp.style.whiteSpace = 'nowrap'; hc.appendChild(sp);
+  });
+
+  // quem atende, na lista de áreas
+  [].forEach.call(document.querySelectorAll('#lista-areas li'), function (li, i) {
+    li.querySelector('.quem-l').textContent = lista(quem(A[i]).map(function (p) { return primeiro(p.nome); }));
+  });
+
+  var box = document.getElementById('escolhas'), nomes = document.getElementById('r-nomes');
+  var cobre = document.getElementById('r-cobre'), docs = document.getElementById('r-docs');
+  var marcar = document.getElementById('r-marcar'), nota = document.getElementById('r-nota');
+  function mostrar(i) {
+    var a = A[i], P = quem(a);
+    nomes.textContent = ''; cobre.textContent = ''; docs.textContent = '';
+    (P.length ? P : [{ nome: S.negocio.nome, registro: '' }]).forEach(function (p) {
+      var li = el('li'); li.appendChild(el('b', p.nome)); li.appendChild(el('span', [p.registro, p.formacao].filter(Boolean).join('. '))); nomes.appendChild(li);
+    });
+    (a.cobre || []).forEach(function (c) { cobre.appendChild(el('li', c)); });
+    (a.documentos || []).forEach(function (d) { docs.appendChild(el('li', d)); });
+    var com = P.map(function (p) { return p.nome; });
+    var msg = S.wa.conversa + ' sobre ' + a.nome.toLowerCase() + (com.length === 1 ? ', com ' + com[0] : '') + '.';
+    marcar.href = MOTOR.wa(msg);
+    marcar.textContent = com.length === 1 ? 'Marcar com ' + primeiro(com[0]) : 'Marcar conversa';
+    nota.textContent = com.length > 1 ? 'O escritório indica quem atende na resposta.' : '';
+  }
+  A.forEach(function (a, i) {
+    var l = el('label'), r = el('input'); r.type = 'radio'; r.name = 'assunto'; r.value = i; if (!i) r.checked = true;
+    l.appendChild(r); l.appendChild(el('span', a.nome)); box.appendChild(l);
+  });
+  box.addEventListener('change', function (e) { mostrar(+e.target.value); });
+  if (A.length) mostrar(0); else document.getElementById('quem').hidden = true;
+
+  // formulário mínimo pelo WhatsApp
+  var fa = document.getElementById('f-assunto');
+  var assuntos = (S.formulario && S.formulario.assuntos && S.formulario.assuntos.length) ? S.formulario.assuntos : A.map(function (a) { return a.nome; }).concat('Outro assunto');
+  assuntos.forEach(function (t) { fa.appendChild(el('option', t)); });
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = document.getElementById('f-nome');
+    if (!nome.value.trim()) { nome.focus(); nome.setCustomValidity('Escreva seu nome para a mensagem sair completa'); nome.reportValidity(); nome.setCustomValidity(''); return; }
+    var tel = document.getElementById('f-tel').value.trim();
+    window.open(MOTOR.wa(S.wa.conversa + ' sobre ' + fa.value.toLowerCase() + '.\nNome: ' + nome.value.trim() + (tel ? '\nTelefone: ' + tel : '')), '_blank', 'noopener');
+  });
+
+  // barra fixa do celular: depois da primeira tela, e some onde já há botão
+  var fixo = document.getElementById('fixo'), abre = document.querySelector('.abre'), passou = false, vistos = 0;
+  var alvos = [].slice.call(document.querySelectorAll('.quem,.contato,.pe'));
+  function barra() { fixo.classList.toggle('on', passou && !vistos); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; barra(); }).observe(abre);
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target._v = x.isIntersecting; }); vistos = alvos.filter(function (t) { return t._v; }).length; barra(); });
+    alvos.forEach(function (t) { io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>

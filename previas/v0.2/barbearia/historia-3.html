@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, serviços, equipe, história e fotos.
+     Preços em número (45 = R$ 45,00). Horários em horas decimais
+     (18.5 = 18h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Barbearia Nogueira",
+    apelido: "Nogueira",
+    tipo: "barbearia",
+    schema: "HairSalon",                // tipo do Google: HairSalon, BeautySalon, LegalService...
+    resumo: "Avô, pai e neta, cada um na sua cadeira, na Rua Padre Vitoriano, 1207, Vila Ipê-Roxo.",
+    endereco: "Rua Padre Vitoriano, 1207",
+    bairro: "Vila Ipê-Roxo",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000043",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0043",        // como aparece na tela
+    email: "",
+    instagram: "@barbearianogueira",    // deixe "" para esconder
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, cartão de débito e crédito, dinheiro"
+  },
+  meta: {
+    titulo: "Barbearia Nogueira · três gerações desde 1971 (prévia)",
+    descricao: "Barbearia de família na Rua Padre Vitoriano, 1207, Vila Ipê-Roxo. Avô, pai e neta, cada um na sua cadeira. Corte a R$ 45. Agende pelo WhatsApp."
+  },
+  regras: { precos: true },             // false: nenhum preço aparece (ex.: advocacia)
+  tema: {
+    // accent é o laranja do botão; field-1 é o fundo escuro da primeira tela, field-2 o do rodapé
+    cores: {
+      bg: "#ffffff", surface: "#f4f4f2", ink: "#1f2b4d", muted: "#5c6378", accent: "#f7941d", "accent-ink": "#1f2b4d",
+      "field-1": "#05070a", "field-1-ink": "#ffffff", "field-2": "#e3e1dc", "field-2-ink": "#1f2b4d"
+    },
+    fontes: { titulo: "Young Serif:400", texto: "Source Serif 4:400;600" },
+    reserva: { titulo: "Georgia, serif", texto: "Georgia, serif" },  // fontes usadas enquanto as do Google carregam
+    opsz: { "Source Serif 4": "8..60" }   // fontes com tamanho óptico (eixo opsz) e a faixa dele; {} se a fonte não tiver
+  },
+  horarios: {
+    principal: { rotulo: "Barbearia", dias: { 2: [[9, 20]], 3: [[9, 20]], 4: [[9, 20]], 5: [[9, 20]], 6: [[8, 16]] } }
+    // secundario: { rotulo: "Entrega", dias: {...}, obs: "..." }   opcional, aparece no endereço
+  },
+  // textos de interface (opcionais): acao (botões), catalogo (menu e link de preços), equipe (menu), historia, endereco...
+  rotulos: {},
+  wa: {
+    principal: "Olá, quero agendar um corte na Barbearia Nogueira. Qual horário tem livre?",   // botões "Agendar no WhatsApp"
+    cadeira: "Olá, quero agendar com {quem}.",                                    // link embaixo de cada pessoa da equipe
+    agendar: "Olá, quero agendar {servico} com {quem}{dia}. Tem horário?"         // "Em qual cadeira?"
+  },
+  // parte interativa: "agendar" = "Em qual cadeira?" desta página; "montar" e "checklist" usam a versão genérica
+  viva: { tipo: "agendar" },
+  // Serviços: o primeiro aparece na primeira tela. duracao em minutos.
+  // categoria: aparece à esquerda; quando muda, a tabela abre um espaço.
+  catalogo: [
+    { categoria: "Cabelo", itens: [
+      { nome: "Corte", desc: "", preco: 45, duracao: 40 },
+      { nome: "Corte infantil", desc: "até 12 anos", preco: 38, duracao: 30 },
+      { nome: "Pezinho", desc: "", preco: 18, duracao: 15 }
+    ]},
+    { categoria: "Barba", itens: [
+      { nome: "Barba na navalha", desc: "", preco: 35, duracao: 30 },
+      { nome: "Corte e barba", desc: "", preco: 72, duracao: 70 },
+      { nome: "Sobrancelha", desc: "", preco: 15, duracao: 10 }
+    ]}
+  ],
+  // Plano mensal (opcional): entra no fim da tabela, com o título como categoria. itens: [] esconde.
+  planos: {
+    titulo: "Mensal", texto: "",
+    itens: [ { nome: "Assinatura", preco: 160, desc: "quatro cortes no mês, na cadeira que você quiser" } ]
+  },
+  // Equipe, uma cadeira por pessoa. foto: nome em "fotos" (foto de cadeira, nunca rosto inventado).
+  // artigo: "o" ou "a" ("com o Celso"); dias: 0 = domingo. O resto (apelido, horário próprio...) fica em extra.cadeiras.
+  equipe: [
+    { nome: "Seu Anésio Nogueira", papel: "o avô, primeira cadeira, desde 1971", artigo: "o", dias: [6],
+      desc: "Corte social na tesoura e barba na navalha, com toalha quente. Só aos sábados, das 8h ao meio-dia.", foto: "extra3" },
+    { nome: "Celso Nogueira", papel: "o pai, segunda cadeira, desde 1994", artigo: "o", dias: [2, 3, 4, 5, 6],
+      desc: "Corte na máquina e na tesoura, barba e pezinho. Terça a sexta, 9h–19h, e sábado, 8h–16h.", foto: "extra4" },
+    { nome: "Marina Nogueira", papel: "a neta, terceira cadeira, desde 2019", artigo: "a", dias: [2, 3, 4, 5, 6],
+      desc: "Degradê, corte infantil e sobrancelha. Terça a sexta, 11h–20h, e sábado, 8h–16h.", foto: "extra5" }
+  ],
+  // História da casa. ano é texto livre. titulo é opcional (entra antes do texto).
+  // A página monta a colagem de dois em dois: as fotos das duas linhas e depois os dois textos.
+  historia: [
+    { ano: "1971", titulo: "", texto: "Anésio Nogueira aluga a sala da esquina com uma cadeira de ferro comprada de segunda mão. O bairro ainda tinha chácara, e a rua era de terra.", foto: "ambiente" },
+    { ano: "1983", titulo: "", texto: "A rua ganha calçamento e abre o mercadinho em frente. A fila de sábado começa a dobrar a esquina, e o Anésio compra a segunda cadeira.", foto: "detalhe" },
+    { ano: "1994", titulo: "", texto: "Celso, o filho, senta na segunda cadeira. Traz a máquina elétrica, que o pai levou dois anos para aceitar usar.", foto: "extra1" },
+    { ano: "2019", titulo: "", texto: "Marina, a neta, termina o curso e ganha a terceira cadeira, a da janela. É ela quem responde o WhatsApp.", foto: "extra2" }
+  ],
+  links: [],                            // outros canais: [{ rotulo: "Booksy", url: "..." }]
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // posicao (opcional): enquadramento da foto na história e na equipe.
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Rua_do_Russel.jpg/1920px-Rua_do_Russel.jpg", alt: "Foto de arquivo: rua antiga com postes de ferro e balaustrada, com o morro ao fundo", legenda: "Foto de arquivo: Rua do Russel, Rio de Janeiro. Acervo IMS.", credito: "“Rua do Russel”, Acervo IMS, domínio público" },
+    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Rua_do_Ouvidor_-_1.jpg/960px-Rua_do_Ouvidor_-_1.jpg", alt: "Foto de arquivo: rua estreita de sobrados com toldos e muita gente", legenda: "Foto de arquivo: Rua do Ouvidor, Rio de Janeiro. Acervo IMS.", credito: "“Rua do Ouvidor 1”, Acervo IMS, domínio público" },
+    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Historic_American_Buildings_Survey_Richard_Nickel%2C_Photographer_November-December_1960_INTERIOR-_BARBERSHOP_-_Republic_Building%2C_209_South_State_Street%2C_Chicago%2C_Cook_County%2C_IL_HABS_ILL%2C16-CHIG%2C9-64.tif/lossy-page1-1280px-thumbnail.tif.jpg", alt: "Foto de arquivo: salão de barbearia vazio com pias e espelhos, 1960", legenda: "Foto de arquivo: barbearia em Chicago, 1960. Historic American Buildings Survey.", credito: "“Interior, barbershop, Republic Building, Chicago”, Richard Nickel, HABS, domínio público" },
+    extra1: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Rua_da_Quitanda_-_1.jpg/960px-Rua_da_Quitanda_-_1.jpg", alt: "Foto de arquivo: rua comercial antiga vista do alto, com sobrados dos dois lados", legenda: "Foto de arquivo: Rua da Quitanda, Rio de Janeiro. Acervo IMS.", posicao: "50% 60%", credito: "“Rua da Quitanda 1”, Acervo IMS, domínio público" },
+    extra2: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Scottsdale-1905_Barber_Chair.jpg/960px-Scottsdale-1905_Barber_Chair.jpg", alt: "Foto de museu: cadeira de barbeiro de madeira e couro, de 1905", legenda: "Foto de museu: cadeira de barbeiro de 1905, Scottsdale, EUA.", credito: "“Scottsdale 1905 Barber Chair”, Marine 69-71, CC BY-SA 4.0" },
+    extra3: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Kochs%27_Gold_Medal_Hydraulic_Barbers%27_Chair%2C_No._25.png/960px-Kochs%27_Gold_Medal_Hydraulic_Barbers%27_Chair%2C_No._25.png", alt: "Foto de arquivo: cadeira de barbeiro hidráulica de catálogo, início do século XX", credito: "“Kochs’ Gold Medal Hydraulic Barbers’ Chair, No. 25”, Theo. A. Kochs Co., domínio público" },
+    extra4: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Bluegrass_Heritage_Museum_%28Winchester%2C_Kentucky%29_-_barbershop_exhibit.jpg/960px-Bluegrass_Heritage_Museum_%28Winchester%2C_Kentucky%29_-_barbershop_exhibit.jpg", alt: "Foto de museu: cadeira de barbeiro verde dos anos 1950 numa barbearia montada em museu", credito: "“Bluegrass Heritage Museum, barbershop exhibit”, Nheyob, CC0" },
+    extra5: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2026-11-22_Barbershop_aboard_Gil_Eannes.jpg/960px-2026-11-22_Barbershop_aboard_Gil_Eannes.jpg", alt: "Foto de arquivo: cadeira de barbeiro diante de pia e espelho", posicao: "30% 50%", credito: "“Barbershop aboard Gil Eannes”, Alexkom000, CC BY 4.0" },
+    extra6: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Historic_American_Buildings_Survey_Richard_Nickel%2C_Photographer_November-December_1960_INTERIOR-_BARBERSHOP_-_Republic_Building%2C_209_South_State_Street%2C_Chicago%2C_Cook_County%2C_IL_HABS_ILL%2C16-CHIG%2C9-63.tif/lossy-page1-960px-thumbnail.tif.jpg", alt: "Foto de arquivo: fileira de pias e espelhos de uma barbearia, 1960", legenda: "Foto de arquivo: barbearia em Chicago, 1960. HABS." },
+    extra7: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Antique_%27Star%27_model_barber_chair.jpg/1280px-Antique_%27Star%27_model_barber_chair.jpg", alt: "Foto de museu: cadeira de barbeiro antiga de couro, em recorte fechado", credito: "“Antique ‘Star’ model barber chair”, Eric Polk, CC BY-SA 4.0" }
+  },
+  // ordem das fotos da página: capa (primeira tela), depois a dos serviços, a pequena do endereço e a do rodapé
+  galeria: ["capa", "extra6", "extra1", "extra7"],
+  // Frases próprias desta página (todas opcionais; sem elas a página usa o nome, o resumo, o endereço e os rótulos)
+  textos: {
+    marca: "Barbearia\nNogueira\ndesde 1971",   // canto da primeira tela; \n quebra a linha (sem ele: o nome)
+    titulo: "Barbearia\nNogueira",              // título grande; \n quebra a linha (sem ele: o nome)
+    desde: "desde 1971",                        // no rodapé, depois do nome
+    historiaTitulo: "A esquina, desde 1971",
+    historiaCurto: "A esquina",                 // link do rodapé
+    equipeTitulo: "Três gerações",              // sem ele: rotulos.equipe ou "Equipe"
+    equipeTexto: "Cada um tem a sua cadeira e o seu jeito. As fotos são de arquivo, de cadeiras de época, e não as da casa.",
+    escolhaTitulo: "Em qual cadeira?",
+    escolhaRotulo: "Escolha quem vai cortar",
+    servicosTitulo: "Preço e tempo de cada serviço",   // sem ele: rotulos.catalogo ou "Serviços"
+    servicosNota: "O mesmo preço nas três cadeiras. Pix, cartão de débito e crédito, e dinheiro.",
+    contatoFrase: "Rua Padre Vitoriano, 1207, na esquina em frente ao mercadinho."   // sem ele: endereço e bairro
+  },
+  // Recursos próprios desta página (todos opcionais)
+  extra: {
+    // por pessoa da equipe (pelo nome): apelido (na escolha), chamada (na frase: "o Celso"), quando (lembrete curto),
+    // horas (horário da pessoa, no formato dos horários), wa (mensagem própria do link), padrao: true (já vem marcada)
+    cadeiras: {
+      "Seu Anésio Nogueira": { apelido: "Seu Anésio", chamada: "o Seu Anésio", quando: "sábado de manhã", horas: { 6: [[8, 12]] }, wa: "Olá, quero agendar com o Seu Anésio no sábado." },
+      "Celso Nogueira": { apelido: "Celso", chamada: "o Celso", quando: "terça a sábado", horas: { 2: [[9, 19]], 3: [[9, 19]], 4: [[9, 19]], 5: [[9, 19]], 6: [[8, 16]] }, padrao: true },
+      "Marina Nogueira": { apelido: "Marina", chamada: "a Marina", quando: "até as 20h", horas: { 2: [[11, 20]], 3: [[11, 20]], 4: [[11, 20]], 5: [[11, 20]], 6: [[8, 16]] } }
+    },
+    // quem faz cada serviço (pelos apelidos); serviço fora da lista: todos fazem
+    quem: {
+      "Corte": ["Seu Anésio", "Celso", "Marina"], "Corte infantil": ["Marina"], "Pezinho": ["Celso", "Marina"],
+      "Barba na navalha": ["Seu Anésio", "Celso"], "Corte e barba": ["Seu Anésio", "Celso"], "Sobrancelha": ["Marina"]
+    },
+    // troca só o nome à esquerda daquela linha da tabela, sem abrir espaço
+    rotuloLinha: { "Sobrancelha": "Rosto" }
+  },
+  aviso: "Exemplo fictício: a barbearia, a família, a rua e o bairro são fictícios. As fotos, via Wikimedia Commons, são de arquivo e de museu, não desta barbearia."
+};
+</script>
+<script src="../exemplo.js"></script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#ffffff;--surface:#f4f4f2;--ink:#1f2b4d;--muted:#5c6378;--accent:#f7941d;--accent-ink:#1f2b4d;
+  --field-1:#05070a;--field-1-ink:#ffffff;--field-2:#e3e1dc;--field-2-ink:#1f2b4d;
+  --step-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --step-body:clamp(1.125rem,1.05rem + .3vw,1.3125rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.5rem,1.3rem + 4.2vw,4.5rem);
+  --step-huge:clamp(4rem,1.5rem + 7vw,8rem);
+  --m:clamp(20px,6vw,88px);
+  --display:var(--fonte-titulo,"Young Serif",Georgia,serif);--text:var(--fonte-texto,"Source Serif 4",Georgia,serif);
+  --viva-acento:var(--ink);--viva-sobre-acento:var(--bg);--viva-raio:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.55 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.02em;line-height:.98;text-wrap:balance}
+p{text-wrap:pretty}
+.preco,.tab{font-variant-numeric:tabular-nums lining-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--text);text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#ffa53a}.btn:active{transform:scale(.97)}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+.foto{filter:grayscale(1) contrast(1.05)}
+.leg{margin-top:10px;font-size:var(--step-small);color:var(--muted);line-height:1.35}
+
+/* primeira tela: céu aberto */
+.hero{position:relative;min-height:100svh;color:var(--field-1-ink);background:var(--field-1);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) brightness(.58) contrast(1.1);transform:scale(1.04)}
+.hero>*:not(img){position:relative}
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:24px var(--m)}
+.topo .marca{font-size:var(--step-small);line-height:1.25;font-weight:600}
+.topo nav{display:flex;gap:6px 20px;flex-wrap:wrap;justify-content:flex-end;font-size:var(--step-small)}
+.topo nav a{text-decoration:none;padding:8px 0}.topo nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.base{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;padding:0 var(--m) 36px}
+.base h1{grid-column:1/7;font-size:var(--step-head)}
+.base .dir{grid-column:8/13;justify-self:end;text-align:right;display:grid;gap:12px;justify-items:end}
+.base .apoio{max-width:34ch}
+.base .corte{font-size:var(--step-lead);font-weight:600}
+.base .leg{color:#e4e6ec}
+
+/* história: fotos em tamanhos diferentes */
+.hist{padding:180px var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0;align-items:start}
+.hist h2{grid-column:1/8;font-size:var(--step-head);margin-left:3vw}
+.hist .b{min-width:0}
+.hist .t p{max-width:40ch}
+.hist .t b{display:block;font-family:var(--display);font-weight:400;font-size:var(--step-lead);margin-bottom:6px}
+.b1{grid-column:2/6;margin-top:120px}
+.b2{grid-column:7/13;margin-top:40px}
+.b3{grid-column:2/6;margin-top:72px}
+.b4{grid-column:8/12;margin-top:-160px}
+.b5{grid-column:5/12;margin-top:96px}
+.b6{grid-column:2/5;margin-top:-120px}
+.b7{grid-column:2/7;margin-top:72px}
+.b8{grid-column:8/12;margin-top:72px}
+.b1 img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.b2 img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.b5 img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.b6 img{aspect-ratio:4/5;object-fit:cover;width:100%}
+
+/* três cadeiras */
+.cadeiras{margin-top:200px;padding:160px var(--m);background:var(--surface);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.cadeiras .fixo{grid-column:1/6;position:sticky;top:48px}
+.cadeiras h2{font-size:var(--step-huge);line-height:.9}
+.cadeiras .fixo p{margin-top:24px;max-width:36ch}
+.lista{grid-column:7/13;list-style:none;display:grid;gap:64px}
+.cad img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cad:nth-child(1){width:62%}
+.cad:nth-child(2){width:56%;justify-self:end}
+.cad:nth-child(3){width:62%}
+.cad h3{font-size:var(--step-lead);margin-top:18px;line-height:1.15}
+.cad .papel{color:var(--muted);font-size:var(--step-small)}
+.cad p{margin-top:8px;max-width:34ch}
+.cad a{display:inline-block;margin-top:10px;padding:6px 0;text-underline-offset:4px}
+
+/* escolher a cadeira */
+.vivo{padding:180px var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.vivo h2{grid-column:1/8;font-size:var(--step-head)}
+.vivo .semjs{grid-column:1/8;margin-top:8px}
+.js .vivo .semjs{display:none}
+.vivo form{display:none}
+.js .vivo form{display:grid;grid-column:1/-1;grid-template-columns:subgrid;margin-top:40px;row-gap:24px}
+.quem{grid-column:1/7;border:0;display:grid;gap:10px}
+.quem legend,.vivo label.rot{font-size:var(--step-small);margin-bottom:10px;display:block}
+.quem label{position:relative;display:block}
+.quem input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.quem span{display:flex;justify-content:space-between;gap:16px;align-items:baseline;min-height:60px;padding:14px 18px;background:var(--surface);transition:background-color .15s ease-out,color .15s ease-out}
+.quem span small{font-size:var(--step-small)}
+.quem input:checked+span{background:var(--ink);color:var(--bg)}
+.quem input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.quem label:hover span{background:#e9e9e5}
+.quem input:checked+span:hover{background:var(--ink)}
+.res{grid-column:8/13;display:grid;gap:16px;align-content:start}
+.res select{width:100%;min-height:52px;padding:0 14px;font:400 var(--step-body)/1 var(--text);color:var(--ink);background:var(--surface);border:0;border-radius:0}
+.res output{display:block;font-family:var(--display);font-size:var(--step-lead);line-height:1.2;min-height:3.6em}
+.res .btn{justify-self:start}
+/* parte interativa genérica (viva.js) no lugar da escolha */
+.vivo .viva-lugar{grid-column:1/-1}
+.vivo .viva{max-width:none;gap:40px}
+.vivo .viva h3{font:400 var(--step-head)/.98 var(--display);letter-spacing:-.02em;margin-bottom:12px;max-width:16ch}
+.vivo .viva legend{font-size:var(--step-small);font-weight:400;margin-bottom:10px}
+.vivo .viva .chip{background:var(--surface);min-height:52px;padding:10px 18px}
+.vivo .viva .chip:hover{background:#e9e9e5}
+.vivo .viva .chip:has(input:checked){background:var(--ink);color:var(--bg)}
+.vivo .viva .chip:has(input:focus-visible){outline-color:var(--accent)}
+.vivo .viva .conta{background:var(--surface);padding:24px 28px}
+.vivo .viva .conta strong{font:400 var(--step-lead)/1.2 var(--display)}
+.vivo .viva-btn{background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--text)}
+.vivo .viva-btn:hover{background:#ffa53a;opacity:1}
+
+/* serviços */
+.servicos{padding:200px var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.servicos h2{grid-column:1/-1;font-size:var(--step-head);padding-left:3vw;max-width:16ch}
+.servicos figure{grid-column:1/5;margin-top:96px}
+.servicos figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.tabela{grid-column:7/13;margin-top:96px}
+.tabela .nota{margin-bottom:28px;max-width:44ch}
+.linhas{list-style:none}
+.linhas li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:4px 16px;padding:13px 0;align-items:baseline}
+.linhas li.g{margin-top:30px}
+.linhas .k{color:var(--muted);font-size:var(--step-small)}
+.linhas .v{text-align:right;white-space:nowrap}
+.linhas .v small{display:block;color:var(--muted);font-size:var(--step-small)}
+
+/* contato */
+.contato{padding:200px var(--m) 140px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.contato .frase{grid-column:1/6;font-family:var(--display);font-size:clamp(1.5rem,1.1rem + 1.3vw,2.25rem);line-height:1.12}
+.contato .peq{grid-column:7/9}
+.contato .peq img{width:100%;aspect-ratio:1;object-fit:cover}
+.contato .dados{grid-column:9/13;display:grid;gap:14px}
+.contato .dados b{font-weight:600}
+.contato .dados a{text-underline-offset:3px}
+.contato .btn{justify-self:start}
+
+/* rodapé */
+footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh;background:var(--field-2);color:var(--field-2-ink)}
+footer>img{width:100%;height:100%;min-height:440px;object-fit:cover;object-position:50% 88%}
+.rod{padding:72px var(--m) 32px clamp(24px,5vw,72px);display:flex;flex-direction:column;gap:44px}
+.rod .marca{font-size:var(--step-small);font-weight:600}
+.rod nav{display:grid;gap:10px}
+.rod nav a{font-family:var(--display);font-size:var(--step-lead);text-decoration:none;display:inline-block;padding:4px 0;transition:transform .2s ease-out}
+.rod nav a:hover{transform:translateX(12px)}
+.rod .blocos{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:var(--step-small)}
+.creditos{font-size:var(--step-small);margin-top:auto}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:8px}
+
+@media (max-width:900px){
+  .base{grid-template-columns:minmax(0,1fr)}
+  .base h1,.base .dir{grid-column:1}
+  .base .dir{justify-self:start;text-align:left;justify-items:start}
+  .base .btn{width:100%}
+  .hist,.servicos,.contato,.vivo{grid-template-columns:minmax(0,1fr)}
+  .hist>*,.servicos>*,.contato>*,.vivo>*{grid-column:1!important}
+  .hist{padding-top:120px}
+  .hist h2{margin-left:0}
+  .b1,.b2,.b3,.b4,.b5,.b6,.b7,.b8{margin-top:64px}
+  .b1{width:72%}
+  .b2{width:88%;justify-self:end}
+  .b5{width:100%}
+  .b6{width:58%}
+  .b4,.b8{justify-self:end;width:88%}
+  .cadeiras{grid-template-columns:minmax(0,1fr);margin-top:120px;padding:96px var(--m)}
+  .cadeiras .fixo,.lista{grid-column:1}
+  .cadeiras .fixo{position:relative;top:0}
+  .lista{margin-top:56px;gap:72px}
+  .cad:nth-child(1){width:80%}.cad:nth-child(2){width:84%}.cad:nth-child(3){width:76%}
+  .js .vivo form{grid-template-columns:minmax(0,1fr)}
+  .quem,.res{grid-column:1}
+  .res .btn{width:100%}
+  .vivo,.servicos{padding-top:120px}
+  .servicos h2{padding-left:0}
+  .servicos figure{width:60%;justify-self:end;margin-top:40px}
+  .tabela{margin-top:40px}
+  .contato{padding-top:120px;padding-bottom:96px}
+  .contato .peq{max-width:140px}
+  footer{grid-template-columns:minmax(0,1fr)}
+  footer>img{height:50svh;min-height:280px}
+  .rod{padding:48px var(--m) 32px}
+  .rod .blocos{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .topo nav a:not(:first-child){display:none}
+  .linhas li{grid-template-columns:minmax(0,1fr) auto}
+  .linhas .k{grid-column:1/-1}
+  .vivo .viva h3{font-size:2rem;max-width:none}
+  .linhas li:not(.g):not(:first-child) .k{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <img data-foto="capa" width="1920" height="1539">
+  <div class="topo">
+    <span class="marca" data-linhas="textos.marca"></span>
+    <nav aria-label="Seções"><a href="#cadeiras" data-se="equipe" data-rotulo="equipe">Cadeiras</a><a href="#servicos" data-menu="servicos" data-rotulo="catalogo">Serviços</a><a href="#endereco" data-rotulo="endereco">Endereço</a></nav>
+  </div>
+  <div class="base">
+    <h1 data-linhas="textos.titulo"></h1>
+    <div class="dir">
+      <p class="apoio" data-texto="negocio.resumo"></p>
+      <p class="corte preco" id="corte"></p>
+      <p id="status" data-status="horarios.principal"></p>
+      <a class="btn" data-wa="wa.principal" data-rotulo="acao">Agendar no WhatsApp</a>
+      <p class="leg" data-se="fotos.capa.legenda" data-texto="fotos.capa.legenda"></p>
+    </div>
+  </div>
+</header>
+
+<section class="hist" id="historia" aria-labelledby="t-hist" data-se="historia" data-lista="historia">
+  <h2 id="t-hist" data-fixo></h2>
+  <template><figure class="b" data-se=".foto"><img class="foto" data-foto=".foto" width="960" height="1280" loading="lazy"><figcaption class="leg"></figcaption></figure><div class="b t" data-sobe><p><b data-texto=".ano"></b></p></div></template>
+</section>
+
+<section class="cadeiras" id="cadeiras" aria-labelledby="t-cad" data-se="equipe">
+  <div class="fixo">
+    <h2 id="t-cad"></h2>
+    <p data-se="textos.equipeTexto" data-texto="textos.equipeTexto"></p>
+  </div>
+  <ol class="lista" id="cads" data-lista="equipe">
+    <template><li class="cad" data-sobe>
+      <img class="foto" data-foto=".foto" width="960" height="1200" loading="lazy">
+      <h3 data-texto=".nome"></h3>
+      <p class="papel"></p>
+      <p data-se=".desc" data-texto=".desc"></p>
+      <a class="agenda"></a>
+    </li></template>
+  </ol>
+</section>
+
+<section class="vivo" id="escolha" aria-labelledby="t-vivo" data-viva-secao>
+  <h2 id="t-vivo" class="so-nativo"></h2>
+  <p class="semjs so-nativo">Use os links de cada pessoa acima. A mensagem vai pronta para o WhatsApp.</p>
+  <form id="form" novalidate data-viva-nativo="agendar">
+    <fieldset class="quem" data-lista="equipe">
+      <legend data-fixo id="l-quem"></legend>
+      <template><label><input type="radio" name="quem"><span><bdi></bdi> <small></small></span></label></template>
+    </fieldset>
+    <div class="res">
+      <label class="rot" for="serv" data-rotulo="agendarServico">Serviço</label>
+      <select id="serv"></select>
+      <output id="quando" aria-live="polite"></output>
+      <a class="btn" id="enviar" data-wa="wa.principal" data-rotulo="acao">Agendar no WhatsApp</a>
+    </div>
+  </form>
+  <div class="viva-lugar" data-viva></div>
+</section>
+
+<section class="servicos" id="servicos" aria-labelledby="t-serv">
+  <h2 id="t-serv"></h2>
+  <figure id="f-serv" hidden><img class="foto" width="960" height="767" loading="lazy"><figcaption class="leg"></figcaption></figure>
+  <div class="tabela" data-sobe>
+    <p class="nota" data-se="textos.servicosNota" data-com-preco data-texto="textos.servicosNota"></p>
+    <ul class="linhas tab" id="linhas"></ul>
+  </div>
+</section>
+
+<section class="contato" id="endereco" aria-labelledby="t-end">
+  <p class="frase" id="t-end"></p>
+  <figure class="peq" id="f-cont" hidden><img class="foto" width="960" height="1198" loading="lazy"></figure>
+  <div class="dados">
+    <p><b data-rotulo="endereco">Endereço</b><br><span data-texto="negocio.endereco"></span><span data-se="negocio.bairro">, <span data-texto="negocio.bairro"></span></span></p>
+    <p><b data-rotulo="horario">Horário</b><br><span data-horas="longo"></span></p>
+    <p id="h-sec" hidden><b></b><br><span></span></p>
+    <p data-se="negocio.pagamento" data-com-preco><b data-rotulo="pagamento">Pagamento</b><br><span data-texto="negocio.pagamento"></span></p>
+    <p data-se="negocio.registro"><b data-rotulo="registro">Registro</b><br><span data-texto="negocio.registro"></span></p>
+    <p id="lks"><a data-attr="href:negocio.linkMapa" data-rotulo="comoChegar">Como chegar</a> &nbsp; <a data-tel><span data-rotulo="ligar">Ligar</span> <span data-texto="negocio.telefone"></span></a><span data-se="negocio.email"> &nbsp; <a id="email" data-texto="negocio.email"></a></span><span data-se="negocio.instagram"> &nbsp; <a data-attr="href:negocio.linkInstagram">Instagram</a></span></p>
+    <a class="btn" data-wa="wa.principal" data-rotulo="acao">Agendar no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="foto" id="f-rod" hidden width="1280" height="2320" loading="lazy">
+  <div class="rod">
+    <span class="marca"><span data-texto="negocio.nome"></span><span data-se="textos.desde">, <span data-texto="textos.desde"></span></span></span>
+    <nav aria-label="Rodapé"><a href="#historia" data-se="historia" id="n-hist"></a><a href="#cadeiras" data-se="equipe" id="n-eq"></a><a href="#servicos" data-menu="servicos" data-rotulo="catalogo">Preços</a><a href="#endereco" data-rotulo="endereco">Endereço</a><a data-wa="">WhatsApp</a></nav>
+    <div class="blocos">
+      <p><span data-texto="negocio.endereco"></span><br><span data-texto="negocio.bairro"></span><br><span data-texto="negocio.telefone"></span></p>
+      <p><span data-horas="curto"></span><span data-se="negocio.instagram"><br>Instagram <span data-texto="negocio.instagram"></span></span></p>
+    </div>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script src="../viva.js"></script>
+<script>
+(function(){
+  var S=SITE,N=S.negocio||{},X=S.extra||{},T=S.textos||{},W=S.wa||{},F=S.fotos||{},brl=MOTOR.brl,R=MOTOR.rotulo,semP=MOTOR.semPreco,NB=' ';
+  var V=window.VIVA||{tipo:'agendar',nativo:true};
+  // fontes com tamanho óptico: pede o eixo opsz ao Google, para a letra mudar de desenho com o tamanho
+  var OP=(S.tema&&S.tema.opsz)||{};
+  document.querySelectorAll('link[href*="fonts.googleapis.com/css2"]').forEach(function(l){
+    var href=l.href;Object.keys(OP).forEach(function(n){
+      var fam='family='+n.replace(/ /g,'+')+':wght@',i=href.indexOf(fam);if(i<0)return;
+      var fim=href.indexOf('&',i),w=href.slice(i+fam.length,fim<0?undefined:fim);
+      href=href.slice(0,i)+'family='+n.replace(/ /g,'+')+':opsz,wght@'+w.split(';').map(function(x){return OP[n]+','+x;}).join(';')+(fim<0?'':href.slice(fim));
+    });
+    if(href!==l.href)l.href=href;
+  });
+  function foto(k){var f=F[k];return typeof f==='string'?F[f]:f;}
+  function h(x){var a=Math.floor(x),m=Math.round((x-a)*60);return a+'h'+(m?String(m).padStart(2,'0'):'');}
+  function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):''}
+  function minusc(s){return s&&/^[A-ZÀ-Ý][a-zà-ÿ]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s}
+  // horários em linhas; começa no primeiro dia aberto depois de um dia fechado, para juntar os dias fechados.
+  function horas(dias,modo){
+    var L=modo==='curto'?['dom','seg','ter','qua','qui','sex','sáb']:['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+    function t(d){return (dias[d]||[]).map(function(f){return h(f[0])+'–'+h(f[1]);}).join(' e ');}
+    var ini=1;for(var d=0;d<7;d++){if(t(d)&&!t((d+6)%7)){ini=d;break;}}
+    var g=[];for(var i=0;i<7;i++){var k=(ini+i)%7,x=t(k),u=g[g.length-1];if(u&&u.t===x){u.fim=k;u.n++;}else g.push({ini:k,fim:k,n:1,t:x});}
+    return g.filter(function(x){return x.t||modo==='longo';}).map(function(x){
+      var n=L[x.ini].charAt(0).toUpperCase()+L[x.ini].slice(1);
+      if(x.n>1)n+=(x.n===2?' e ':' a ')+L[x.fim];
+      return n+', '+(x.t||'fechado');
+    });
+  }
+  function linhas(el,arr){el.textContent='';arr.forEach(function(l,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(l));});}
+  var HP=(S.horarios&&S.horarios.principal)||{},casa=HP.dias||HP||{};
+  document.querySelectorAll('[data-horas]').forEach(function(el){linhas(el,horas(casa,el.getAttribute('data-horas')));});
+  var H2=S.horarios&&S.horarios.secundario;
+  if(H2&&H2.dias){var hs=document.getElementById('h-sec');hs.querySelector('b').textContent=H2.rotulo||'';linhas(hs.querySelector('span'),horas(H2.dias,'longo').concat(H2.obs?[H2.obs]:[]));hs.hidden=false}
+  // textos com \n viram linhas; sem texto, entra o nome
+  document.querySelectorAll('[data-linhas]').forEach(function(el){linhas(el,String(MOTOR.get(el.getAttribute('data-linhas'))||N.nome||'').split('\n'));});
+
+  // textos com reserva
+  var tEq=T.equipeTitulo||R('equipe','Equipe');
+  document.getElementById('t-hist').textContent=T.historiaTitulo||R('historia','História');
+  document.getElementById('n-hist').textContent=T.historiaCurto||T.historiaTitulo||R('historia','História');
+  document.getElementById('t-cad').textContent=tEq;document.getElementById('n-eq').textContent=tEq;
+  document.getElementById('t-serv').textContent=T.servicosTitulo||R('catalogo','Serviços');
+  document.getElementById('t-end').textContent=T.contatoFrase||[N.endereco,N.bairro].filter(Boolean).join(', ')+'.';
+  document.getElementById('t-vivo').textContent=T.escolhaTitulo||(S.viva&&S.viva.titulo)||R('vivaTitulo_agendar','Agende o seu horário');
+  document.getElementById('l-quem').textContent=T.escolhaRotulo||R('agendarCom','Com quem');
+  if(N.email)document.getElementById('email').href='mailto:'+N.email;
+  (S.links||[]).forEach(function(l){if(!l||!l.url)return;var lk=document.getElementById('lks'),a=document.createElement('a');a.href=l.url;a.textContent=l.rotulo||l.url;lk.appendChild(document.createTextNode('  '));lk.appendChild(a)});
+
+  // catálogo em lista única (com a categoria de cada item)
+  var SV=[];(S.catalogo||[]).forEach(function(c){(c.itens||[]).forEach(function(i){SV.push({it:i,cat:c.categoria})})});
+  // primeira tela: o primeiro item, com preço e tempo (some se não tiver nenhum dos dois)
+  var c0=SV[0]&&SV[0].it,ct=document.getElementById('corte');
+  if(c0&&((!semP&&c0.preco!=null)||c0.duracao))ct.textContent=[c0.nome,!semP&&c0.preco!=null?brl(c0.preco,true)+(c0.duracao?',':''):'',c0.duracao?c0.duracao+NB+'minutos':''].filter(Boolean).join(' ');
+  else ct.hidden=true;
+
+  // fotos da página que não estão na história nem na equipe: seguem a ordem da galeria (sem a capa)
+  var gal=(S.galeria||[]).filter(function(k){return k!=='capa'&&foto(k)&&foto(k).src});
+  function poe(img,f){img.src=f.src;img.alt=f.alt||''}
+  var fs=foto(gal[0]),fc=foto(gal[1]),fr=foto(gal[2]);
+  if(fs){var fg=document.getElementById('f-serv');poe(fg.querySelector('img'),fs);if(fs.legenda)fg.querySelector('figcaption').textContent=fs.legenda;else fg.querySelector('figcaption').hidden=true;fg.hidden=false}
+  if(fc){var fp=document.getElementById('f-cont');poe(fp.querySelector('img'),fc);fp.hidden=false}
+  if(fr){var im=document.getElementById('f-rod');poe(im,fr);im.hidden=false}else document.querySelector('footer').style.gridTemplateColumns='minmax(0,1fr)';
+
+  // história: colagem de dois em dois (fotos das duas linhas, depois os dois textos), nas posições b1...b8
+  var H=S.historia||[],hist=document.getElementById('historia');
+  [].filter.call(hist.children,function(c){return c.classList.contains('b');}).forEach(function(el,n){
+    var i=Math.floor(n/2),par=Math.floor(i/2),j=i%2,t=el.classList.contains('t'),slot=par*4+(t?2:0)+j;
+    el.classList.add('b'+(slot%8+1));el.style.order=slot+1;
+    el.dataset.slot=slot;
+    if(t){var it=H[i];el.querySelector('p').appendChild(document.createTextNode((it.titulo?it.titulo+'. ':'')+(it.texto||'')));}
+    else{var f=foto(H[i].foto);el.querySelector('figcaption').textContent=f&&f.legenda||'';if(f&&f.posicao)el.querySelector('img').style.objectPosition=f.posicao;if(el.hidden)el.remove();}
+  });
+  // põe na ordem da colagem também no HTML (leitor de tela lê na mesma ordem)
+  [].slice.call(hist.querySelectorAll(':scope > .b')).sort(function(x,y){return x.dataset.slot-y.dataset.slot;}).forEach(function(el){hist.appendChild(el);});
+  hist.insertBefore(document.getElementById('t-hist'),hist.firstChild);
+
+  // equipe: dados próprios da página (extra.cadeiras) com reserva nos campos universais
+  var AB=['dom','seg','ter','qua','qui','sex','sáb'],ORD=[1,2,3,4,5,6,0];
+  function diasTxt(d){var r=[];ORD.forEach(function(x,i){if(d.indexOf(x)<0)return;var g=r[r.length-1];if(g&&g.f===i-1)g.f=i;else r.push({i:i,f:i})});
+    var p=r.map(function(g){return AB[ORD[g.i]]+(g.f>g.i?(g.f-g.i===1?' e ':' a ')+AB[ORD[g.f]]:'')});return p.length<2?p.join(''):p.slice(0,-1).join(', ')+' e '+p[p.length-1]}
+  var CAD=X.cadeiras||{};
+  var EQ=(S.equipe||[]).map(function(p){var c=CAD[p.nome]||{};return {p:p,apelido:c.apelido||p.nome,chamada:c.chamada||((p.artigo?p.artigo+' ':'')+p.nome),
+    quando:c.quando||(p.dias&&p.dias.length?diasTxt(p.dias):''),horas:c.horas,wa:c.wa,padrao:c.padrao}});
+  function msgCom(q){if(q.wa)return q.wa;if(W.cadeira)return W.cadeira.replace('{quem}',q.chamada);return (W.agendar&&!/\{/.test(W.agendar)?W.agendar:W.principal||'Olá')+' com '+q.chamada+'.'}
+  var cads=document.getElementById('cads');
+  [].forEach.call(cads.querySelectorAll('.cad'),function(li,i){
+    var q=EQ[i],p=q.p,f=foto(p.foto);
+    li.querySelector('.papel').textContent=[p.papel,p.registro].filter(Boolean).join(', ');
+    var a=li.querySelector('a.agenda');a.textContent=R('agendarComPessoa','Agendar com')+' '+q.chamada;a.href=MOTOR.wa(msgCom(q));
+    if(f&&f.posicao)li.querySelector('img').style.objectPosition=f.posicao;
+  });
+  cads.appendChild(cads.querySelector(':scope > template'));
+  // título da equipe: palavra longa que não cabe na coluna diminui até caber (o título original não muda)
+  var tc=document.getElementById('t-cad');function cabe(){tc.style.fontSize='';var w=tc.parentNode.clientWidth,sw=tc.scrollWidth;if(w&&sw>w)tc.style.fontSize=(parseFloat(getComputedStyle(tc).fontSize)*w/sw*.98)+'px'}
+  cabe();if(document.fonts)document.fonts.ready.then(cabe);addEventListener('resize',cabe);
+
+  // tabela de serviços: categoria à esquerda, espaço quando a categoria muda; pacotes e plano mensal no fim
+  var ul=document.getElementById('linhas'),cat=null,ROT=X.rotuloLinha||{};
+  function li(k,rot,nome,valor,pe){
+    var l=document.createElement('li');if(ul.children.length&&k!==cat)l.className='g';cat=k;
+    var a=document.createElement('span');a.className='k';a.textContent=rot||k||'';
+    var b=document.createElement('span');b.textContent=nome;
+    var c=document.createElement('span');c.className='v';c.textContent=semP||valor==null?'':brl(valor,true).replace(' ',NB);
+    if(pe){var s=document.createElement('small');s.textContent=pe;c.appendChild(s);}
+    l.appendChild(a);l.appendChild(b);l.appendChild(c);ul.appendChild(l);
+  }
+  SV.forEach(function(x){var s=x.it;li(x.cat,ROT[s.nome],s.nome+(s.desc?', '+minusc(s.desc).replace(/\.\s*$/,''):''),s.preco,s.duracao?s.duracao+NB+'min':'');});
+  var PK=S.pacotes||{},PL=S.planos||{};
+  if(!semP)(PK.itens||[]).forEach(function(p){li(PK.titulo||R('pacotes','Pacotes'),'',p.nome+(p.desc?': '+minusc(p.desc):''),p.preco,'');});
+  if(!semP)(PL.itens||[]).forEach(function(p){li(PL.titulo||R('planos','Planos'),'',p.nome+(p.desc?': '+minusc(p.desc):''),p.preco,R('porMes','por mês'));});
+  if(!ul.children.length){document.getElementById('servicos').hidden=true;document.querySelectorAll('[data-menu="servicos"]').forEach(function(a){a.hidden=true})}
+  document.querySelectorAll('.preco').forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode()))x.nodeValue=x.nodeValue.replace(/R\$ /g,'R$'+NB);});
+
+  // parte interativa: a genérica não usa o título e a nota da própria
+  var secV=document.getElementById('escolha');
+  if(!V.nativo)secV.querySelectorAll('.so-nativo').forEach(function(e){e.hidden=true});
+  if(!V.nativo||secV.hidden)return;
+  if(!EQ.length||!SV.length){secV.hidden=true;return}
+
+  // "Em qual cadeira?": escolhe a pessoa, filtra os serviços e diz quando ela atende
+  var nomes=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],QUEM=X.quem||{};
+  var form=document.getElementById('form'),sel=document.getElementById('serv'),out=document.getElementById('quando'),btn=document.getElementById('enviar');
+  var fq=form.querySelector('.quem');fq.insertBefore(fq.querySelector('legend'),fq.firstChild);
+  var radios=form.querySelectorAll('[name=quem]'),pad=0;
+  EQ.forEach(function(q,i){if(q.padrao)pad=i;});
+  radios.forEach(function(r,i){r.value=i;r.checked=i===pad;var sp=r.nextElementSibling;sp.querySelector('bdi').textContent=EQ[i].apelido;sp.querySelector('small').textContent=EQ[i].quando;});
+  // horário da pessoa: o dela, ou o da casa nos dias dela
+  function horasDe(q){
+    if(q.horas)return q.horas;
+    var o={};Object.keys(casa).forEach(function(d){if(!q.p.dias||q.p.dias.indexOf(+d)>=0)o[d]=casa[d];});return o;
+  }
+  function proximo(hs,agora){
+    var hoje=agora.getDay(),hr=agora.getHours()+agora.getMinutes()/60,t=hs[hoje]&&hs[hoje][0];
+    if(t&&hr<t[1]-.75)return {txt:hr<t[0]?'hoje, a partir das '+h(t[0]):'hoje, até as '+h(t[1]),dia:'hoje'};
+    for(var d=1;d<=7;d++){var k=(hoje+d)%7,x=hs[k]&&hs[k][0];if(x){var dt=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()+d);var dm=String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0');var nome=d===1?'amanhã':nomes[k];return {txt:nome+', '+dm+', das '+h(x[0])+' às '+h(x[1]),dia:nome+' ('+dm+')'};}}
+    return {txt:'a combinar',dia:''};
+  }
+  function quem(){return EQ[+form.querySelector('[name=quem]:checked').value];}
+  function monta(){
+    var q=quem(),ant=sel.value;
+    sel.innerHTML='';
+    SV.forEach(function(x,i){var s=x.it;if(QUEM[s.nome]&&QUEM[s.nome].indexOf(q.apelido)<0)return;var o=document.createElement('option');o.value=i;o.textContent=[s.nome,semP||s.preco==null?'':brl(s.preco,true),s.duracao?s.duracao+' min':''].filter(Boolean).join(', ');sel.appendChild(o);});
+    if(sel.querySelector('option[value="'+ant+'"]'))sel.value=ant;
+  }
+  function conta(){
+    var q=quem(),x=SV[sel.value],s=x&&x.it,ch=q.chamada;
+    var n=proximo(horasDe(q),new Date());
+    out.textContent=cap(ch)+' atende '+n.txt+'.';
+    var base=W.agendar||W.principal||'',dia=n.dia?', '+n.dia:'',sv=s?s.nome.toLowerCase():'';
+    var msg=/\{(servico|quem|dia)\}/.test(base)?base.replace('{servico}',sv).replace('{quem}',ch).replace('{dia}',dia):base+': '+[sv,'com '+ch+dia].filter(Boolean).join(' ')+'.';
+    btn.href=MOTOR.wa(msg);
+  }
+  form.addEventListener('change',function(e){if(e.target.name==='quem')monta();conta();});
+  monta();conta();
+})();
+</script>
+</body>
+</html>

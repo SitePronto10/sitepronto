@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço B · Provador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="base.css">
+<script src="../modelos.js"></script>
+<style>
+body{background:var(--tinta);color:var(--papel)}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:18px var(--m);border-bottom:1px solid var(--grafite)}
+.hero{padding:clamp(36px,6vw,80px) var(--m) 28px}
+.hero h1{font-size:clamp(48px,7.6vw,120px);max-width:11ch}
+.hero p{margin-top:18px;font-size:clamp(18px,1.5vw,21px);max-width:34em;color:var(--prata)}
+.prov{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:20px var(--m) 60px}
+.lista{display:flex;flex-direction:column;border-top:1px solid var(--grafite)}
+.lista button{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:13px 4px;background:none;border:0;border-bottom:1px solid var(--grafite);color:var(--papel);font:600 17px/1.2 var(--fonte);cursor:pointer}
+.lista button small{color:var(--prata);font-weight:450}
+.lista button[aria-pressed=true]{color:var(--amarelo)}
+.lista button[aria-pressed=true]::before{content:"";width:10px;height:10px;background:var(--amarelo);align-self:center;margin-right:-4px;order:-1}
+.palco{position:relative;min-height:560px}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.barra span{color:var(--prata);margin-right:6px}
+.barra button{font:700 14px/1 var(--fonte);padding:11px 14px;background:var(--grafite);color:var(--papel);border:0;cursor:pointer}
+.barra button[aria-pressed=true]{background:var(--amarelo);color:var(--tinta)}
+.pc{background:var(--grafite);padding:10px;width:82%}
+.pc .moldura{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#fff}
+.pc iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0}
+.cel{position:absolute;right:0;bottom:0;width:200px;background:var(--grafite);border-radius:26px;padding:8px}
+.cel .moldura{position:relative;width:100%;aspect-ratio:390/844;overflow:hidden;border-radius:20px;background:#fff}
+.cel iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.acoes{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn-linha{border:2px solid var(--papel);color:var(--papel);background:none}
+.rod{padding:40px var(--m) 24px;border-top:1px solid var(--grafite)}
+@media(max-width:900px){.prov{grid-template-columns:1fr}.pc{display:none}.cel{position:relative;width:min(300px,80%);margin:0 auto}.lista{flex-direction:row;overflow-x:auto;border:0;gap:8px}.lista button{flex:none;border:1px solid var(--grafite);padding:12px}.lista button small{display:none}}
+</style>
+</head>
+<body>
+<header class="topo"><a class="marca" href="#"><img src="../../marca/simbolo-amarelo.svg" alt="">Site Pronto</a><a class="btn btn-am" href="#">Quero o meu</a></header>
+<section class="hero"><h1 class="tit">Prove o site antes de pedir</h1><p>Escolha um modelo e veja como ele fica com uma lanchonete, uma barbearia ou um escritório. O conteúdo troca na hora; o desenho do modelo fica.</p></section>
+<section class="prov">
+  <div class="lista" id="lista"></div>
+  <div class="palco">
+    <div class="barra"><span>Ver com:</span><button data-ex="" aria-pressed="true">O exemplo dele</button><button data-ex="lanchonete">Lanchonete</button><button data-ex="barbearia">Barbearia</button><button data-ex="advocacia">Advocacia</button><button data-ex="contabilidade">Contabilidade</button></div>
+    <div class="pc"><div class="moldura"><iframe id="f-pc" title="Modelo no computador" loading="lazy"></iframe></div></div>
+    <div class="cel"><div class="moldura"><iframe id="f-cel" title="Modelo no celular" loading="lazy"></iframe></div></div>
+    <div class="acoes"><a class="btn btn-am" id="abrir" target="_blank">Abrir o modelo inteiro</a><a class="btn btn-linha" href="#">Quero este</a></div>
+  </div>
+</section>
+<footer class="rod"><p class="assin">Dev by SitePronto</p></footer>
+<script>
+var L=document.getElementById('lista'),atual=MODELOS[0],ex='';
+MODELOS.forEach(function(m,i){var b=document.createElement('button');b.innerHTML=m.nome+' <small>'+m.grupo+'</small>';b.setAttribute('aria-pressed',i===0);b.onclick=function(){atual=m;L.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});mostra()};L.appendChild(b)});
+document.querySelectorAll('.barra button').forEach(function(b){b.onclick=function(){ex=b.dataset.ex;document.querySelectorAll('.barra button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});mostra()}});
+function escala(){[['f-pc',1280],['f-cel',390]].forEach(function(p){var f=document.getElementById(p[0]);f.style.transform='scale('+f.parentNode.clientWidth/p[1]+')'})}
+function mostra(){var u='../../previas/v0.2/'+atual.arq+'.html'+(ex?'?exemplo='+ex:'');document.getElementById('f-pc').src=u;document.getElementById('f-cel').src=u;document.getElementById('abrir').href=u}
+mostra();escala();addEventListener('resize',escala);
+</script>
+</body>
+</html>

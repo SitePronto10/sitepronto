@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, catálogo, entrega e fotos.
+     Preços em número (19 = R$ 19,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Turno Hamburgueria",
+    apelido: "Turno",                   // aparece no menu e gigante no rodapé
+    tipo: "hamburgueria",
+    schema: "Restaurant",               // tipo do Google: FastFoodRestaurant, Restaurant, Bakery...
+    resumo: "Hamburgueria na Rua Coronel Bento Dias, 77, no Paiol. Um combo diferente por dia, no almoço e à noite.",
+    endereco: "Rua Coronel Bento Dias, 77",
+    bairro: "Paiol",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000075",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0075",        // como aparece na tela
+    instagram: "@turnohamburgueria",
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, crédito, débito, vale-refeição"
+  },
+  regras: { precos: true },             // false: nenhum preço aparece no site
+  meta: {
+    titulo: "Turno · hamburgueria com combo do dia no Paiol (prévia)",
+    descricao: "Hamburgueria na Rua Coronel Bento Dias, 77, no Paiol. Um combo diferente por dia, no almoço e à noite, a partir de R$ 36. Pedido pelo WhatsApp."
+  },
+  tema: {
+    cores: {
+      bg: "#ffffff", surface: "#f2f2f2", ink: "#111111", muted: "#555555",
+      accent: "#1a4be0", "accent-hover": "#153fc0", "accent-ink": "#ffffff",
+      noite: "#121418", "noite-ink": "#f2f2f2", "noite-muted": "#c2c4c9"   // primeira tela escura
+    },
+    fontes: { texto: "Literata" },
+    reserva: { texto: "Georgia, serif" },     // fonte do sistema enquanto a do Google carrega
+    // fonte com eixos (tamanho ótico e peso): o link completo fica aqui
+    linkFontes: "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"
+  },
+  // Horário com almoço e noite: dois pares no mesmo dia, [[11.5, 15], [18.5, 23]]
+  horarios: {
+    principal: { rotulo: "Salão", dias: { 0: [[18.5, 23]], 2: [[11.5, 15], [18.5, 23]], 3: [[11.5, 15], [18.5, 23]], 4: [[11.5, 15], [18.5, 23]], 5: [[11.5, 15], [18.5, 23]], 6: [[11.5, 15], [18.5, 23]] } },
+    secundario: { rotulo: "Delivery", dias: { 0: [[18.5, 22.5]], 2: [[11.5, 14.5], [18.5, 22.5]], 3: [[11.5, 14.5], [18.5, 22.5]], 4: [[11.5, 14.5], [18.5, 22.5]], 5: [[11.5, 14.5], [18.5, 22.5]], 6: [[11.5, 14.5], [18.5, 22.5]] } }
+  },
+  // textos de interface; sem eles ficam os padrões do modelo
+  rotulos: { catalogo: "Cardápio", acao: "Pedir no WhatsApp", area: "Entrega" },
+  links: [ { rotulo: "iFood", url: "#" }, { rotulo: "99Food", url: "#" } ],   // [] esconde
+  wa: {
+    principal: "Olá, quero fazer um pedido no Turno",
+    montar: "Olá, quero o combo de {dia} ({nome}, {preco})"   // {dia}, {nome} e {preco} são trocados pelo item do dia
+  },
+  // parte interativa: "montar" usa a semana de itens do dia (precisa de porDia; sem ele, entra a versão genérica);
+  // "agendar" e "checklist" usam a versão genérica; "nenhum" some
+  viva: { tipo: "montar" },
+  textos: {
+    titulo: "Hamburgueria com combo do dia",          // frase grande da primeira tela
+    hoje: "Um combo por dia, de terça a domingo, a partir de R$ 36.",   // aparece só se não houver item do dia
+    heroLinha: "Almoço e noite, balcão e entrega.",    // depois do endereço, na primeira tela
+    semanaTitulo: "Um combo para cada dia",
+    semanaTexto: "O combo do dia vale no almoço e à noite, no salão e na entrega. Segunda a casa fecha.",
+    semanaObs: "No celular, deslize para ver os outros dias. Fotos ilustrativas. Os combos da semana são de exemplo; a casa troca a lista quando quiser.",
+    cardapioNota: "Pão de fermentação natural, carne de 100 g. Preços em reais. Foto ilustrativa.",
+    horasTitulo: "Almoço, noite e cinco bairros",
+    turnoDia: "Almoço", turnoNoite: "Noite",          // nomes dos turnos na tabela de horários (antes e depois das 16h; só aparecem se algum dia tem dois turnos)
+    semanaMenu: "Combos",                             // link do menu e do rodapé para a semana
+    semanaPedir: "Pedir este combo",                  // link de cada dia
+    semanaProximo: "Próximo combo",                   // quando hoje não tem item do dia
+    pagamentoOnde: "no balcão e na entrega",
+    contatoFrase: "Peça pelo WhatsApp ou venha comer no balcão da Rua Coronel Bento Dias.",
+    contatoChamada: "Vai pedir hoje?",
+    contatoObs: "Pedido confirmado em até 5 minutos no horário de entrega."
+  },
+  // item de cada dia da semana (0 = domingo); "de" = preço separado, riscado; foto = nome de uma entrada de "fotos"
+  porDia: {
+    2: { nome: "Terça do duplo", desc: "Duplo cheddar, batata palito e refrigerante lata", preco: 36, de: 45, foto: "extra3" },
+    3: { nome: "Quarta da cebola", desc: "Burger de cebola caramelizada, anéis de cebola e mate gelado", preco: 38, de: 47, foto: "extra4" },
+    4: { nome: "Quinta do bacon", desc: "Bacon duplo, batata rústica e refrigerante lata", preco: 41, de: 52, foto: "extra5" },
+    5: { nome: "Sexta do shake", desc: "Clássico, batata palito e milkshake de 300 ml", preco: 44, de: 56, foto: "extra6" },
+    6: { nome: "Sábado em dupla", desc: "Dois clássicos, batata grande e duas latas", preco: 69, de: 86, foto: "extra7" },
+    0: { nome: "Domingo do cheddar", desc: "Cheddar burger, batata com cheddar e refrigerante lata. Só à noite", preco: 39, de: 49, foto: "extra8" }
+  },
+  catalogo: [
+    { categoria: "Burgers", itens: [
+      { nome: "Clássico", desc: "Uma carne, queijo prato, alface, tomate, maionese", preco: 25 },
+      { nome: "Duplo cheddar", desc: "Duas carnes, cheddar, picles, cebola roxa", preco: 32 },
+      { nome: "Cebola caramelizada", desc: "Uma carne, queijo prato, cebola na manteiga", preco: 30 },
+      { nome: "Bacon duplo", desc: "Duas carnes, bacon, cheddar, barbecue", preco: 37 },
+      { nome: "Turno", desc: "Três carnes, três queijos, ovo, molho da casa", preco: 43 },
+      { nome: "Frango crocante", desc: "Sobrecoxa empanada, repolho, maionese de limão", preco: 29 },
+      { nome: "Cogumelo", desc: "Shiitake na chapa, queijo, rúcula. Sem carne", preco: 30 }
+    ]},
+    { categoria: "Acompanhamentos", itens: [
+      { nome: "Batata palito", desc: "Porção para um", preco: 13 },
+      { nome: "Batata rústica", desc: "Com alecrim e alho", preco: 16 },
+      { nome: "Anéis de cebola", desc: "Dez unidades, molho barbecue", preco: 17 },
+      { nome: "Batata com cheddar", desc: "Cheddar cremoso e cebolinha", preco: 20 }
+    ]},
+    { categoria: "Bebidas", itens: [
+      { nome: "Refrigerante lata", desc: "350 ml", preco: 7 },
+      { nome: "Mate gelado", desc: "400 ml, com limão", preco: 8 },
+      { nome: "Suco do dia", desc: "Fruta da semana, 400 ml", preco: 10 },
+      { nome: "Água", desc: "Com ou sem gás", preco: 5 }
+    ]},
+    { categoria: "Sobremesas", itens: [
+      { nome: "Milkshake", desc: "Chocolate ou baunilha, 300 ml", preco: 16 },
+      { nome: "Brownie com calda", desc: "Chocolate meio amargo", preco: 13 },
+      { nome: "Cookie", desc: "Com gotas de chocolate", preco: 8 }
+    ]}
+  ],
+  // preço pode ser texto, como "36–69"
+  pacotes: {
+    titulo: "Combos",
+    itens: [
+      { nome: "Combo do dia", desc: "Muda a cada dia, veja a semana acima", preco: "36–69" },
+      { nome: "Combo fixo", desc: "Clássico, batata palito e lata, todos os dias", preco: 39 }
+    ]
+  },
+  area: {
+    titulo: "Entrega",
+    locais: [
+      { nome: "Paiol", taxa: 4 },
+      { nome: "Vila Tropeiro", taxa: 6 },
+      { nome: "Jardim das Mangueiras", taxa: 7 },
+      { nome: "Alto do Moinho", taxa: 8 },
+      { nome: "Vila Sesmaria", taxa: 9 }
+    ]
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // Ordem em "galeria": 1ª = foto grande da primeira tela, 2ª = foto pequena ao lado, 3ª = catálogo,
+  // 4ª = horários, 5ª = contato. As outras (extra3...) são as fotos dos itens do dia.
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Smashburger_close.jpg/1280px-Smashburger_close.jpg", alt: "Foto ilustrativa: smash burger em close", legenda: "Foto ilustrativa do combo de hoje", credito: "“Smashburger close”, Kamil, CC BY-SA 4.0" },
+    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Onion_rings_2.jpg/1280px-Onion_rings_2.jpg", alt: "Foto ilustrativa: anéis de cebola empanados", credito: "“Onion rings 2”, Radhika41, CC BY-SA 4.0" },
+    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Brownie-dessert-cake-sweet-45202.jpg/1280px-Brownie-dessert-cake-sweet-45202.jpg", alt: "Foto ilustrativa: brownie com calda de chocolate", credito: "“Brownie dessert”, johnkamatsos4, CC0" },
+    extra1: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Double_Smashed_Burger_at_Deluxe_Burger_and_Pizza.jpg/1280px-Double_Smashed_Burger_at_Deluxe_Burger_and_Pizza.jpg", alt: "Foto ilustrativa: burger duplo com queijo derretido", credito: "“Double Smashed Burger at Deluxe Burger and Pizza”, JIP, CC BY-SA 4.0" },
+    extra2: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Smashburger.jpg/1280px-Smashburger.jpg", alt: "Foto ilustrativa: smash burger", credito: "“Smashburger”, Kamil, CC BY-SA 4.0" },
+    extra3: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Smashburger.jpg/1280px-Smashburger.jpg", alt: "Foto ilustrativa: smash burger com queijo", credito: "“Smashburger”, Kamil, CC BY-SA 4.0" },
+    extra4: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Onion_rings_2.jpg/1280px-Onion_rings_2.jpg", alt: "Foto ilustrativa: anéis de cebola", credito: "“Onion rings 2”, Radhika41, CC BY-SA 4.0" },
+    extra5: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Double_Smashed_Burger_at_Deluxe_Burger_and_Pizza.jpg/1280px-Double_Smashed_Burger_at_Deluxe_Burger_and_Pizza.jpg", alt: "Foto ilustrativa: burger duplo no papel", credito: "“Double Smashed Burger at Deluxe Burger and Pizza”, JIP, CC BY-SA 4.0" },
+    extra6: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Milo_milkshake_-_BRUHA_2024-05-23.jpg/1280px-Milo_milkshake_-_BRUHA_2024-05-23.jpg", alt: "Foto ilustrativa: milkshake de chocolate num copo", credito: "“Milo milkshake”, Andy Li, CC0" },
+    extra7: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Smashburger_close.jpg/1280px-Smashburger_close.jpg", alt: "Foto ilustrativa: smash burger em close", credito: "“Smashburger close”, Kamil, CC BY-SA 4.0" },
+    extra8: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Cheddar_Cheese_Beef_Burger_-_Gourmet_Burger_Kitchen_2023-10-03.jpg/1280px-Cheddar_Cheese_Beef_Burger_-_Gourmet_Burger_Kitchen_2023-10-03.jpg", alt: "Foto ilustrativa: burger com cheddar derretido", credito: "“Cheddar Cheese Beef Burger”, Andy Li, CC0" }
+  },
+  galeria: ["capa", "detalhe", "ambiente", "extra1", "extra2"],
+  aviso: "Turno Hamburgueria, endereço, telefone, preços, combos, bairros e horários são de exemplo. Os links de iFood e 99Food são de exemplo e não levam a nenhuma loja. As fotos são ilustrativas e não mostram pratos da casa.",
+  extra: {}   // este modelo não precisa de recursos exclusivos
+};
+</script>
+<script src="../exemplo.js"></script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#ffffff;--surface:#f2f2f2;--ink:#111111;--muted:#555555;
+  --accent:#1a4be0;--accent-hover:#153fc0;--accent-ink:#ffffff;
+  --noite:#121418;--noite-ink:#f2f2f2;--noite-muted:#c2c4c9;
+  --step-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --step-body:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --step-lead:clamp(1.5rem,1.1rem + 1.3vw,2.25rem);
+  --step-head:clamp(2.25rem,1rem + 3.9vw,4.25rem);
+  --step-display:clamp(4.5rem,1rem + 15vw,15rem);
+  --m:clamp(16px,6vw,96px);--gap:24px;
+  --font:var(--fonte-texto,"Literata",Georgia,serif);
+  --viva-acento:var(--accent);--viva-sobre-acento:var(--accent-ink);--viva-raio:0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.6 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+p{text-wrap:pretty}
+.tab,.preco{font-variant-numeric:tabular-nums}
+.grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-inline:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--accent);color:var(--accent-ink);font:500 var(--step-body)/1 var(--font);text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:background-color .15s ease-out,transform .15s ease-out}
+.btn:hover{background:var(--accent-hover)}.btn:active{transform:scale(.98)}
+.azul{color:var(--accent);text-underline-offset:4px}
+.azul:hover{text-decoration-thickness:2px}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* hero */
+.hero{position:relative;background:var(--noite);color:var(--noite-ink);min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;gap:0 var(--gap);padding:24px 30px 30px}
+.hero nav{grid-column:1/13;grid-row:1;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:var(--step-small)}
+.hero nav .esq{display:flex;gap:28px;align-items:center}
+.hero nav .esq b{font-weight:600;font-size:1.25rem}
+.hero nav .esq a{text-decoration:none;padding:10px 0}
+.hero nav .esq a:hover{text-decoration:underline;text-underline-offset:4px}
+.grande{grid-column:5/11;grid-row:2/4;align-self:start;margin-top:28px;position:relative}
+.grande img{width:100%;height:calc(100svh - 150px);min-height:440px;object-fit:cover;transition:opacity .4s ease-out}
+.grande figcaption{font-size:var(--step-small);color:var(--noite-muted);margin-top:10px}
+.pequena{grid-column:2/4;grid-row:2;align-self:start;margin-top:44vh}
+.pequena img{width:100%;aspect-ratio:1;object-fit:cover;filter:brightness(.7)}
+.hero h1{grid-column:1/5;grid-row:3;align-self:end;font-size:clamp(1.75rem,1rem + 1.9vw,2.5rem);font-weight:400;max-width:15ch}
+.hero .lado{grid-column:11/13;grid-row:2/4;align-self:end;display:grid;gap:14px;font-size:1rem;color:var(--noite-ink)}
+.hero .lado .hoje{font-size:var(--step-body)}
+.estado{display:grid;gap:2px;color:var(--noite-muted)}
+.estado span{display:inline-flex;gap:8px;align-items:center}
+.estado i{width:9px;height:9px;border-radius:50%;background:#7c7f86;flex:none}
+.estado .aberto{color:var(--noite-ink)}
+.estado .aberto i{background:#5fd07a}
+
+/* semana: itens do dia (parte interativa própria) */
+.semana{padding-block:clamp(96px,11vw,200px) clamp(80px,9vw,160px)}
+.semana-topo{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-inline:var(--m)}
+.semana-topo h2{font-size:var(--step-head);max-width:14ch}
+.semana-topo p{max-width:40ch;margin-top:16px}
+.setas{display:flex;gap:8px}
+.setas button{width:48px;height:48px;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color .15s ease-out,transform .15s ease-out}
+.setas button:hover{background:var(--accent)}.setas button:active{transform:scale(.95)}
+.setas svg{width:20px;height:20px}
+.progresso{height:6px;background:var(--surface);margin:32px var(--m) 0;overflow:hidden}
+.progresso i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(.2);transition:transform .15s linear}
+.fila{list-style:none;display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px var(--m) 24px;scroll-padding-inline:var(--m);scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.dia{flex:0 0 280px;scroll-snap-align:start;display:flex;flex-direction:column;min-width:0}
+.dia h3{font-size:1.25rem;font-weight:600;letter-spacing:0;display:flex;gap:10px;align-items:baseline}
+.dia h3 .marca-hoje{font-size:var(--step-small);font-weight:500;color:var(--accent)}
+.dia .nome{margin-top:4px}
+.dia .desc{color:var(--muted);font-size:var(--step-small);line-height:1.5;margin-top:4px}
+.dia .valor{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+.dia .valor s{color:var(--muted);font-size:var(--step-small)}
+.dia .valor b{font-weight:600;font-variant-numeric:tabular-nums}
+.dia .pedir{display:inline-block;margin-top:8px;padding:8px 0;font-size:var(--step-small)}
+.dia .espaco{flex:none}
+.dia:nth-child(1) .espaco{height:96px}.dia:nth-child(2) .espaco{height:24px}.dia:nth-child(3) .espaco{height:132px}
+.dia:nth-child(4) .espaco{height:56px}.dia:nth-child(5) .espaco{height:112px}.dia:nth-child(6) .espaco{height:32px}
+.dia img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-top:auto}
+.dia.e-hoje .pedir{background:var(--accent);color:#fff;text-decoration:none;padding:12px 18px;min-height:44px}
+.dia.e-hoje .pedir:hover{background:var(--accent-hover)}
+.semana .obs{padding-inline:var(--m);font-size:var(--step-small);color:var(--muted);max-width:calc(60ch + 2 * var(--m))}
+/* parte interativa genérica (viva.js) no lugar da semana */
+.semana-generica{padding-inline:var(--m)}
+.semana-generica .viva{max-width:1100px;gap:40px}
+.semana-generica .viva h3{font-size:var(--step-head);font-weight:500;letter-spacing:-.02em;line-height:1.05;max-width:14ch;margin-bottom:16px}
+.semana-generica .viva h3+p{max-width:40ch}
+.semana-generica .viva legend{font-weight:600;font-size:1.25rem}
+.semana-generica .viva .chip{font-size:var(--step-small)}
+.semana-generica .viva .conta{background:var(--surface);padding:28px 32px}
+.semana-generica .viva .conta strong{font-weight:500;font-size:var(--step-lead);letter-spacing:-.02em}
+.semana-generica .viva .viva-btn{min-height:50px;font-weight:500}
+.semana-generica .viva .viva-btn:hover{opacity:1;background:var(--accent-hover)}
+.semana-generica .viva .resumo{color:var(--muted);font-size:var(--step-small)}
+.viva .resumo:empty{display:none}
+
+/* catálogo */
+.cardapio{background:var(--surface);padding-block:clamp(96px,10vw,180px)}
+.card-esq{grid-column:1/4;display:grid;gap:24px;align-content:start}
+.card-esq h2{font-size:var(--step-head)}
+.card-esq img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.card-esq p{font-size:var(--step-small);color:var(--muted)}
+.colunas{grid-column:5/13;columns:2;column-gap:64px}
+.grupo{break-inside:avoid;padding-top:48px}
+.grupo:first-of-type{padding-top:0}
+.grupo h3{font-size:1.5rem;margin-bottom:16px}
+.it{break-inside:avoid;margin-bottom:22px}
+.it p:first-child{display:flex;justify-content:space-between;gap:16px}
+.it p:first-child .preco{white-space:nowrap}
+.it p+p{color:var(--muted);font-size:var(--step-small);max-width:36ch}
+
+/* horários e entrega */
+.horas{padding-block:clamp(96px,11vw,200px)}
+.horas h2{grid-column:1/13;font-size:var(--step-head);text-indent:3vw;max-width:20ch}
+.horas figure{grid-column:1/5;grid-row:2;align-self:end}
+.horas figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.horas .nome-tab{grid-column:7/8;grid-row:2;font-size:var(--step-small);color:var(--muted);padding-top:2px}
+.tabela{grid-column:8/13;grid-row:2;margin-top:96px;font-size:1rem;font-variant-numeric:tabular-nums}
+.tabela .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:12px;padding-bottom:26px}
+.tabela .r span:first-child{color:var(--muted)}
+.tabela .r span:last-child{text-align:right}
+.tabela .g{margin-top:44px}
+
+/* contato */
+.contato{padding-block:160px 120px;align-items:start}
+.contato .frase{grid-column:1/7;font-size:clamp(1.375rem,1rem + 1.2vw,2.125rem);line-height:1.2;letter-spacing:-.01em}
+.contato figure{grid-column:8/10}
+.contato figure img{width:160px;aspect-ratio:1;object-fit:cover}
+.contato .links{grid-column:10/13;display:grid;gap:10px;align-content:start}
+.contato .links b{font-weight:500}
+.contato .links a{padding:4px 0;display:inline-block}
+.contato .links small{font-size:var(--step-small);color:var(--muted)}
+
+/* rodapé */
+.rodape{background:var(--ink);color:#fff;padding:24px var(--m) 32px;min-height:90svh;display:flex;flex-direction:column;overflow:hidden}
+.rodape .nome{font-size:var(--step-display);font-weight:500;letter-spacing:-.045em;line-height:.85;white-space:nowrap}
+.rod-linha{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:72px}
+.lugares{grid-column:1/6;list-style:none;display:grid;gap:8px}
+.lugares a{font-size:clamp(1.5rem,1rem + 1.2vw,2.25rem);color:#8fa8ff;text-underline-offset:6px;line-height:1.2;display:inline-block;padding:4px 0}
+.lugares .registro{font-size:var(--step-small);color:#d0d0d0}
+.mini{grid-column:7/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:var(--step-small)}
+.mini ul{list-style:none;display:grid;gap:6px;align-content:start}
+.mini a{padding:4px 0;display:inline-block}
+.fim{margin-top:auto;padding-top:96px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:var(--step-small)}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:72ch;margin-top:8px;color:#d0d0d0}
+.creditos a{color:#d0d0d0}
+
+@media (max-width:1000px){
+  .colunas{grid-column:1/13}.card-esq{grid-column:1/13;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+  .card-esq h2{grid-column:1/-1}
+  .contato .frase{grid-column:1/13}.contato figure{grid-column:1/4}.contato .links{grid-column:4/13}
+  .mini{grid-column:1/13}.lugares{grid-column:1/13}
+}
+@media (min-width:761px) and (max-width:1100px){.grande{grid-column:3/12;grid-row:2;margin-top:3vh}.grande img{height:auto;aspect-ratio:4/5;min-height:0}.pequena{grid-column:1/3}.hero .lado{grid-column:8/13}.hero h1{grid-column:1/8}}
+@media (max-width:760px){
+  .hero{grid-template-columns:repeat(12,minmax(0,1fr));padding:16px 16px 24px;grid-template-rows:auto auto auto auto}
+  .hero nav .esq a{display:none}
+  .grande{grid-column:4/13;margin-top:40px}
+  .grande{grid-row:2}
+  .grande figcaption{text-align:right}
+  .grande img{aspect-ratio:4/5;height:auto;min-height:0}
+  .pequena{grid-column:1/6;grid-row:2;margin-top:0;align-self:end;margin-bottom:-24px;position:relative;z-index:1}
+  .hero h1{grid-column:1/13;grid-row:3;margin-top:48px;font-size:6.4vw;max-width:none}
+  .hero .lado{grid-column:1/13;grid-row:4;margin-top:16px}
+  .hero nav .btn{min-height:44px;padding:0 16px}
+  .grade{grid-template-columns:minmax(0,1fr);padding-inline:16px}
+  .grade>*{grid-column:1/-1!important;grid-row:auto!important}
+  .semana-topo{padding-inline:16px;display:block}
+  .setas{display:none}
+  .progresso{margin-inline:16px}
+  .fila{gap:16px;padding-inline:16px;scroll-padding-inline:16px}
+  .dia{flex-basis:calc(100vw - 32px)}
+  .dia img{aspect-ratio:4/3}
+  .dia:nth-child(odd) .espaco{height:48px}.dia:nth-child(even) .espaco{height:24px}
+  .semana .obs{padding-inline:16px}
+  .semana-generica{padding-inline:16px}
+  .semana-generica .viva .conta{padding:20px}
+  .semana-generica .viva .viva-btn{width:100%}
+  .colunas{columns:1}
+  .card-esq{grid-template-columns:minmax(0,1fr)}
+  .card-esq img{width:60%}
+  .horas h2{text-indent:0}
+  .horas .nome-tab{display:none}
+  .tabela{margin-top:24px}
+  .tabela .r{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-bottom:20px}
+  .tabela .r span:first-child{grid-column:1/-1}
+  .horas figure{width:60%;justify-self:end}
+  .contato{padding-block:96px}
+  .contato .frase{font-size:1.375rem}
+  .contato figure img{width:96px}
+  .contato figure,.contato .links{grid-column:1/-1!important}
+  .rod-linha{grid-template-columns:minmax(0,1fr)}
+  .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rodape .nome{font-size:28vw}
+  .fim{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" data-attr="aria-label:negocio.nome">
+  <nav aria-label="Seções">
+    <div class="esq"><b data-texto="negocio.apelido"></b><a href="#semana" class="nav-semana"></a><a href="#cardapio" data-se="catalogo" data-rotulo="catalogo">Cardápio</a><a href="#horas" data-rotulo="horarios">Horários</a></div>
+    <a class="btn" id="topo-pedir" data-wa="wa.principal" data-rotulo="acao">Pedir no WhatsApp</a>
+  </nav>
+  <figure class="grande" data-se="galeria.0">
+    <img id="foto-hoje" data-foto="galeria.0" width="1280" height="853">
+    <figcaption id="leg-hoje" data-legenda="0"></figcaption>
+  </figure>
+  <figure class="pequena" data-se="galeria.1"><img data-foto="galeria.1" width="1280" height="2273"></figure>
+  <h1 id="titulo" data-texto="textos.titulo"></h1>
+  <div class="lado">
+    <p class="hoje" id="hoje" data-texto="textos.hoje"></p>
+    <p id="hero-end"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span>.<span data-se="textos.heroLinha"> <span data-texto="textos.heroLinha"></span></span></p>
+    <p class="estado" aria-live="polite"><span id="st-salao"><i aria-hidden="true"></i><span></span></span><span id="st-entrega" data-se="horarios.secundario"><i aria-hidden="true"></i><span></span></span></p>
+  </div>
+</section>
+
+<section class="semana" id="semana" aria-labelledby="t-semana" data-viva-secao>
+  <div id="semana-nativo" data-viva-nativo="montar">
+    <div class="semana-topo" data-sobe>
+      <div><h2 id="t-semana" data-texto="textos.semanaTitulo"></h2><p id="semana-texto" data-texto="textos.semanaTexto"></p></div>
+      <div class="setas"><button type="button" id="volta" aria-label="Dia anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="vai" aria-label="Próximo dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+    <template id="tpl-dia"><li class="dia"><h3 data-texto=".dia"></h3><p class="nome" data-texto=".nome"></p><p class="desc" data-se=".desc" data-texto=".desc"></p><p class="valor"><s data-se=".de" data-preco-curto=".de"></s><b data-preco-curto=".preco"></b></p><a class="pedir azul"></a><span class="espaco"></span><img data-foto=".foto" width="1280" height="960" loading="lazy"></li></template>
+    <ul class="fila" id="fila"></ul>
+    <p class="obs" data-se="textos.semanaObs" data-texto="textos.semanaObs"></p>
+  </div>
+  <div class="semana-generica" id="semana-generica" data-viva></div>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="t-card" data-se="catalogo">
+  <div class="grade">
+    <div class="card-esq" data-sobe>
+      <h2 id="t-card" data-rotulo="catalogo">Cardápio</h2>
+      <img data-foto="galeria.2" width="1280" height="853" loading="lazy">
+      <p id="card-nota" data-texto="textos.cardapioNota"></p>
+    </div>
+    <div class="colunas" data-lista="catalogo">
+      <template>
+      <div class="grupo"><h3 data-texto=".categoria"></h3>
+        <div style="display:contents" data-lista=".itens">
+          <template><div class="it"><p><span data-texto=".nome"></span><span class="preco" data-se=".preco" data-com-preco data-attr="data-n:.preco"></span></p><p data-se=".desc" data-texto=".desc"></p></div></template>
+        </div>
+      </div>
+      </template>
+      <div class="grupo" data-fixo data-se="pacotes.itens"><h3 id="t-pacotes" data-texto="pacotes.titulo"></h3>
+        <div style="display:contents" data-lista="pacotes.itens">
+          <template><div class="it"><p><span data-texto=".nome"></span><span class="preco" data-se=".preco" data-com-preco data-attr="data-n:.preco"></span></p><p data-se=".desc" data-texto=".desc"></p></div></template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grade horas" id="horas" aria-labelledby="t-horas">
+  <h2 id="t-horas" data-texto="textos.horasTitulo"></h2>
+  <figure data-se="galeria.3"><img data-foto="galeria.3" width="1280" height="960" loading="lazy" style="object-position:30% 50%"></figure>
+  <p class="nome-tab" id="nome-tab" data-rotulo="horarios">Horários</p>
+  <div class="tabela">
+    <div style="display:contents" id="h-linhas"></div>
+    <div style="display:contents" id="h-bairros" data-lista="area.locais">
+      <template><p class="r"><span class="r-area">Entrega</span><span data-texto=".nome"></span><span data-preco-curto=".taxa"></span></p></template>
+    </div>
+    <p class="r" data-se="negocio.pagamento" data-com-preco><span data-rotulo="pagamento">Pagamento</span><span data-texto="negocio.pagamento"></span><span data-texto="textos.pagamentoOnde"></span></p>
+  </div>
+</section>
+
+<section class="grade contato" id="contato" aria-label="Contato">
+  <p class="frase" id="frase" data-texto="textos.contatoFrase"></p>
+  <figure data-se="galeria.4"><img data-foto="galeria.4" width="1280" height="853" loading="lazy"></figure>
+  <div class="links">
+    <b data-se="textos.contatoChamada" data-texto="textos.contatoChamada"></b>
+    <a class="azul" data-wa="wa.principal">WhatsApp <span data-texto="negocio.telefone"></span></a>
+    <span style="display:contents" data-lista="links"><template><a class="azul" data-attr="href:.url"><span data-rotulo="linksPrefixo">Pedir pelo</span> <span data-texto=".rotulo"></span></a></template></span>
+    <a class="azul" id="email" data-se="negocio.email" data-texto="negocio.email"></a>
+    <small id="contato-end"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span>.<span data-se="textos.contatoObs"> <span data-texto="textos.contatoObs"></span></span></small>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p class="nome" id="rodape-nome" aria-hidden="true" data-texto="negocio.apelido"></p>
+  <div class="rod-linha">
+    <ul class="lugares">
+      <li><a data-attr="href:negocio.linkMapa" data-texto="negocio.endereco"></a></li>
+      <li><a data-wa="" data-texto="negocio.telefone"></a></li>
+      <li class="registro" data-se="negocio.registro" data-texto="negocio.registro"></li>
+    </ul>
+    <div class="mini">
+      <ul><li><a href="#semana" class="nav-semana"></a></li><li data-se="catalogo"><a href="#cardapio" data-rotulo="catalogo">Cardápio</a></li><li><a href="#horas" data-rotulo="horarios">Horários</a></li></ul>
+      <ul><li data-se="negocio.instagram"><a data-attr="href:negocio.linkInstagram">Instagram</a></li><li><a data-attr="href:negocio.linkMapa" data-rotulo="comoChegar">Como chegar</a></li></ul>
+      <ul data-se="links" data-lista="links"><template><li><a data-attr="href:.url" data-texto=".rotulo"></a></li></template></ul>
+    </div>
+  </div>
+  <div class="fim">
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p><p data-se="privacidade" data-texto="privacidade"></p></details>
+    <a href="#" data-rotulo="topo">Voltar ao topo</a>
+  </div>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script src="../viva.js"></script>
+<script>
+(function(){
+  var S=SITE,H=S.horarios||{},T=S.textos||{},N=S.negocio||{},W=S.wa||{},brl=MOTOR.brl,R=MOTOR.rotulo,V=window.VIVA||{};
+  var fotos=S.fotos||{},gal=S.galeria||[],C=S.catalogo||[];
+  function $(id){return document.getElementById(id)}
+  function visivel(el){return !!el&&!el.closest('[hidden]')}
+  function preencher(t,o){return String(t||'').replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
+  function minus(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+
+  // fonte com eixos (tamanho ótico): o motor só monta o link do Google Fonts com pesos
+  if(S.tema&&S.tema.linkFontes){var l=document.createElement('link');l.rel='stylesheet';l.href=S.tema.linkFontes;document.head.appendChild(l)}
+
+  // legendas das fotos da galeria
+  [].forEach.call(document.querySelectorAll('[data-legenda]'),function(el){
+    var f=fotos[gal[+el.getAttribute('data-legenda')]];el.textContent=(f&&f.legenda)||'';if(!el.textContent)el.hidden=true;
+  });
+  var em=$('email');if(em&&N.email)em.href='mailto:'+N.email;
+
+  // textos com reserva tirada dos campos universais
+  if(!T.titulo)$('titulo').textContent=N.nome||'';
+  if(!T.cardapioNota){var nt=C[0]&&C[0].nota;if(nt)$('card-nota').textContent=nt;else $('card-nota').hidden=true}
+  if(!$('t-pacotes').textContent.trim())$('t-pacotes').textContent=R('pacotes','Pacotes');
+  var temArea=!!(S.area&&S.area.locais&&S.area.locais.length);
+  if(!T.horasTitulo){$('t-horas').textContent=R('horarios','Horários');$('nome-tab').hidden=true}
+  [].forEach.call(document.querySelectorAll('.r-area'),function(s){s.textContent=R('area','Entrega')});
+  if(!T.contatoFrase){
+    // sem frase própria: o endereço vira a frase do contato (e sai da linha pequena)
+    $('frase').textContent=[N.endereco,N.bairro].filter(Boolean).join(', ');
+    var ce=$('contato-end');if(T.contatoObs)ce.textContent=T.contatoObs;else ce.hidden=true;
+  }
+  var rn=$('rodape-nome'),ap=rn.textContent.trim();
+  if(!ap){rn.textContent=ap=N.nome||''}
+  if(ap.length>6)rn.style.fontSize='min(var(--step-display),'+(150/ap.length).toFixed(1)+'vw)';
+
+  // preços do catálogo: só o número, com "R$" no primeiro de cada grupo
+  [].forEach.call(document.querySelectorAll('[data-n]'),function(el){
+    var v=el.getAttribute('data-n');el.textContent=/^\d+(\.\d+)?$/.test(v)?(v%1?(+v).toFixed(2).replace('.',','):v):v;
+  });
+  [].forEach.call(document.querySelectorAll('.colunas .grupo'),function(g){var p=g.querySelector('[data-n]');if(p)p.textContent='R$ '+p.textContent});
+
+  // tabela de horários: uma linha por turno ("Almoço, ter a sáb  11h30–15h")
+  var CURTO=['dom','seg','ter','qua','qui','sex','sáb'],LONGO=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],ORDEM=[1,2,3,4,5,6,0];
+  function diasTexto(ds){
+    var pos=ds.map(function(d){return ORDEM.indexOf(+d)}).sort(function(a,b){return a-b}),runs=[];
+    pos.forEach(function(p){var r=runs[runs.length-1];if(r&&p===r[1]+1)r[1]=p;else runs.push([p,p])});
+    if(runs.length===1&&runs[0][0]===runs[0][1])return LONGO[ORDEM[runs[0][0]]];
+    var t=runs.map(function(r){return r[0]===r[1]?CURTO[ORDEM[r[0]]]:CURTO[ORDEM[r[0]]]+(r[1]-r[0]===1?' e ':' a ')+CURTO[ORDEM[r[1]]]}).join(', ');
+    return t.charAt(0).toUpperCase()+t.slice(1);
+  }
+  function hora(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'')}
+  var hl=$('h-linhas');
+  [H.principal,H.secundario].forEach(function(h){
+    if(!h||!h.dias)return;var g={},ks=[],turnos=Object.keys(h.dias).some(function(d){return (h.dias[d]||[]).length>1});
+    ORDEM.forEach(function(d){(h.dias[d]||[]).forEach(function(f){var k=f[0]+'-'+f[1];if(!g[k]){g[k]={f:f,d:[]};ks.push(k)}g[k].d.push(d)})});
+    ks.sort(function(a,b){return turnos?g[a].f[0]-g[b].f[0]:ORDEM.indexOf(g[a].d[0])-ORDEM.indexOf(g[b].d[0])}).forEach(function(k){
+      var x=g[k],p=document.createElement('p');p.className='r';
+      var tn=turnos?(x.f[0]<16?T.turnoDia:T.turnoNoite):'';
+      [h.rotulo||'',tn?tn+', '+minus(diasTexto(x.d)):diasTexto(x.d),hora(x.f[0])+'–'+hora(x.f[1])].forEach(function(t){var s=document.createElement('span');s.textContent=t;p.appendChild(s)});
+      hl.appendChild(p);
+    });
+  });
+  var bs=document.querySelectorAll('#h-bairros .r');
+  if(bs.length){bs[0].classList.add('g');bs[bs.length-1].classList.add('g')}
+
+  // status aberto/fechado
+  function poe(id,h){var el=$(id);if(!el||!h||!h.dias)return null;var s=statusAberto(h.dias);el.lastChild.textContent=(h.rotulo?h.rotulo+' ':'')+minus(s.texto);if(s.aberto)el.classList.add('aberto');return s}
+  if(!poe('st-salao',H.principal))$('st-salao').hidden=true;poe('st-entrega',H.secundario);
+
+  // primeira tela sem item do dia: a frase "hoje" cai no resumo; o endereço sai se o resumo já o traz
+  function heroSemDia(){
+    if(T.hoje)return;
+    $('hoje').textContent=N.resumo||'';if(!N.resumo)$('hoje').hidden=true;
+    if(!T.heroLinha&&N.resumo&&N.endereco&&N.resumo.indexOf(N.endereco)>=0)$('hero-end').hidden=true;
+  }
+
+  // link do menu e do rodapé para a seção interativa: o título que estiver à mostra
+  function rotularSecao(){
+    var t='',sec=$('semana');
+    if(visivel($('semana-nativo')))t=T.semanaMenu||$('t-semana').textContent;
+    else if(visivel($('semana-generica'))){var h=$('semana-generica').querySelector('h3');t=h?h.textContent:'';if(t){sec.removeAttribute('aria-labelledby');sec.setAttribute('aria-label',t)}}
+    [].forEach.call(document.querySelectorAll('.nav-semana'),function(a){a.textContent=t;(a.closest('li')||a).hidden=!t});
+    if(!t)sec.hidden=true;
+  }
+  // sem porDia a semana não tem o que mostrar: troca pela parte genérica do viva.js (mesmo tipo pedido)
+  function generica(){
+    var nat=$('semana-nativo'),alvo=$('semana-generica'),src=document.querySelector('script[src$="viva.js"]').src;
+    nat.hidden=true;nat.removeAttribute('data-viva-nativo');alvo.hidden=false;
+    var sc=document.createElement('script');sc.src=src;sc.onload=rotularSecao;document.body.appendChild(sc);
+  }
+
+  // semana: um cartão por dia de SITE.porDia, de segunda a domingo; o de hoje fica marcado
+  var DD=S.porDia||{},temDia=ORDEM.some(function(d){return DD[d]}),fila=$('fila'),tpl=$('tpl-dia');
+  if(!V.nativo||!temDia){
+    heroSemDia();
+    if(V.nativo)generica();else rotularSecao();
+    return;
+  }
+  if(!T.semanaTitulo)$('t-semana').textContent=(S.viva&&S.viva.titulo)||R('porDia','Do dia');
+  if(!T.semanaTexto){var vt=S.viva&&S.viva.texto;if(vt)$('semana-texto').textContent=vt;else $('semana-texto').hidden=true}
+  var pedirTxt=T.semanaPedir||R('acao','Pedir no WhatsApp'),base=W.montar||W.principal||'';
+  var porDia={};
+  ORDEM.forEach(function(d){
+    var c=DD[d];if(!c)return;
+    var item={dia:LONGO[d],nome:c.nome,desc:c.desc,preco:c.preco,de:c.de,foto:c.foto};
+    var li=tpl.content.firstElementChild.cloneNode(true);MOTOR.montar(li,{item:item,i:0});
+    var a=li.querySelector('.pedir');a.textContent=pedirTxt;
+    a.href=MOTOR.wa(preencher(base,{dia:LONGO[d].toLowerCase(),nome:c.nome,preco:brl(c.preco,true)}));
+    fila.appendChild(li);porDia[d]=li;
+  });
+  rotularSecao();
+  var hoje=new Date().getDay(),alvo=null,amanha=0;
+  for(var d=0;d<7&&alvo===null;d++){var x=(hoje+d)%7;if(DD[x]){alvo=x;amanha=d}}
+  if(alvo!==null){
+    var c=DD[alvo],li=porDia[alvo],preco=brl(c.preco,true);
+    li.classList.add('e-hoje');
+    var marca=document.createElement('span');marca.className='marca-hoje';marca.textContent=amanha?(amanha===1?'amanhã':'próximo'):'hoje';li.querySelector('h3').appendChild(marca);
+    var fechaHoje=!((H.principal&&H.principal.dias&&H.principal.dias[hoje])||[]).length;
+    $('hoje').textContent=(amanha?(fechaHoje&&amanha===1?LONGO[hoje]+' a casa fecha. Amanhã: ':(T.semanaProximo||'Próximo')+': '):'Hoje: ')+c.nome+(preco?', '+preco:'')+'.';
+    $('hoje').hidden=false;
+    var f=fotos[c.foto],fh=$('foto-hoje');
+    if(f&&f.src){fh.src=f.src;fh.alt=f.alt||'';fh.hidden=false;fh.closest('figure').hidden=false}
+    $('leg-hoje').textContent='Foto ilustrativa: '+c.nome;$('leg-hoje').hidden=false;
+    var msg=preencher(base,{dia:LONGO[alvo].toLowerCase(),nome:c.nome,preco:preco})+(c.desc?': '+String(c.desc).toLowerCase():'')+'.'+(temArea?'\nÉ para entrega no bairro: ':'');
+    li.querySelector('.pedir').href=MOTOR.wa(msg);
+    fila.scrollLeft=Math.max(0,li.offsetLeft-fila.offsetLeft-parseFloat(getComputedStyle(fila).paddingLeft));
+  }
+  var barra=$('barra');
+  function prog(){var m=fila.scrollWidth-fila.clientWidth;var p=m>0?fila.scrollLeft/m:1;barra.style.transform='scaleX('+(0.15+0.85*p).toFixed(3)+')'}
+  fila.addEventListener('scroll',prog,{passive:true});prog();
+  function passo(s){fila.scrollBy({left:s*312,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  $('volta').addEventListener('click',function(){passo(-1)});
+  $('vai').addEventListener('click',function(){passo(1)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Pronto: caminhos de símbolo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:400 18px/1.5 var(--fonte);padding:64px clamp(16px,4vw,56px) 120px}
+h1{font-size:clamp(44px,6vw,88px);font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.95;max-width:16ch}
+.intro{margin-top:24px;max-width:60ch;font-size:20px}
+.grade{margin-top:72px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px}
+article{background:var(--nevoa);padding:28px;display:flex;flex-direction:column;gap:20px}
+article.escolhido{background:var(--amarelo)}
+.palco{background:var(--grafite);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;gap:28px}
+.palco svg.grande{width:44%;height:auto}
+.mini{display:flex;flex-direction:column;gap:14px;align-items:center}
+.mini svg{border-radius:50%;display:block;overflow:hidden;clip-path:circle(50%)}
+h2{font-size:32px;font-weight:800;font-stretch:85%;letter-spacing:-.02em;line-height:1}
+p{max-width:52ch}
+.veredito{font-weight:700}
+</style>
+</head>
+<body>
+<h1>Seis caminhos para o símbolo</h1>
+<p class="intro">Cada caminho aparece grande e no tamanho da foto de perfil (110 px e 40 px, recortados em círculo). O fundo é a tinta da marca e o acento é o amarelo. O escolhido está em amarelo; o dono pode trocar por qualquer outro.</p>
+
+<div class="grade">
+
+<article class="escolhido">
+  <div class="palco">
+    <svg class="grande" viewBox="0 -16 18 22"><path fill="#F2F2EE" fill-rule="evenodd" d="M0,5V-12A3,3 0 0 1 3,-15H8A3,3 0 0 1 11,-12V-3A3,3 0 0 1 8,0H3V5ZM3,-12H8V-3H3Z"/><path fill="#FFD100" d="M13,-3H16V0H13Z"/></svg>
+    <div class="mini"><svg width="110" height="110" viewBox="0 0 100 100"><use href="#s-a"/></svg><svg width="40" height="40" viewBox="0 0 100 100"><use href="#s-a"/></svg></div>
+  </div>
+  <h2>A. p com ponto final</h2>
+  <p>O p de “pronto” com a barriga desenhada como tela de celular: canto de fora redondo, de dentro reto. O ponto quadrado fecha a frase. “Pronto.” é o que se diz quando acabou.</p>
+  <p class="veredito">Escolhido. Lê como letra em 40 px, tem ideia própria e vira sistema: todo título da marca termina no mesmo ponto.</p>
+</article>
+
+<article>
+  <div class="palco">
+    <svg class="grande" viewBox="-3 -3 30 36"><path fill="#F2F2EE" fill-rule="evenodd" d="M3,0H21A3,3 0 0 1 24,3V27A3,3 0 0 1 21,30H3A3,3 0 0 1 0,27V3A3,3 0 0 1 3,0ZM3,3V27H21V3Z"/><path fill="#FFD100" d="M15,20H19V24H15Z"/></svg>
+    <div class="mini"><svg width="110" height="110" viewBox="0 0 100 100"><use href="#s-b"/></svg><svg width="40" height="40" viewBox="0 0 100 100"><use href="#s-b"/></svg></div>
+  </div>
+  <h2>B. Tela com ponto</h2>
+  <p>Um celular cuja tela termina num ponto. A ideia é a mesma da A, sem a letra.</p>
+  <p class="veredito">Fraco: em 40 px vira o ícone de “parar” de um player.</p>
+</article>
+
+<article>
+  <div class="palco">
+    <svg class="grande" viewBox="-3 -6 36 34"><path fill="#F2F2EE" fill-rule="evenodd" d="M3,0H27A3,3 0 0 1 30,3V19A3,3 0 0 1 27,22H3A3,3 0 0 1 0,19V3A3,3 0 0 1 3,0ZM3,3V19H27V3Z"/><path fill="#FFD100" d="M6,13H24V16H6Z"/></svg>
+    <div class="mini"><svg width="110" height="110" viewBox="0 0 100 100"><use href="#s-c"/></svg><svg width="40" height="40" viewBox="0 0 100 100"><use href="#s-c"/></svg></div>
+  </div>
+  <h2>C. Barra cheia</h2>
+  <p>Uma tela com a barra de carregamento em 100%. Pronto é quando a barra enche.</p>
+  <p class="veredito">Fraco: qualquer aplicativo usa essa imagem e ela fala de espera, não de entrega.</p>
+</article>
+
+<article>
+  <div class="palco">
+    <svg class="grande" viewBox="-3 -3 36 36"><path fill="#FFD100" fill-rule="evenodd" d="M10,0H27A3,3 0 0 1 30,3V27A3,3 0 0 1 27,30H10L0,20V10ZM6,13.5V16.5H9V13.5Z"/></svg>
+    <div class="mini"><svg width="110" height="110" viewBox="0 0 100 100"><use href="#s-d"/></svg><svg width="40" height="40" viewBox="0 0 100 100"><use href="#s-d"/></svg></div>
+  </div>
+  <h2>D. Etiqueta de pronta-entrega</h2>
+  <p>A etiqueta pendurada na roupa da loja, com o furo quadrado. Fala de produto pronto para levar.</p>
+  <p class="veredito">Bom segundo lugar. Puxa para varejo de roupa e não diz “site”.</p>
+</article>
+
+<article>
+  <div class="palco">
+    <svg class="grande" viewBox="-2 -17 26 24"><path fill="#F2F2EE" fill-rule="evenodd" d="M10,-15V-12H3V-9H7A3,3 0 0 1 10,-6V-3A3,3 0 0 1 7,0H0V-3H7V-6H3A3,3 0 0 1 0,-9V-12A3,3 0 0 1 3,-15ZM11,5V-12A3,3 0 0 1 14,-15H19A3,3 0 0 1 22,-12V-3A3,3 0 0 1 19,0H14V5ZM14,-12H19V-3H14Z"/></svg>
+    <div class="mini"><svg width="110" height="110" viewBox="0 0 100 100"><use href="#s-e"/></svg><svg width="40" height="40" viewBox="0 0 100 100"><use href="#s-e"/></svg></div>
+  </div>
+  <h2>E. Ligadura sp</h2>
+  <p>As iniciais coladas, desenhadas com as mesmas letras do logo.</p>
+  <p class="veredito">Fraco: monograma sem ideia; em 40 px o s some.</p>
+</article>
+
+<article>
+  <div class="palco">
+    <svg class="grande" viewBox="-2 2 34 26"><path fill="#F2F2EE" fill-rule="evenodd" d="M3,8H11A3,3 0 0 1 14,11V19A3,3 0 0 1 11,22H3A3,3 0 0 1 0,19V11A3,3 0 0 1 3,8ZM3,11V19H11V11Z M14,13.5H30V16.5H14Z"/><path fill="#FFD100" d="M24,16.5H27V21H24ZM19,16.5H22V20H19Z"/></svg>
+    <div class="mini"><svg width="110" height="110" viewBox="0 0 100 100"><use href="#s-f"/></svg><svg width="40" height="40" viewBox="0 0 100 100"><use href="#s-f"/></svg></div>
+  </div>
+  <h2>F. Chave na mão</h2>
+  <p>A chave com a cabeça em forma de tela: o site entregue “chave na mão”, a expressão de quem compra imóvel pronto.</p>
+  <p class="veredito">Boa ideia, desenho frágil: em 40 px os dentes viram ruído e lembra imobiliária.</p>
+</article>
+
+</div>
+
+<!-- versões em círculo (110 e 40 px) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="s-a"><rect width="100" height="100" fill="#141414"/><g transform="translate(22.8 69) scale(3.4)"><path fill="#F2F2EE" fill-rule="evenodd" d="M0,5V-12A3,3 0 0 1 3,-15H8A3,3 0 0 1 11,-12V-3A3,3 0 0 1 8,0H3V5ZM3,-12H8V-3H3Z"/><path fill="#FFD100" d="M13,-3H16V0H13Z"/></g></g>
+    <g id="s-b"><rect width="100" height="100" fill="#141414"/><g transform="translate(32 25) scale(1.5)"><path fill="#F2F2EE" fill-rule="evenodd" d="M3,0H21A3,3 0 0 1 24,3V27A3,3 0 0 1 21,30H3A3,3 0 0 1 0,27V3A3,3 0 0 1 3,0ZM3,3V27H21V3Z"/><path fill="#FFD100" d="M15,20H19V24H15Z"/></g></g>
+    <g id="s-c"><rect width="100" height="100" fill="#141414"/><g transform="translate(26 33.5) scale(1.6)"><path fill="#F2F2EE" fill-rule="evenodd" d="M3,0H27A3,3 0 0 1 30,3V19A3,3 0 0 1 27,22H3A3,3 0 0 1 0,19V3A3,3 0 0 1 3,0ZM3,3V19H27V3Z"/><path fill="#FFD100" d="M6,13H24V16H6Z"/></g></g>
+    <g id="s-d"><rect width="100" height="100" fill="#141414"/><g transform="translate(27.5 27.5) scale(1.5)"><path fill="#FFD100" fill-rule="evenodd" d="M10,0H27A3,3 0 0 1 30,3V27A3,3 0 0 1 27,30H10L0,20V10ZM6,13.5V16.5H9V13.5Z"/></g></g>
+    <g id="s-e"><rect width="100" height="100" fill="#141414"/><g transform="translate(25 66) scale(2.3)"><path fill="#F2F2EE" fill-rule="evenodd" d="M10,-15V-12H3V-9H7A3,3 0 0 1 10,-6V-3A3,3 0 0 1 7,0H0V-3H7V-6H3A3,3 0 0 1 0,-9V-12A3,3 0 0 1 3,-15ZM11,5V-12A3,3 0 0 1 14,-15H19A3,3 0 0 1 22,-12V-3A3,3 0 0 1 19,0H14V5ZM14,-12H19V-3H14Z"/></g></g>
+    <g id="s-f"><rect width="100" height="100" fill="#141414"/><g transform="translate(26 26) scale(1.6)"><path fill="#F2F2EE" fill-rule="evenodd" d="M3,8H11A3,3 0 0 1 14,11V19A3,3 0 0 1 11,22H3A3,3 0 0 1 0,19V11A3,3 0 0 1 3,8ZM3,11V19H11V11Z M14,13.5H30V16.5H14Z"/><path fill="#FFD100" d="M24,16.5H27V21H24ZM19,16.5H22V20H19Z"/></g></g>
+  </defs>
+</svg>
+</body>
+</html>

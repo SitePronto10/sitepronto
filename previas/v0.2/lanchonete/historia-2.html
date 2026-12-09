@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, cardápio, entrega e fotos.
+     Preços em número (19 = R$ 19,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Parada Sarandi",
+    apelido: "Parada Sarandi",          // nome que aparece na placa, no topo e no rodapé
+    tipo: "hamburgueria",
+    schema: "FastFoodRestaurant",       // tipo do Google: FastFoodRestaurant, Restaurant, Bakery...
+    resumo: "Burgers no armazém de cargas da estação de 1924, na Vila Sarandi.",
+    endereco: "Rua da Estação, 47",
+    bairro: "Vila Sarandi",             // o bairro com este nome vem marcado na linha de entrega
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000077",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0077",        // como aparece na tela
+    instagram: "@paradasarandi",        // deixe "" para esconder
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, cartão de crédito e débito, vale-refeição e dinheiro. No delivery, maquininha na entrega."
+  },
+  meta: {
+    titulo: "Parada Sarandi · hamburgueria no armazém da antiga estação",
+    descricao: "Hamburgueria no armazém de cargas da antiga Parada Sarandi, de 1924. Cardápio com preços e entrega pelos bairros da antiga linha do trem."
+  },
+  tema: {
+    // nomes iguais às variáveis CSS da página (--bg, --surface...)
+    cores: {
+      bg: "#0f1f10", surface: "#162a17", "surface-2": "#1e3520", ink: "#ffffff", muted: "#c3ccc3",
+      accent: "#c6f19d", "accent-ink": "#0f1f10", field: "#f3f5ef", "field-ink": "#0f1f10", "field-soft": "#3d4c3e", black: "#000000"
+    },
+    fontes: { titulo: "Young Serif:400", texto: "Source Serif 4:400;600" },
+    reserva: { titulo: "Georgia, serif", texto: "Georgia, serif" }   // fonte usada enquanto a do Google carrega
+  },
+  horarios: {
+    // "linhas" é opcional: o texto do horário como deve aparecer. Sem ele, a página monta a partir de "dias".
+    principal: { rotulo: "Salão", dias: { 0: [[18, 22]], 2: [[18, 23]], 3: [[18, 23]], 4: [[18, 23]], 5: [[18, 23]], 6: [[12, 15], [18, 23.5]] },
+      linhas: ["Terça a sexta, 18h–23h", "Sábado, 12h–15h e 18h–23h30", "Domingo, 18h–22h", "Segunda fechado"] },
+    entrega: { rotulo: "Delivery", dias: { 0: [[18, 22]], 2: [[18, 22.5]], 3: [[18, 22.5]], 4: [[18, 22.5]], 5: [[18, 22.5]], 6: [[18, 22.5]] },
+      linhas: ["Terça a sábado, 18h–22h30", "Domingo, 18h–22h"], obs: "Sem entrega no almoço de sábado" }
+  },
+  links: { ifood: "#", food99: "#" },   // deixe "" para esconder o botão
+  wa: {
+    pedido: "Olá, Parada Sarandi, quero fazer um pedido",
+    entrega: "Olá, Parada Sarandi, quero pedir com entrega em"   // o bairro e a taxa entram depois
+  },
+  textos: {
+    placaTipo: "Hamburgueria",          // embaixo do nome, na placa
+    placaMarco: "km 47",                // à direita, na placa ("" esconde)
+    faixaResto: ". Entrega pelos bairros que eram paradas da antiga linha.",   // vem depois de "Burgers de R$ 22 a R$ 41" (calculado pela 1ª categoria)
+    navHistoria: "A estação",           // link do menu para a história
+    historiaTitulo: "O armazém da estação",
+    cardapioNota: "Carne moída na casa, pão de fermentação natural da padaria vizinha.",
+    entregaIntro: "Os bairros em volta guardam o nome das paradas do trem. Escolha a sua e veja a taxa, o tempo e se ainda dá para pedir hoje.",
+    enderecoNota: "O armazém fica ao lado da plataforma antiga.",
+    comoChegar: "Entre pela praça da estação. Tem bicicletário na plataforma e vagas na Rua do Telégrafo."
+  },
+  cardapio: [
+    // a 1ª categoria dá a faixa de preço do topo; "desc" é opcional
+    { categoria: "Burgers", itens: [
+      { nome: "Parada", desc: "Carne de 150 g, queijo prato, picles, molho da casa", preco: 28 },
+      { nome: "Telegrafista", desc: "Dois smash de 90 g, cheddar, cebola na chapa", preco: 33 },
+      { nome: "Km 47", desc: "Carne de 180 g, queijo coalho na chapa, bacon, melaço de cana", preco: 39 },
+      { nome: "Maria-fumaça", desc: "Carne de 180 g, cheddar defumado, bacon, cebola crispy, barbecue", preco: 41 },
+      { nome: "Armazém", desc: "Frango crocante, alface, maionese de ervas", preco: 30 },
+      { nome: "Bitola", desc: "Burger de cogumelo e grão-de-bico, queijo, tomate", preco: 31 },
+      { nome: "Expresso", desc: "Carne de 90 g e queijo, porção de criança", preco: 22 }
+    ]},
+    { categoria: "Acompanhamentos", itens: [
+      { nome: "Batata frita", preco: 14 },
+      { nome: "Batata com cheddar e bacon", preco: 22 },
+      { nome: "Mandioca frita", preco: 16 },
+      { nome: "Anéis de cebola", preco: 18 }
+    ]},
+    { categoria: "Bebidas", itens: [
+      { nome: "Refrigerante lata", preco: 7 },
+      { nome: "Suco de maracujá, 400 ml", preco: 11 },
+      { nome: "Limonada", preco: 9 },
+      { nome: "Cerveja de garrafa, 600 ml", preco: 16 },
+      { nome: "Água com ou sem gás", preco: 5 }
+    ]},
+    { categoria: "Sobremesas", itens: [
+      { nome: "Bolo de fubá com goiabada", preco: 11 },
+      { nome: "Sorvete de creme com calda", preco: 12 },
+      { nome: "Brownie", preco: 14 }
+    ]}
+  ],
+  combos: {                             // entra como o último grupo do cardápio; sem itens, some
+    titulo: "Combos",
+    itens: [
+      { nome: "Combo Parada", desc: "Parada, batata frita e refrigerante lata", preco: 42 },
+      { nome: "Combo Telegrafista", desc: "Telegrafista, batata frita e refrigerante lata", preco: 47 },
+      { nome: "Combo Família", desc: "Três Parada, duas batatas e refrigerante de 2 litros", preco: 115 }
+    ]
+  },
+  entrega: {
+    titulo: "A linha de entrega",
+    // minutos = tempo usado no bilhete ("cerca de 20 min" e a hora de chegada); marco = texto pequeno à direita (opcional)
+    bairros: [
+      { nome: "Capão Alto", marco: "km 41", taxa: 8, minutos: 40, tempo: "40 min" },
+      { nome: "Olaria Velha", marco: "km 44", taxa: 5, minutos: 30, tempo: "30 min" },
+      { nome: "Vila Sarandi", marco: "km 47", taxa: 3, minutos: 20, tempo: "20 min" },
+      { nome: "Vila Ferroviária", marco: "km 50", taxa: 5, minutos: 30, tempo: "30 min" },
+      { nome: "Pátio Novo", marco: "km 53", taxa: 8, minutos: 40, tempo: "40 min" },
+      { nome: "Jardim Cruzeiro", marco: "km 56", taxa: 10, minutos: 50, tempo: "50 min" },
+      { nome: "Ribeirão das Antas", marco: "km 60", taxa: 12, minutos: 55, tempo: "55 min" }
+    ],
+    obs: ""
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // A coluna da esquerda troca de foto conforme a seção lida: capa (topo), historia, cardapio, entrega e endereco.
+  // A legenda aparece embaixo da foto. rodape = foto de fundo do rodapé. Sem uma delas, a coluna mantém a anterior.
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Esta%C3%A7%C3%A3o_ferrovi%C3%A1ria_da_Estrada_de_Ferro_Sorocabana.tif/lossy-page1-1920px-Esta%C3%A7%C3%A3o_ferrovi%C3%A1ria_da_Estrada_de_Ferro_Sorocabana.tif.jpg", alt: "Estação de trem antiga com locomotiva e pessoas na plataforma, foto sépia", legenda: "Foto de arquivo: plataforma de uma estação da Estrada de Ferro Sorocabana", credito: "“Estação ferroviária de Mailasqui da Estrada de Ferro Sorocabana”, Julio Wieczerski Durski, domínio público" },
+    historia: { src: "https://upload.wikimedia.org/wikipedia/commons/0/0b/Anapolis_-_Esta%C3%A7%C3%A3o_ferrovi%C3%A1ria_-_1930.jpg", alt: "Prédio de estação com plataforma coberta e trilhos, em preto e branco", legenda: "Foto de arquivo: uma estação do interior em 1930", credito: "“Anápolis, estação ferroviária, 1930”, autor desconhecido, domínio público" },
+    cardapio: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Cheeseburger_and_fries_2.jpg/1920px-Cheeseburger_and_fries_2.jpg", alt: "Hambúrguer com rúcula e batata frita numa bandeja", legenda: "Foto ilustrativa, não é um burger da casa", credito: "“Cheeseburger and fries 2”, Kurtkaiser, CC0" },
+    entrega: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Antiga_esta%C3%A7%C3%A3o_ferrovi%C3%A1ria%2C_diapositivo_de_Ant%C3%B4nio_Luiz_Dias_de_Andrade_%28Janj%C3%A3o%29%2C_Centro_de_Mem%C3%B3ria_-_Unicamp_%28ALA_1.1.1.2.03.4%29.tif/lossy-page1-1920px-Antiga_esta%C3%A7%C3%A3o_ferrovi%C3%A1ria%2C_diapositivo_de_Ant%C3%B4nio_Luiz_Dias_de_Andrade_%28Janj%C3%A3o%29%2C_Centro_de_Mem%C3%B3ria_-_Unicamp_%28ALA_1.1.1.2.03.4%29.tif.jpg", alt: "Fachada de estação ferroviária com balaustrada, em tom sépia", legenda: "Foto de arquivo: fachada de uma estação antiga, em diapositivo", credito: "“Antiga estação ferroviária”, diapositivo de Antônio Luiz Dias de Andrade, Centro de Memória da Unicamp, CC BY-SA 4.0" },
+    endereco: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Corredor_da_esta%C3%A7%C3%A3o_de_trem_de_Dois_C%C3%B3rregos.jpg/1280px-Corredor_da_esta%C3%A7%C3%A3o_de_trem_de_Dois_C%C3%B3rregos.jpg", alt: "Plataforma coberta de estação com relógio na parede e vaso de planta", legenda: "Foto ilustrativa: corredor de plataforma de uma estação do interior", credito: "“Corredor da estação de trem de Dois Córregos”, Solari Dias zs, CC BY-SA 4.0" },
+    rodape: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Esta%C3%A7%C3%A3o_trem_Coroados_antiga.jpg/1920px-Esta%C3%A7%C3%A3o_trem_Coroados_antiga.jpg", alt: "Prédio comprido de estação antiga com telhado de barro e plataforma coberta", credito: "“Estação trem Coroados antiga”, Barão de Itararé, CC BY-SA 4.0" }
+  },
+  aviso: "Exemplo fictício: negócio, pessoas, datas, bairros, endereço e telefone são fictícios. Os botões de iFood e 99Food são links de exemplo. Nenhuma foto mostra a casa ou os pratos da casa; todas vêm do Wikimedia Commons.",
+  extra: {
+    // opcional: endereço completo do Google Fonts, quando a fonte precisa de itálico ou de tamanho óptico
+    // (o motor só pede os pesos). Troque junto com tema.fontes, ou deixe "" para usar só o motor.
+    fontesGoogle: "https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap",
+    // a carta da história, em parágrafos. O trecho entre == e == sai grifado.
+    historiaTexto: [
+      "Meu pai, Nélson Brandão, foi telegrafista da Parada Sarandi de 1952 a 1979. Cresci ouvindo o telégrafo do outro lado da parede deste armazém.",
+      "Quando o trem de passageiros parou de passar, em 1979, o armazém ficou fechado por 34 anos. Em 2013 a prefeitura cedeu o prédio e a gente acendeu a chapa ==onde antes se pesava saco de café==.",
+      "A balança de cargas está na entrada. Os bancos são feitos com as tábuas do piso da plataforma. Cada burger leva o nome de alguma coisa da estação.",
+      "A linha virou rua, e os bairros ficaram com o nome das paradas. É por elas que a gente entrega."
+    ],
+    assinatura: { nome: "Lúcia Brandão", papel: "Filha do telegrafista, na chapa desde 2013" },   // quem assina a carta ("" esconde)
+    // linha do tempo. titulo e foto são opcionais e não aparecem neste modelo.
+    historia: [
+      { ano: "1924", texto: "A Parada Sarandi é aberta no km 47, com um armazém para café e algodão" },
+      { ano: "1952", texto: "Nélson Brandão assume o telégrafo da parada" },
+      { ano: "1979", texto: "Passa o último trem de passageiros e o armazém fecha" },
+      { ano: "2013", texto: "Lúcia abre a hamburgueria no armazém" }
+    ]
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#0f1f10;--surface:#162a17;--surface-2:#1e3520;--ink:#ffffff;--muted:#c3ccc3;
+  --accent:#c6f19d;--accent-ink:#0f1f10;--field:#f3f5ef;--field-ink:#0f1f10;--field-soft:#3d4c3e;--black:#000000;
+  --step-small:1rem;
+  --step-body:clamp(1.0625rem,1rem + .2vw,1.1875rem);
+  --step-lead:clamp(1.375rem,1.2rem + .7vw,1.75rem);
+  --step-head:clamp(2.25rem,1.6rem + 2.4vw,3.5rem);
+  --step-display:clamp(3.25rem,2rem + 4.6vw,6.25rem);
+  --m:clamp(20px,3.4vw,64px);
+  --display:var(--fonte-titulo,"Young Serif",Georgia,serif);--text:var(--fonte-texto,"Source Serif 4",Georgia,serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:var(--step-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.02em;line-height:.98;text-wrap:balance}
+h2{font-size:var(--step-head)}
+h3{font-size:var(--step-lead)}
+p{text-wrap:pretty}
+.preco,td,.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--text);text-decoration:none;border:0;border-radius:999px;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#d6f7b6}.btn:active{transform:scale(.98)}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* palco */
+.pagina{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--black);display:flex;flex-direction:column}
+.palco .fotos{position:relative;flex:1}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out}
+.palco img.on{opacity:1}
+.palco p{background:var(--bg);color:var(--muted);font-size:var(--step-small);padding:12px 20px;min-height:52px}
+.coluna{min-width:0}
+.so-celular{display:none}
+
+/* topo e hero */
+.topo{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:22px var(--m)}
+.topo nav{display:flex;gap:22px;font-size:var(--step-small)}
+.topo nav a{text-decoration:none;padding:10px 0}.topo nav a:hover{text-decoration:underline}
+.topo .nome{font-family:var(--display);font-size:var(--step-body);text-decoration:none}
+.hero{padding:9vh var(--m) 120px;min-height:calc(100svh - 92px);display:flex;flex-direction:column;justify-content:center}
+.placa{background:var(--field);color:var(--field-ink);padding:26px 30px 22px;display:inline-grid;gap:6px;align-self:flex-start;max-width:100%}
+.placa h1{font-size:var(--step-display);line-height:.92;letter-spacing:-.03em}
+.placa .km{display:flex;justify-content:space-between;gap:24px;font-size:var(--step-body);color:var(--field-soft)}
+.hero .apoio{margin-top:40px;font-size:var(--step-lead);line-height:1.3;max-width:30ch}
+.hero .preco-faixa{margin-top:18px;max-width:46ch}
+.hero .acao{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:32px}
+.status{display:inline-flex;gap:10px;align-items:center}
+.status i{width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.status.aberto i{background:var(--accent)}
+
+/* carta */
+.carta{background:var(--surface);padding:160px var(--m)}
+.carta .folha{max-width:560px}
+.carta h2{margin-bottom:40px}
+.carta p{max-width:46ch}
+.carta p+p{margin-top:1.2em}
+.carta mark{background:var(--accent);color:var(--accent-ink);padding:0 .15em}
+.carta .assina{font-style:italic;font-size:var(--step-lead);margin-top:40px}
+.carta .papel{color:var(--muted);font-size:var(--step-small);margin-top:4px}
+.marcos{list-style:none;margin-top:72px;display:grid;gap:4px;max-width:560px}
+.marcos{gap:18px}
+.marcos li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:16px}
+.marcos b{font-weight:600}
+
+/* cardápio */
+.cardapio{background:var(--field);color:var(--field-ink);padding:160px var(--m)}
+.cardapio .lista{max-width:560px}
+.cardapio .nota{margin-top:16px;max-width:46ch}
+.grupo{margin-top:64px}
+.grupo h3{margin-bottom:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0}
+.item b{font-weight:600}
+.item .preco{font-weight:600}
+.item small{grid-column:1/-1;font-size:var(--step-small);color:var(--field-soft);line-height:1.45}
+.cardapio .pedidos{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:56px}
+.cardapio .pedidos .btn{background:var(--field-ink);color:var(--field)}
+.cardapio .pedidos .btn:hover{background:#21402a}
+.cardapio .pedidos a:not(.btn){padding:12px 0}
+
+/* linha de entrega */
+.linha{background:var(--bg);padding:160px var(--m)}
+.linha .intro{margin-top:18px;max-width:44ch}
+.trilho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.paradas{border:0;position:relative;padding-left:8px;min-width:0}
+.paradas::before{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:6px;background:var(--surface-2)}
+.paradas legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.parada{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;padding:4px 12px 4px 0;cursor:pointer;transition:background-color .15s ease-out}
+.parada:hover{background:var(--surface)}
+.parada input{appearance:none;-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--surface-2);margin:0;cursor:pointer;position:relative;z-index:1;transition:transform .15s ease-out}
+.parada input:checked{background:var(--accent);border-color:var(--accent);transform:scale(1.15)}
+.parada input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.parada span{min-width:0}
+.parada em{font-style:normal;color:var(--muted);font-size:var(--step-small)}
+.bilhete{background:var(--field);color:var(--field-ink);padding:32px;position:sticky;top:24px}
+.bilhete .destino{font-family:var(--display);font-size:var(--step-head);line-height:1;letter-spacing:-.02em}
+.bilhete dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin-top:22px}
+.bilhete dt{color:var(--field-soft)}
+.bilhete dd{font-weight:600}
+.bilhete .tempo{margin-top:20px}
+.bilhete .btn{margin-top:24px;background:var(--field-ink);color:var(--field);width:100%}
+.bilhete .btn:hover{background:#21402a}
+.horarios{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:96px}
+.horarios p{margin-top:10px}
+
+/* endereço */
+.endereco{background:var(--black);padding:160px var(--m)}
+.endereco .fone{font-family:var(--display);font-size:clamp(2.25rem,5.2vw,5rem);line-height:1;letter-spacing:-.03em;text-decoration:none;display:inline-block;white-space:nowrap}
+.endereco .fone:hover{text-decoration:underline;text-decoration-thickness:3px}
+.endereco .sob{margin-top:20px;font-size:var(--step-lead);max-width:30ch}
+.endereco .dados{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:72px}
+.endereco .dados p{margin-top:10px;max-width:36ch}
+
+/* rodapé */
+.fim{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff}
+.fim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.fim .conteudo{position:relative;z-index:1;padding:0 var(--m) 28px}
+.fim .marca{font-family:var(--display);font-size:clamp(3.25rem,1rem + 10.5vw,12rem);line-height:.9;letter-spacing:-.03em;white-space:nowrap;color:var(--accent)}
+.fim .links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px}
+.fim .links a{padding:10px 0;text-decoration:none}.fim .links a:hover{text-decoration:underline}
+.creditos{font-size:var(--step-small);line-height:1.5;margin-top:12px}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:60ch;margin-top:8px}
+
+@media (max-width:1100px){
+  .topo{display:none}
+  .trilho,.horarios,.endereco .dados{grid-template-columns:minmax(0,1fr)}
+  .bilhete{position:static}
+}
+@media (max-width:820px){
+  .pagina{grid-template-columns:minmax(0,1fr)}
+  .palco{position:relative;height:auto}
+  .palco .fotos{height:30svh;flex:none}
+  .palco p{display:none}
+  .palco img{opacity:0}.palco img:first-child{opacity:1}
+  .so-celular{display:block;margin:40px 0 0}
+  .so-celular img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .so-celular figcaption{font-size:var(--step-small);color:inherit;opacity:.85;margin-top:8px}
+  .hero{min-height:0;padding:12px var(--m) 96px}
+  .hero .apoio{margin-top:28px}
+  .carta,.cardapio,.linha,.endereco{padding:96px var(--m)}
+  .fim{min-height:70svh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <aside class="palco" aria-label="Fotos de arquivo">
+    <div class="fotos" id="fotos"></div>
+    <p id="legenda" aria-live="polite"></p>
+  </aside>
+
+  <main class="coluna">
+    <header class="topo">
+      <a class="nome" href="#inicio" data-texto="negocio.apelido"></a>
+      <nav aria-label="Seções"><a href="#historia" data-texto="textos.navHistoria" data-se="extra.historiaTexto"></a><a href="#cardapio">Cardápio</a><a href="#linha">Entrega</a><a href="#endereco">Endereço</a></nav>
+    </header>
+
+    <section class="hero" id="inicio" data-palco="capa" aria-labelledby="titulo">
+      <div class="placa">
+        <h1 id="titulo" data-texto="negocio.apelido"></h1>
+        <p class="km"><span data-texto="textos.placaTipo"></span><span class="num" data-se="textos.placaMarco" data-texto="textos.placaMarco"></span></p>
+      </div>
+      <p class="apoio" data-texto="negocio.resumo"></p>
+      <p class="preco-faixa"><span id="faixa"></span><span data-texto="textos.faixaResto"></span></p>
+      <div class="acao">
+        <a class="btn" data-wa="wa.pedido">Pedir no WhatsApp</a>
+        <p class="status" id="status"><i aria-hidden="true"></i><span></span></p>
+      </div>
+    </section>
+
+    <section class="carta" id="historia" data-palco="historia" aria-labelledby="t-estacao" data-se="extra.historiaTexto">
+      <div class="folha" data-sobe data-lista="extra.historiaTexto">
+        <template><p data-texto="."></p></template>
+        <h2 id="t-estacao" data-fixo data-texto="textos.historiaTitulo"></h2>
+        <p class="assina" data-fixo data-se="extra.assinatura.nome" data-texto="extra.assinatura.nome"></p>
+        <p class="papel" data-fixo data-se="extra.assinatura.papel" data-texto="extra.assinatura.papel"></p>
+      </div>
+      <ul class="marcos" data-sobe data-se="extra.historia" data-lista="extra.historia">
+        <template><li><b class="num" data-texto=".ano"></b><span data-texto=".texto"></span></li></template>
+      </ul>
+      <figure class="so-celular" data-se="fotos.historia"><img data-foto="fotos.historia" width="1024" height="758" loading="lazy"><figcaption data-texto="fotos.historia.legenda"></figcaption></figure>
+    </section>
+
+    <section class="cardapio" id="cardapio" data-palco="cardapio" aria-labelledby="t-cardapio">
+      <div class="lista">
+        <h2 id="t-cardapio">Cardápio</h2>
+        <p class="nota" data-texto="textos.cardapioNota"></p>
+        <div data-lista="cardapio">
+          <template><div class="grupo">
+            <h3 data-texto=".categoria"></h3>
+            <div data-lista=".itens"><template><p class="item"><b data-texto=".nome"></b><span class="preco" data-preco-curto=".preco"></span><small data-se=".desc" data-texto=".desc"></small></p></template></div>
+          </div></template>
+          <div class="grupo" data-fixo data-se="combos.itens">
+            <h3 data-texto="combos.titulo"></h3>
+            <div data-lista="combos.itens"><template><p class="item"><b data-texto=".nome"></b><span class="preco" data-preco-curto=".preco"></span><small data-se=".desc" data-texto=".desc"></small></p></template></div>
+          </div>
+        </div>
+        <div class="pedidos">
+          <a class="btn" data-wa="wa.pedido">Pedir no WhatsApp</a>
+          <a data-se="links.ifood" data-attr="href:links.ifood" aria-label="Pedir pelo iFood">iFood</a>
+          <a data-se="links.food99" data-attr="href:links.food99" aria-label="Pedir pelo 99Food">99Food</a>
+        </div>
+      </div>
+      <figure class="so-celular" data-se="fotos.cardapio"><img data-foto="fotos.cardapio" width="960" height="720" loading="lazy"><figcaption data-texto="fotos.cardapio.legenda"></figcaption></figure>
+    </section>
+
+    <section class="linha" id="linha" data-palco="entrega" aria-labelledby="t-linha">
+      <h2 id="t-linha" data-texto="entrega.titulo"></h2>
+      <p class="intro" data-se="textos.entregaIntro" data-texto="textos.entregaIntro"></p>
+      <div class="trilho" data-se="entrega.bairros">
+        <fieldset class="paradas" id="paradas">
+          <legend>Escolha o bairro</legend>
+        </fieldset>
+        <div class="bilhete" aria-live="polite">
+          <p class="destino" id="b-destino"></p>
+          <dl>
+            <dt>Taxa</dt><dd id="b-taxa"></dd>
+            <dt>Tempo</dt><dd id="b-min"></dd>
+          </dl>
+          <p class="tempo" id="b-tempo"></p>
+          <a class="btn" id="b-enviar" data-wa="wa.entrega">Pedir no WhatsApp</a>
+        </div>
+      </div>
+      <div class="horarios">
+        <div><h3 data-texto="horarios.principal.rotulo"></h3><p data-horario="horarios.principal"></p></div>
+        <div data-se="horarios.entrega"><h3 data-texto="horarios.entrega.rotulo"></h3><p><span data-horario="horarios.entrega"></span><span data-se="horarios.entrega.obs"><br><span data-texto="horarios.entrega.obs"></span></span></p></div>
+      </div>
+      <figure class="so-celular" data-se="fotos.entrega"><img data-foto="fotos.entrega" width="960" height="654" loading="lazy"><figcaption data-texto="fotos.entrega.legenda"></figcaption></figure>
+    </section>
+
+    <section class="endereco" id="endereco" data-palco="endereco" aria-labelledby="t-end">
+      <h2 class="vh" id="t-end" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Endereço e contato</h2>
+      <a class="fone num" data-wa="wa.pedido" data-texto="negocio.telefone"></a>
+      <p class="sob"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span>.<span data-se="textos.enderecoNota"> <span data-texto="textos.enderecoNota"></span></span></p>
+      <div class="dados">
+        <div><h3>Como chegar</h3><p data-se="textos.comoChegar" data-texto="textos.comoChegar"></p><p><a data-attr="href:negocio.linkMapa">Abrir no mapa</a></p></div>
+        <div><h3>Pagamento</h3><p data-texto="negocio.pagamento"></p><p data-se="negocio.instagram"><a data-attr="href:negocio.linkInstagram">Instagram <span data-texto="negocio.instagram"></span></a></p></div>
+      </div>
+      <figure class="so-celular" data-se="fotos.endereco"><img data-foto="fotos.endereco" width="960" height="1280" loading="lazy"><figcaption data-texto="fotos.endereco.legenda"></figcaption></figure>
+    </section>
+  </main>
+</div>
+
+<footer class="fim">
+  <img data-foto="fotos.rodape" width="1920" height="963" loading="lazy">
+  <div class="conteudo">
+    <p class="marca" aria-hidden="true" data-texto="negocio.apelido"></p>
+    <div class="links">
+      <a data-wa="wa.pedido">WhatsApp <span data-texto="negocio.telefone"></span></a>
+      <a data-se="links.ifood" data-attr="href:links.ifood" aria-label="iFood">iFood</a>
+      <a data-se="links.food99" data-attr="href:links.food99" aria-label="99Food">99Food</a>
+      <a href="#cardapio">Cardápio</a>
+    </div>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+(function(){
+  var S=SITE,brl=MOTOR.brl,X=S.extra||{};
+  /* fontes: endereço completo do Google Fonts, quando houver (itálico e tamanho óptico) */
+  if(X.fontesGoogle){var lf=document.querySelector('link[rel=stylesheet][href*="fonts.googleapis.com"]');if(!lf){lf=document.createElement('link');lf.rel='stylesheet';document.head.appendChild(lf)}lf.href=X.fontesGoogle}
+  /* horário com texto pronto (horarios.*.linhas), quando existir */
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var h=MOTOR.get(el.getAttribute('data-horario'));
+    if(!h||!h.linhas||!h.linhas.length)return;
+    el.textContent='';h.linhas.forEach(function(l,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(l))});
+  });
+  /* status do salão */
+  var hp=S.horarios&&S.horarios.principal,st=document.getElementById('status');
+  if(hp&&window.statusAberto){var s=statusAberto(hp.dias||{});st.querySelector('span').textContent=(hp.rotulo?hp.rotulo+': ':'')+s.texto;if(s.aberto)st.classList.add('aberto')}else st.hidden=true;
+  /* faixa de preço: menor e maior preço da 1ª categoria do cardápio */
+  var c0=(S.cardapio||[])[0];
+  if(c0&&c0.itens&&c0.itens.length){
+    var ps=c0.itens.map(function(i){return i.preco}).filter(function(p){return typeof p==='number'});
+    var mn=Math.min.apply(0,ps),mx=Math.max.apply(0,ps),nb=function(v){return brl(v,true).replace(' ',' ')};
+    document.getElementById('faixa').textContent=c0.categoria+' de '+nb(mn)+(mx>mn?' a '+nb(mx):'');
+  }
+  /* carta: o trecho entre == e == sai grifado */
+  document.querySelectorAll('.carta .folha > p:not([data-fixo])').forEach(function(p){
+    var partes=p.textContent.split('==');if(partes.length<3)return;
+    p.textContent='';partes.forEach(function(t,i){if(!t)return;if(i%2){var m=document.createElement('mark');m.textContent=t;p.appendChild(m)}else p.appendChild(document.createTextNode(t))});
+  });
+  var folha=document.querySelector('.carta .folha');folha.insertBefore(document.getElementById('t-estacao'),folha.firstChild);
+
+  /* palco: uma foto por seção (fotos.capa, historia, cardapio, entrega, endereco); troca conforme a leitura */
+  var box=document.getElementById('fotos'),leg=document.getElementById('legenda'),fotos=[],chaves=[];
+  document.querySelectorAll('[data-palco]').forEach(function(sec){
+    var k=sec.getAttribute('data-palco'),f=(S.fotos||{})[k];if(!f||!f.src||chaves.indexOf(k)>=0)return;
+    var im=document.createElement('img');im.src=f.src;im.alt=f.alt||'';im.dataset.legenda=f.legenda||'';
+    if(!fotos.length){im.className='on';im.setAttribute('fetchpriority','high')}else im.loading='lazy';
+    box.appendChild(im);fotos.push(im);chaves.push(k);
+  });
+  if(fotos.length)leg.textContent=fotos[0].dataset.legenda;
+  function mostra(k){var i=chaves.indexOf(k);if(i<0)return;fotos.forEach(function(f,j){f.classList.toggle('on',j===i)});leg.textContent=fotos[i].dataset.legenda}
+  if('IntersectionObserver' in window&&matchMedia('(min-width:821px)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mostra(e.target.getAttribute('data-palco'))})},{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('[data-palco]').forEach(function(sec){io.observe(sec)});
+  }
+
+  /* linha de entrega: um ponto por bairro; o bairro da casa vem marcado */
+  var B=(S.entrega&&S.entrega.bairros)||[],campo=document.getElementById('paradas');
+  if(!B.length)return;
+  var marcado=0;B.forEach(function(b,i){if(b.nome===S.negocio.bairro)marcado=i});
+  B.forEach(function(b,i){
+    var l=document.createElement('label'),r=document.createElement('input'),sp=document.createElement('span');
+    l.className='parada';r.type='radio';r.name='parada';r.value=i;if(i===marcado)r.checked=true;
+    sp.textContent=b.nome;l.appendChild(r);l.appendChild(sp);
+    var em=document.createElement('em');em.textContent=b.marco||'';l.appendChild(em);
+    campo.appendChild(l);
+  });
+  var entrega=(S.horarios&&(S.horarios.entrega||S.horarios.principal)||{}).dias||{};
+  function hm(x){var h=Math.floor(x)%24,m=Math.round((x-Math.floor(x))*60);if(m===60){h=(h+1)%24;m=0}return h+'h'+(m?String(m).padStart(2,'0'):'')}
+  function atualiza(){
+    var r=campo.querySelector('input:checked');if(!r)return;
+    var b=B[+r.value],min=+b.minutos||parseInt(b.tempo,10)||0;
+    document.getElementById('b-destino').textContent=b.nome;
+    document.getElementById('b-taxa').textContent=brl(b.taxa,true);
+    document.getElementById('b-min').textContent=min?'cerca de '+min+' min':(b.tempo||'');
+    var agora=new Date(),d=statusAberto(entrega,agora),txt;
+    if(d.aberto){var h=agora.getHours()+agora.getMinutes()/60+min/60;txt='Dá tempo. Pedindo agora, chega por volta das '+hm(h)+'.'}
+    else{txt='Entrega fechada agora. '+d.texto.replace(/^Fechado, a/,'A')+'.'}
+    document.getElementById('b-tempo').textContent=txt;
+    document.getElementById('b-enviar').href=MOTOR.wa((S.wa.entrega||S.wa.pedido)+' '+b.nome+' (taxa '+brl(b.taxa,true)+').');
+  }
+  campo.addEventListener('change',atualiza);atualiza();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quintal Banho e Tosa (prévia F)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f5;--surface:#ebebe8;--ink:#000;--muted:#40403b;--accent:#c40e68;--accent-ink:#fff;
+  --f1:#97aaf6;--f2:#bbf697;--f3:#fed878;--f4:#6ef8fb;
+  --step-small:clamp(.9375rem,.9rem + .1vw,1rem);--step-body:clamp(1.125rem,1.05rem + .3vw,1.3125rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--step-head:clamp(2.25rem,1.3rem + 3.6vw,4.5rem);
+  --m:clamp(16px,2.4vw,32px);--font:"Zilla Slab",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.5 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--bg);color:var(--ink);font:600 var(--step-body)/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#fff}.btn:active{transform:scale(.98)}
+.btn.tinta{background:var(--ink);color:var(--bg)}.btn.tinta:hover{background:#222}
+.preco{font-variant-numeric:tabular-nums}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* hero: parede de espécimes */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--bg)}
+.parede{position:absolute;inset:-56px -56px;display:flex;flex-direction:column;gap:8px}
+.fila{display:flex;gap:8px}
+.fila:nth-child(even){transform:translateX(-60px)}
+.tile{flex:0 0 clamp(120px,10.4vw,168px);aspect-ratio:1;background:var(--c);overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;transition:transform .4s ease-out}
+.tile:hover img{transform:scale(1.08)}
+.doca{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(1040px,calc(100% - 32px));background:var(--ink);color:var(--bg);padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px 32px;align-items:center}
+.doca h1{font-size:clamp(2.5rem,1.2rem + 4.4vw,5.25rem);line-height:.95}
+.doca .apoio{grid-column:1;max-width:52ch}
+.doca .btn{grid-column:2;grid-row:1/3;align-self:center}
+.doca .linha{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:var(--step-small);align-items:center}
+.doca .linha b{font-weight:600;font-size:var(--step-body);margin-right:auto}
+.doca .linha a{text-decoration:none;padding:6px 0}.doca .linha a:hover{text-decoration:underline}
+
+/* preços por porte */
+.precos{padding:180px var(--m);display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.precos h2{grid-column:1/7;font-size:var(--step-head)}
+.porte{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+.porte button{flex:1 1 160px;min-height:120px;background:var(--c);border:0;font:600 var(--step-lead) var(--font);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:18px 20px;text-align:left;transition:transform .15s ease-out}
+.porte button small{font:400 var(--step-small) var(--font)}
+.porte button:hover{transform:translateY(-4px)}
+.porte button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-4px}
+.tabela{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:56px;list-style:none}
+.tabela li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:start}
+.tabela img{width:64px;height:64px;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;background:var(--c)}
+.tabela h3{font-size:1.375rem;font-weight:500}
+.tabela p{color:var(--muted);font-size:var(--step-small);margin-top:4px}
+.tabela .preco{font-weight:600;font-size:var(--step-lead);text-align:right}
+.tabela .tempo{display:block;font:400 var(--step-small) var(--font);color:var(--muted)}
+
+/* quem cuida */
+.equipe{padding:0 var(--m) 180px}
+.equipe h2{font-size:var(--step-head);max-width:14ch}
+.equipe .sub{margin-top:16px;max-width:52ch}
+.tiles{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:start;gap:8px;margin-top:56px}
+.pessoa{background:var(--c);display:grid;grid-template-rows:auto 1fr}
+.pessoa img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.pessoa div{padding:20px 22px 26px}
+.pessoa b{font-size:var(--step-lead);font-weight:600}
+.pessoa p{font-size:var(--step-small);margin-top:6px}
+
+/* galeria */
+.galeria{padding:0 var(--m) 180px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;row-gap:96px}
+.galeria h2{grid-column:1/6;font-size:var(--step-head)}
+.galeria figure{background:var(--c)}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.galeria figcaption{background:var(--bg);font-size:var(--step-small);color:var(--muted);padding-top:10px}
+
+/* cupom */
+.cupom-fundo{padding:0 var(--m) 140px}
+.cupom{background:var(--f3);display:grid;grid-template-columns:46fr 54fr;-webkit-mask:radial-gradient(circle at 46% 0,transparent 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle at 46% 100%,transparent 14px,#000 15px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 46% 0,transparent 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle at 46% 100%,transparent 14px,#000 15px) bottom/100% 51% no-repeat} /* taste-skill-ignore: máscara corta os entalhes do cupom */
+.cupom .esq{padding:48px;border-right:5px dotted var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.cupom h2{font-size:clamp(2rem,3vw,3rem)}
+.cupom form{padding:48px;display:grid;gap:10px}
+.cupom label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cupom input,.cupom select{min-height:52px;padding:0 16px;background:#fee6a6;border:0;font:500 var(--step-body) var(--font);color:var(--ink)}
+.cupom input::placeholder{color:#55554f}
+.cupom button{min-height:56px;background:var(--ink);color:var(--bg);border:0;font:600 var(--step-body) var(--font);cursor:pointer}
+
+footer{padding:0 var(--m) var(--m)}
+.verso{background:var(--surface);display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding:64px;position:relative}
+.verso h2{font-size:clamp(2.5rem,6vw,5rem)}
+.verso .msg{margin-top:16px;max-width:36ch}
+.end{list-style:none;display:grid;gap:12px;font-size:1.125rem;align-content:start}
+.end a{color:var(--accent);text-decoration:none}.end a:hover{text-decoration:underline}
+.creditos{grid-column:1/-1;font-size:var(--step-small);color:var(--muted)}
+
+@media (max-width:860px){
+  .tile{flex-basis:22vw}
+  .doca{position:absolute;left:0;right:0;bottom:0;transform:none;width:auto;grid-template-columns:1fr;padding:20px}
+  .doca h1{font-size:11vw}
+  .doca .btn{width:100%;grid-column:1;grid-row:auto}
+  .doca .linha a:not(:first-of-type){display:none}
+  .precos,.galeria{grid-template-columns:1fr}
+  .precos>*,.galeria>*{grid-column:1!important}
+  .tabela{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tiles .pessoa:last-child{grid-column:1/-1}
+  .galeria{row-gap:24px}
+  .cupom{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+  .cupom .esq{border-right:0;border-bottom:5px dotted var(--bg);padding:32px 24px}
+  .cupom form{padding:24px}
+  .verso{grid-template-columns:1fr;padding:36px 24px}
+}
+
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-label="Quintal Banho e Tosa">
+  <div class="parede" id="parede" aria-hidden="true"></div>
+  <div class="doca">
+    <h1>Banho e tosa no quintal</h1>
+    <p class="apoio">Numa casa de 1952, com um cão por vez em cada mesa e espera solta no quintal.</p>
+    <a class="btn" href="#precos">Ver preços</a>
+    <div class="linha"><b>Quintal</b><a href="#precos">Preços</a><a href="#equipe">Quem cuida</a><a href="#agendar">Agendar</a><a href="https://wa.me/5500900000052">WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="precos" id="precos" aria-labelledby="t-prec">
+  <h2 id="t-prec">Quanto custa o banho</h2>
+  <div class="porte" role="group" aria-label="Porte do cão">
+    <button type="button" data-p="0" aria-pressed="false" style="--c:var(--f1)">Mini <small>até 5 kg</small></button>
+    <button type="button" data-p="1" aria-pressed="true" style="--c:var(--f2)">Pequeno <small>5 a 10 kg</small></button>
+    <button type="button" data-p="2" aria-pressed="false" style="--c:var(--f3)">Médio <small>10 a 25 kg</small></button>
+    <button type="button" data-p="3" aria-pressed="false" style="--c:var(--f4)">Grande <small>mais de 25 kg</small></button>
+  </div>
+  <ul class="tabela" id="tabela" aria-live="polite"></ul>
+</section>
+
+<section class="equipe" id="equipe" aria-labelledby="t-eq">
+  <h2 id="t-eq">Quem cuida, e os cães de cada um</h2>
+  <p class="sub">São três pessoas e um cão por vez em cada mesa. Ninguém fica preso em gaiola esperando: quem terminou o banho espera no quintal.</p>
+  <div class="tiles" data-sobe>
+    <div class="pessoa" style="--c:var(--f2)"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Smooth_Dachshund_red_and_tan_portrait.jpg/1920px-Smooth_Dachshund_red_and_tan_portrait.jpg" alt="Cão dachshund de pelo curto" width="1920" height="1600" loading="lazy"><div><b>Lúcia e a Paçoca</b><p>Tosa na tesoura e cães idosos</p></div></div>
+    <div class="pessoa" style="--c:var(--f1)"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Terrier_mixed-breed_dog.jpg" alt="Cão vira-lata tipo terrier" width="1280" height="1145" loading="lazy"><div><b>Rafa e o Biscoito</b><p>Banho e hidratação</p></div></div>
+    <div class="pessoa" style="--c:var(--f4)"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/A_senior_mixed_breed_dog_%2851051357731%29.jpg/1920px-A_senior_mixed_breed_dog_%2851051357731%29.jpg" alt="Cão idoso sem raça definida" width="1920" height="1362" loading="lazy"><div><b>Tati e o Seu Jorge</b><p>Busca e entrega no bairro</p></div></div>
+  </div>
+</section>
+
+<section class="galeria" aria-labelledby="t-gal">
+  <h2 id="t-gal">Do quintal</h2>
+  <figure style="grid-column:7/11;--c:var(--f3)"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dog%2C_bathing_Fortepan_57662.jpg/1920px-Dog%2C_bathing_Fortepan_57662.jpg" alt="Foto antiga de um cão tomando banho" width="1920" height="1443" loading="lazy"><figcaption>Banho de antigamente, foto de arquivo</figcaption></figure>
+  <figure style="grid-column:2/5;--c:var(--f4)"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Grooming_Poodle.jpg/1920px-Grooming_Poodle.jpg" alt="Poodle sendo tosado" width="1920" height="1280" loading="lazy"><figcaption>Tosa na tesoura</figcaption></figure>
+  <figure style="grid-column:6/9;--c:var(--f1)"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/American_Eskimo_Dog_portrait_above.jpg" alt="Cão branco olhando para cima" width="1370" height="2048" loading="lazy"><figcaption>Depois da secagem</figcaption></figure>
+  <figure style="grid-column:10/13;--c:var(--f2)"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Young_mixed-breed_dog_%28aka%29.jpg/1920px-Young_mixed-breed_dog_%28aka%29.jpg" alt="Cão jovem sem raça definida" width="1920" height="992" loading="lazy"><figcaption>Esperando a busca</figcaption></figure>
+</section>
+
+<section class="cupom-fundo" id="agendar" aria-label="Agendar banho">
+  <div class="cupom">
+    <div class="esq">
+      <h2>Agendar banho</h2>
+      <p>Ter a sáb, 8h às 18h. Buscamos e entregamos num raio de 3 km por R$ 15.</p>
+    </div>
+    <form id="ag">
+      <label for="a-nome">Nome do cão</label><input id="a-nome" placeholder="Nome do cão">
+      <label for="a-porte">Porte</label><select id="a-porte"><option>Mini</option><option selected>Pequeno</option><option>Médio</option><option>Grande</option></select>
+      <label for="a-serv">Serviço</label><select id="a-serv"><option>Banho</option><option>Banho e tosa higiênica</option><option>Banho e tosa completa</option></select>
+      <label for="a-dia">Dia preferido</label><input id="a-dia" placeholder="Dia preferido">
+      <button type="submit">Mandar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="verso">
+    <div><h2>Até o próximo banho</h2><p class="msg">Portão verde, entrada pelo quintal. Pix, cartão e dinheiro.</p></div>
+    <ul class="end">
+      <li><a href="#">Rua das Mangueiras, 52, Vila Esperança</a></li>
+      <li><a href="https://wa.me/5500900000052">(00) 90000-0052</a></li>
+      <li><a href="#">Instagram @quintalbanho</a></li>
+      <li>Ter a sáb, 8h às 18h</li>
+    </ul>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p>Fotos: “Dog, bathing”, Fortepan 57662 (doador Teodoro Wolf-Ferrari), CC BY-SA 3.0; “Smooth Dachshund red and tan portrait”, Raven Underwood, CC BY 2.0; “Terrier mixed-breed dog”, Chris Barber, CC BY 2.0; “A senior mixed breed dog”, Reba Spike, CC BY 2.0; “Grooming Poodle”, daveynin, CC BY 2.0; “American Eskimo Dog portrait above”, SheltieBoy, CC BY 2.0; “Young mixed-breed dog”, André Karwath, CC BY-SA 2.5; “mixed-breed dog lying on a stone path”, Tilak Bahadur Karki, CC0. Via Wikimedia Commons e WordPress Photos.</p></details>
+  </div>
+</footer>
+<script src="comum.js"></script>
+<script>
+var fotos=["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Smooth_Dachshund_red_and_tan_portrait.jpg/500px-Smooth_Dachshund_red_and_tan_portrait.jpg","https://upload.wikimedia.org/wikipedia/commons/e/ec/Terrier_mixed-breed_dog.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/A_senior_mixed_breed_dog_%2851051357731%29.jpg/500px-A_senior_mixed_breed_dog_%2851051357731%29.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Grooming_Poodle.jpg/500px-Grooming_Poodle.jpg","https://pd.w.org/2026/06/9136a26b922315962.32544578-1536x2048.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Young_mixed-breed_dog_%28aka%29.jpg/500px-Young_mixed-breed_dog_%28aka%29.jpg","https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dog%2C_bathing_Fortepan_57662.jpg/500px-Dog%2C_bathing_Fortepan_57662.jpg"];
+var cores=['var(--f1)','var(--f2)','var(--f3)'],par=document.getElementById('parede'),k=0;
+for(var r=0;r<9;r++){var f=document.createElement('div');f.className='fila';for(var c=0;c<18;c++){var t=document.createElement('div');t.className='tile';t.style.setProperty('--c',cores[(r+c)%3]);t.innerHTML='<img src="'+fotos[(r*5+c*3)%fotos.length]+'" alt="" loading="'+(r<6?'eager':'lazy')+'">';f.appendChild(t);k++}par.appendChild(f)}
+var servicos=[["Banho","Shampoo neutro, secagem e corte de unhas",[45,55,70,95],[40,50,60,80]],["Banho e tosa higiênica","Patas, barriga e região íntima",[60,70,90,120],[60,70,80,100]],["Banho e tosa completa","Na máquina ou na tesoura",[80,95,120,160],[90,100,120,150]],["Hidratação","Junto com o banho",[20,25,30,40],[15,15,20,25]]];
+var icones=[fotos[6],fotos[3],fotos[0],fotos[5]],porte=1,cs=['var(--f1)','var(--f2)','var(--f3)','var(--f4)'];
+function tabela(){document.getElementById('tabela').innerHTML=servicos.map(function(s,i){return '<li style="--c:'+cs[i]+'"><img src="'+icones[i]+'" alt="" loading="lazy"><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div><span class="preco">R$ '+s[2][porte]+'<span class="tempo">'+s[3][porte]+' min</span></span></li>'}).join('')}
+document.querySelectorAll('.porte button').forEach(function(b){b.addEventListener('click',function(){porte=+b.dataset.p;document.querySelectorAll('.porte button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('a-porte').selectedIndex=porte;tabela()})});
+tabela();
+document.getElementById('ag').addEventListener('submit',function(e){e.preventDefault();
+  var t='Olá, quero agendar '+document.getElementById('a-serv').value.toLowerCase()+' para '+(document.getElementById('a-nome').value||'meu cão')+' (porte '+document.getElementById('a-porte').value.toLowerCase()+'). Dia: '+(document.getElementById('a-dia').value||'a combinar')+'.';
+  location.href='https://wa.me/5500900000052?text='+encodeURIComponent(t)});
+</script>
+</body>
+</html>

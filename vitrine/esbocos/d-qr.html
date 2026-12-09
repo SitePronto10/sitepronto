@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço D · Aponte a câmera</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="base.css">
+<script src="../modelos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+body{background:var(--tinta);color:var(--papel)}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:18px var(--m)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:clamp(36px,6vw,80px) var(--m)}
+.hero h1{font-size:clamp(50px,8vw,128px)}
+.hero p{margin-top:20px;color:var(--prata);font-size:19px;max-width:30em}
+.qr-grande{background:var(--amarelo);padding:28px;justify-self:end;width:min(360px,100%)}
+.qr-grande svg{width:100%;height:auto;display:block}
+.qr-grande p{color:var(--tinta);font-weight:700;margin-top:14px;font-size:16px}
+.faixa{padding:0 var(--m) 70px}
+.faixa h2{font-size:clamp(28px,3vw,44px);margin:36px 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--grafite);display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px;text-decoration:none;transition:transform .2s ease}
+.card:hover{transform:translateY(-4px)}
+.card .cel{border-radius:12px;overflow:hidden;border:3px solid var(--tinta)}
+.card b{display:block;font-size:24px;font-weight:800;font-stretch:85%;letter-spacing:-.02em}
+.card span{color:var(--prata);font-size:15px;display:block;margin:4px 0 12px}
+.card .qr{width:84px;background:var(--papel);padding:6px}
+.card .qr svg{display:block;width:100%;height:auto}
+.rod{padding:40px var(--m) 24px;border-top:1px solid var(--grafite)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.qr-grande{justify-self:start}.card .qr{display:none}}
+</style>
+</head>
+<body>
+<header class="topo"><a class="marca" href="#"><img src="../../marca/simbolo-amarelo.svg" alt="">Site Pronto</a><a class="btn btn-am" href="#">Quero o meu</a></header>
+<section class="hero">
+  <div><h1 class="tit">Seu site, direto no celular do cliente</h1><p>Quase todo mundo vai abrir o seu site pelo celular. Aponte a câmera para o código de um modelo e veja como ele fica na mão.</p></div>
+  <div class="qr-grande"><div id="qr0"></div><p>Abra esta vitrine no celular</p></div>
+</section>
+<section class="faixa" id="faixa"></section>
+<footer class="rod"><p class="assin">Dev by SitePronto</p></footer>
+<script>
+function qr(txt){var q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+var base=location.href.replace(/vitrine\/esbocos\/.*$/,'previas/v0.2/');
+document.getElementById('qr0').innerHTML=qr(location.href);
+var F=document.getElementById('faixa');
+['Lanchonete','Barbearia','Escritório'].forEach(function(g){var h='<h2 class="tit">'+g+'</h2><div class="cards">';
+  MODELOS.filter(function(m){return m.grupo===g}).forEach(function(m){h+='<a class="card" href="../../previas/v0.2/'+m.arq+'.html"><img class="cel" src="../img/'+m.img+'-m.webp" alt="" loading="lazy"><div><b>'+m.nome+'</b><span>'+m.estilo+'</span><div class="qr">'+qr(base+m.arq+'.html')+'</div></div></a>'});
+  F.insertAdjacentHTML('beforeend',h+'</div>')});
+</script>
+</body>
+</html>

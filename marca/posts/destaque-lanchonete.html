@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1920">
+<title>Capa de destaque: Lanchonete</title>
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+// O nome do destaque se digita no próprio Instagram; aqui ele só dá título à aba.
+// fundo: "tinta" (padrão, ícone claro com ponto amarelo) ou "amarelo" (ícone e ponto em tinta).
+// Use o mesmo fundo em todas as capas. O Instagram mostra só o círculo central: o ícone já está no meio.
+window.POST = {
+  nome: "Lanchonete",
+  fundo: "tinta"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="post.css">
+<style>
+/* ícone de 620 px: no círculo de ~64 px do perfil ele fica com ~37 px e traço de 3 px */
+#arte{--glifo:var(--papel);--ponto:var(--amarelo);display:flex;align-items:center;justify-content:center}
+#arte.amarelo{--glifo:var(--tinta);--ponto:var(--tinta)}
+.icone{width:620px;height:620px;display:block}
+.icone .g{fill:var(--glifo)}
+.icone .p{fill:var(--ponto)}
+</style>
+</head>
+<body class="story">
+<main id="arte">
+  <svg class="icone" viewBox="-3 -3 36 36" role="img" aria-label="Lanchonete"><g transform="translate(0.5 -1.5)"><path class="g" fill-rule="evenodd" d="M0,12V11A8,8 0 0 1 8,3H16A8,8 0 0 1 24,11V12Z M0,15H24V18H0Z M0,21H24V27A3,3 0 0 1 21,30H3A3,3 0 0 1 0,27Z"/><path class="p" d="M26,27H29V30H26Z"/></g></svg>
+</main>
+<script>
+if (window.POST.fundo === 'amarelo') document.getElementById('arte').classList.add('amarelo');
+</script>
+<script src="post.js"></script>
+</body>
+</html>

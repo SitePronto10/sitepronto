@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Pronto: seis símbolos novos</title>
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:400 18px/1.5 var(--fonte);font-stretch:95%;-webkit-font-smoothing:antialiased}
+svg{display:block}
+figure{margin:0}
+.escuro{--g:var(--papel);--p:var(--amarelo);--p2:var(--amarelo);background:var(--tinta);color:var(--papel)}
+.claro{--g:var(--tinta);--p:var(--tinta);--p2:var(--tinta);background:var(--papel);color:var(--tinta)}
+.ponto{display:inline-block;width:.18em;height:.18em;margin-left:.06em;background:var(--tinta)}
+.escuro .ponto{background:var(--amarelo)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+
+/* capa */
+.topo{padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(56px,7vw,96px)}
+.topo svg.lw{width:min(100%,560px);height:auto;aspect-ratio:122/29}
+h1{margin-top:clamp(48px,6vw,88px);font-size:clamp(48px,7.4vw,112px);font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.9;max-width:12ch;text-wrap:balance}
+.lead{margin-top:28px;max-width:54ch;font-size:clamp(19px,1.6vw,22px);line-height:1.45;color:var(--prata);text-wrap:pretty}
+.lead b{color:var(--papel);font-weight:700}
+
+/* comparação em 40 px */
+.fila{margin-top:clamp(56px,6vw,88px);display:grid;grid-template-columns:repeat(6,1fr);}
+.fila a{display:flex;flex-direction:column;gap:14px;padding:22px 12px 0 0;text-decoration:none;color:var(--papel)}
+.fila .r{display:flex;align-items:center;gap:14px}
+.fila b{font-weight:800;font-stretch:85%;font-size:15px;color:var(--prata)}
+.fila span.t{font-size:15px;font-weight:600}
+.fila a:hover span.t{color:var(--amarelo)}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+
+/* foto de perfil */
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--tinta);--g:var(--papel);--p:var(--amarelo);--p2:var(--amarelo);flex:none}
+.av svg{width:58%;height:58%}
+
+/* cada caminho */
+.op{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}.op+.op{padding-top:clamp(24px,4vw,64px)}
+.cab{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:clamp(20px,4vw,64px);align-items:start}
+.num{font-size:clamp(88px,11vw,168px);font-weight:800;font-stretch:80%;letter-spacing:-.05em;line-height:.78;font-variant-numeric:tabular-nums}
+h2{font-size:clamp(40px,5vw,72px);font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.92}
+.ideia{margin-top:22px;font-size:clamp(21px,1.9vw,26px);font-weight:700;font-stretch:85%;letter-spacing:-.015em;line-height:1.2;max-width:34ch;text-wrap:pretty}
+.porque{margin-top:14px;max-width:62ch;text-wrap:pretty}
+.nota{margin-top:10px;max-width:62ch;font-size:16px;color:var(--cinza)}
+
+.quadros{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.q{position:relative;min-width:0}
+.q figcaption{font-size:14px;font-weight:600;color:var(--cinza);margin-top:10px}
+.grande,.perfil{grid-column:span 4;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.grande figcaption,.perfil figcaption{position:absolute;left:18px;bottom:14px;margin:0}
+.grande.escuro figcaption,.perfil figcaption{color:var(--prata)}
+.grande svg.g{width:46%;height:46%}
+.perfil{background:#000}
+.avs{display:flex;align-items:flex-end;gap:36px}
+.avs > div{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--prata)}
+.avs .av{outline:1px solid #2c2c2c}
+
+.lockup{grid-column:span 6;display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.lockup figcaption{margin-top:-2px}
+.lk{display:flex;align-items:center;justify-content:center;gap:clamp(14px,1.8vw,24px);padding:clamp(22px,3vw,40px) 18px;min-height:150px}
+.lk.claro{background:var(--nevoa);--g:var(--tinta);--p:var(--tinta)}
+.lk svg.ls{height:clamp(44px,5vw,66px);width:clamp(44px,5vw,66px);flex:none}
+.lk svg.lw{height:clamp(38px,4.3vw,57px);width:auto;aspect-ratio:122/29;max-width:72%}
+
+.destaque,.post{grid-column:span 3;display:flex;flex-direction:column}
+.dst{flex:1;background:#000;display:flex;align-items:center;justify-content:center;gap:22px;padding:24px 14px}
+.story{width:86px;outline:1px solid #333;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;flex:none}
+.story svg{width:50%;height:auto;aspect-ratio:1}
+.hl{background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hc{width:64px;height:64px;border-radius:50%;background:var(--tinta);outline:2px solid #3a3a3a;outline-offset:3px;display:flex;align-items:center;justify-content:center}
+.hc svg{width:52%;height:52%}
+.ht{font:500 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f5f5f5}
+.pp{flex:1;aspect-ratio:4/5;background:var(--papel);outline:1px solid var(--nevoa);outline-offset:-1px;display:flex;flex-direction:column;justify-content:space-between;padding:9%}
+.pt{font-size:clamp(28px,2.6vw,38px);font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.92}
+.assina{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;font-stretch:90%}
+.assina .sq{width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.assina .sq svg{width:66%;height:66%}
+
+/* fecho */
+.fim{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}
+.fim h2{max-width:14ch}
+.fim p{margin-top:24px;max-width:60ch;font-size:clamp(19px,1.6vw,22px);line-height:1.45;color:var(--prata)}
+.fim p b{color:var(--papel)}
+
+@media (max-width:1000px){
+  .grande,.perfil{grid-column:span 6}
+  .perfil{grid-column:span 12;aspect-ratio:auto;padding:40px 16px 56px}
+  .lockup{grid-column:span 12}
+  .destaque,.post{grid-column:span 6}
+  .fila{grid-template-columns:repeat(3,1fr);row-gap:22px}
+}
+@media (max-width:560px){
+  .cab{grid-template-columns:1fr;gap:12px}
+  .num{font-size:72px}
+  .lk{min-height:110px}
+  .dst{gap:14px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="s-toldo" viewBox="0 0 30 30"><path style="fill:var(--g)" d="M0,3A3,3 0 0 1 3,0H6V9A3,3 0 0 1 0,9Z"/>
+<path style="fill:var(--p2)" d="M6,0H12V9A3,3 0 0 1 6,9Z"/>
+<path style="fill:var(--g)" d="M12,0H18V9A3,3 0 0 1 12,9Z"/>
+<path style="fill:var(--p2)" d="M18,0H24V9A3,3 0 0 1 18,9Z"/>
+<path style="fill:var(--g)" d="M24,0H27A3,3 0 0 1 30,3V9A3,3 0 0 1 24,9Z"/>
+<path style="fill:var(--g)" d="M0,9H3V27H27V9H30V27A3,3 0 0 1 27,30H3A3,3 0 0 1 0,27Z"/></symbol>
+<symbol id="s-campainha" viewBox="0 0.75 27 27"><path style="fill:var(--g)" d="M3,18A10.5,10.5 0 0 1 24,18Z"/>
+<path style="fill:var(--g)" d="M0,21H27V24H0Z"/>
+<path style="fill:var(--p)" d="M12,4.5H15V7.5H12Z"/></symbol>
+<symbol id="s-qr" viewBox="0 0 33 33"><path style="fill:var(--g)" fill-rule="evenodd" d="M3,0H12A3,3 0 0 1 15,3V12A3,3 0 0 1 12,15H3A3,3 0 0 1 0,12V3A3,3 0 0 1 3,0Z M3,3V12H12V3Z M6,6H9V9H6Z"/>
+<path style="fill:var(--g)" fill-rule="evenodd" d="M21,0H30A3,3 0 0 1 33,3V12A3,3 0 0 1 30,15H21A3,3 0 0 1 18,12V3A3,3 0 0 1 21,0Z M21,3V12H30V3Z M24,6H27V9H24Z"/>
+<path style="fill:var(--g)" fill-rule="evenodd" d="M3,18H12A3,3 0 0 1 15,21V30A3,3 0 0 1 12,33H3A3,3 0 0 1 0,30V21A3,3 0 0 1 3,18Z M3,21V30H12V21Z M6,24H9V27H6Z"/>
+<path style="fill:var(--p)" d="M24,24H33V33H24Z"/></symbol>
+<symbol id="s-visto" viewBox="-4.64 -17.98 22 22"><g transform="rotate(-45)"><path style="fill:var(--g)" d="M0,-6H3V0H15V3H3A3,3 0 0 1 0,0Z"/><path style="fill:var(--p)" d="M18,0H21V3H18Z"/></g></symbol>
+<symbol id="s-placa" viewBox="0 -1.5 30 30"><path style="fill:none;stroke:var(--g)" stroke-width="3" stroke-linejoin="miter" d="M4.5,13.5L15,3L25.5,13.5"/>
+<path style="fill:var(--g)" fill-rule="evenodd" d="M3,12H27A3,3 0 0 1 30,15V24A3,3 0 0 1 27,27H3A3,3 0 0 1 0,24V15A3,3 0 0 1 3,12Z M7.5,18V21H22.5V18Z"/>
+<path style="fill:var(--p)" d="M13.5,0H16.5V3H13.5Z"/></symbol>
+<symbol id="s-barra" viewBox="-4.25 0 21 21"><path style="fill:var(--g)" d="M0,21L9,0H12.5L3.5,21Z"/>
+<path style="fill:var(--p)" d="M6.5,18H9.5V21H6.5Z"/></symbol>
+<symbol id="logo" viewBox="4 4 122 29"><path style="fill:var(--g)" fill-rule="evenodd" d="M16,11V14H9V17H13A3,3 0 0 1 16,20V23A3,3 0 0 1 13,26H6V23H13V20H9A3,3 0 0 1 6,17V14A3,3 0 0 1 9,11ZM18,11H21V26H18ZM18,6H21V9H18ZM23,7H26V11H31V14H26V23H31V26H26A3,3 0 0 1 23,23ZM36,11H41A3,3 0 0 1 44,14V20H36V23H44V26H36A3,3 0 0 1 33,23V14A3,3 0 0 1 36,11ZM36,14H41V17H36ZM50,31V14A3,3 0 0 1 53,11H58A3,3 0 0 1 61,14V23A3,3 0 0 1 58,26H53V31ZM53,14H58V23H53ZM63,26V14A3,3 0 0 1 66,11H71V14H66V26ZM75,11H80A3,3 0 0 1 83,14V23A3,3 0 0 1 80,26H75A3,3 0 0 1 72,23V14A3,3 0 0 1 75,11ZM75,14H80V23H75ZM85,26V14A3,3 0 0 1 88,11H93A3,3 0 0 1 96,14V26H93V14H88V26ZM98,7H101V11H106V14H101V23H106V26H101A3,3 0 0 1 98,23ZM111,11H116A3,3 0 0 1 119,14V23A3,3 0 0 1 116,26H111A3,3 0 0 1 108,23V14A3,3 0 0 1 111,11ZM111,14H116V23H111Z"/><path style="fill:var(--p)" d="M121,23H124V26H121Z"/></symbol>
+</defs></svg>
+<header class="escuro">
+  <div class="wrap topo">
+    <svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg>
+    <p class="lead" style="margin-top:28px"><b>Escolhido: 03, QR com ponto.</b> Já aplicado em simbolo*.svg, no manual e nos posts; os outros ficam aqui como registro.</p>
+    <h1>Seis símbolos novos<span class="ponto"></span></h1>
+    <p class="lead"><b>As letras e as cores ficam.</b> Só o símbolo muda: ele sai do “p.” e vai para seis ideias diferentes, todas desenhadas na mesma grade do logo (haste de 3, canto externo redondo, contraforma reta) e com o ponto quadrado amarelo onde ele faz sentido. Nenhum repete os caminhos da prancha anterior.</p>
+    <nav class="fila" aria-label="Os seis caminhos em 40 px">
+      <a href="#toldo"><span class="r"><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-toldo"/></svg></span><b>01</b></span><span class="t">Toldo</span></a>
+      <a href="#campainha"><span class="r"><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-campainha"/></svg></span><b>02</b></span><span class="t">Campainha de balcão</span></a>
+      <a href="#qr"><span class="r"><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-qr"/></svg></span><b>03</b></span><span class="t">QR com ponto</span></a>
+      <a href="#visto"><span class="r"><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-visto"/></svg></span><b>04</b></span><span class="t">Visto com ponto</span></a>
+      <a href="#placa"><span class="r"><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-placa"/></svg></span><b>05</b></span><span class="t">Placa “aberto”</span></a>
+      <a href="#barra"><span class="r"><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-barra"/></svg></span><b>06</b></span><span class="t">Barra de endereço</span></a>
+    </nav>
+    <p class="lead" style="margin-top:20px;font-size:15px">Acima, todos no tamanho real da foto de perfil pequena (40 px), lado a lado.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="op" id="toldo" aria-labelledby="h-toldo">
+  <header class="cab">
+    <span class="num">01</span>
+    <div>
+      <h2 id="h-toldo">Toldo<span class="ponto"></span></h2>
+      <p class="ideia">O toldo listrado da lanchonete e da barbearia em cima de uma tela: a fachada da loja, agora no celular.</p>
+      <p class="porque">É a imagem que todo dono de negócio de rua já tem na porta. Diz “loja” antes de dizer “tecnologia”, e as listras levam o amarelo para o símbolo sem precisar de ponto.</p>
+      <p class="nota">No fundo claro o toldo vai todo em tinta (amarelo sobre papel é proibido); quem identifica é a borda recortada.</p>
+    </div>
+  </header>
+  <div class="quadros">
+    <figure class="q grande escuro"><svg class="g" role="img" aria-label="Símbolo 1, Toldo, sobre tinta"><use href="#s-toldo"/></svg><figcaption>sobre tinta</figcaption></figure>
+    <figure class="q grande claro"><svg class="g" role="img" aria-label="Símbolo 1, Toldo, sobre papel"><use href="#s-toldo"/></svg><figcaption>sobre papel</figcaption></figure>
+    <figure class="q perfil escuro">
+      <div class="avs"><div><span class="av" style="width:110px;height:110px"><svg class="" aria-hidden="true"><use href="#s-toldo"/></svg></span><span>110 px</span></div><div><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-toldo"/></svg></span><span>40 px</span></div></div>
+      <figcaption>foto de perfil, recorte do Instagram</figcaption>
+    </figure>
+    <figure class="q lockup">
+      <div class="lk escuro"><svg class="ls" aria-hidden="true"><use href="#s-toldo"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <div class="lk claro"><svg class="ls" aria-hidden="true"><use href="#s-toldo"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <figcaption>com o logotipo horizontal</figcaption>
+    </figure>
+    <figure class="q destaque">
+      <div class="dst">
+        <div class="story escuro"><svg class="si" aria-hidden="true"><use href="#s-toldo"/></svg></div>
+        <div class="hl escuro"><span class="hc"><svg class="" aria-hidden="true"><use href="#s-toldo"/></svg></span><span class="ht">Modelos</span></div>
+      </div>
+      <figcaption>capa de destaque: arquivo e círculo</figcaption>
+    </figure>
+    <figure class="q post">
+      <div class="pp claro">
+        <p class="pt">Seu cardápio no celular<span class="ponto"></span></p>
+        <div class="assina"><span class="sq escuro"><svg class="" aria-hidden="true"><use href="#s-toldo"/></svg></span>@sitepronto.ofc</div>
+      </div>
+      <figcaption>canto de post</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="op" id="campainha" aria-labelledby="h-campainha">
+  <header class="cab">
+    <span class="num">02</span>
+    <div>
+      <h2 id="h-campainha">Campainha de balcão<span class="ponto"></span></h2>
+      <p class="ideia">A campainha que a cozinha toca quando o pedido sai: “pronto!”. O botão é o ponto quadrado da marca.</p>
+      <p class="porque">Junta o nome (pronto) com o balcão de qualquer negócio que atende gente: lanchonete, recepção de barbearia, escritório. Silhueta única no feed.</p>
+      
+    </div>
+  </header>
+  <div class="quadros">
+    <figure class="q grande escuro"><svg class="g" role="img" aria-label="Símbolo 2, Campainha de balcão, sobre tinta"><use href="#s-campainha"/></svg><figcaption>sobre tinta</figcaption></figure>
+    <figure class="q grande claro"><svg class="g" role="img" aria-label="Símbolo 2, Campainha de balcão, sobre papel"><use href="#s-campainha"/></svg><figcaption>sobre papel</figcaption></figure>
+    <figure class="q perfil escuro">
+      <div class="avs"><div><span class="av" style="width:110px;height:110px"><svg class="" aria-hidden="true"><use href="#s-campainha"/></svg></span><span>110 px</span></div><div><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-campainha"/></svg></span><span>40 px</span></div></div>
+      <figcaption>foto de perfil, recorte do Instagram</figcaption>
+    </figure>
+    <figure class="q lockup">
+      <div class="lk escuro"><svg class="ls" aria-hidden="true"><use href="#s-campainha"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <div class="lk claro"><svg class="ls" aria-hidden="true"><use href="#s-campainha"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <figcaption>com o logotipo horizontal</figcaption>
+    </figure>
+    <figure class="q destaque">
+      <div class="dst">
+        <div class="story escuro"><svg class="si" aria-hidden="true"><use href="#s-campainha"/></svg></div>
+        <div class="hl escuro"><span class="hc"><svg class="" aria-hidden="true"><use href="#s-campainha"/></svg></span><span class="ht">Modelos</span></div>
+      </div>
+      <figcaption>capa de destaque: arquivo e círculo</figcaption>
+    </figure>
+    <figure class="q post">
+      <div class="pp claro">
+        <p class="pt">Seu cardápio no celular<span class="ponto"></span></p>
+        <div class="assina"><span class="sq escuro"><svg class="" aria-hidden="true"><use href="#s-campainha"/></svg></span>@sitepronto.ofc</div>
+      </div>
+      <figcaption>canto de post</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="op" id="qr" aria-labelledby="h-qr">
+  <header class="cab">
+    <span class="num">03</span>
+    <div>
+      <h2 id="h-qr">QR com ponto<span class="ponto"></span></h2>
+      <p class="ideia">Os três cantos de um QR code, e no quarto canto o ponto da marca. É o código da mesa que abre o cardápio no celular.</p>
+      <p class="porque">Fala do produto que mais vende (webcardápio) e da ponte entre a loja física e a tela. O quarto canto amarelo é o que torna o QR “nosso”.</p>
+      
+    </div>
+  </header>
+  <div class="quadros">
+    <figure class="q grande escuro"><svg class="g" role="img" aria-label="Símbolo 3, QR com ponto, sobre tinta"><use href="#s-qr"/></svg><figcaption>sobre tinta</figcaption></figure>
+    <figure class="q grande claro"><svg class="g" role="img" aria-label="Símbolo 3, QR com ponto, sobre papel"><use href="#s-qr"/></svg><figcaption>sobre papel</figcaption></figure>
+    <figure class="q perfil escuro">
+      <div class="avs"><div><span class="av" style="width:110px;height:110px"><svg class="" aria-hidden="true"><use href="#s-qr"/></svg></span><span>110 px</span></div><div><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-qr"/></svg></span><span>40 px</span></div></div>
+      <figcaption>foto de perfil, recorte do Instagram</figcaption>
+    </figure>
+    <figure class="q lockup">
+      <div class="lk escuro"><svg class="ls" aria-hidden="true"><use href="#s-qr"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <div class="lk claro"><svg class="ls" aria-hidden="true"><use href="#s-qr"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <figcaption>com o logotipo horizontal</figcaption>
+    </figure>
+    <figure class="q destaque">
+      <div class="dst">
+        <div class="story escuro"><svg class="si" aria-hidden="true"><use href="#s-qr"/></svg></div>
+        <div class="hl escuro"><span class="hc"><svg class="" aria-hidden="true"><use href="#s-qr"/></svg></span><span class="ht">Modelos</span></div>
+      </div>
+      <figcaption>capa de destaque: arquivo e círculo</figcaption>
+    </figure>
+    <figure class="q post">
+      <div class="pp claro">
+        <p class="pt">Seu cardápio no celular<span class="ponto"></span></p>
+        <div class="assina"><span class="sq escuro"><svg class="" aria-hidden="true"><use href="#s-qr"/></svg></span>@sitepronto.ofc</div>
+      </div>
+      <figcaption>canto de post</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="op" id="visto" aria-labelledby="h-visto">
+  <header class="cab">
+    <span class="num">04</span>
+    <div>
+      <h2 id="h-visto">Visto com ponto<span class="ponto"></span></h2>
+      <p class="ideia">O visto de “feito”, desenhado com a haste do logo, que termina no ponto final. Tarefa concluída.</p>
+      <p class="porque">É o que o cliente quer ouvir: está resolvido, não precisa fazer nada. A haste e o canto são os mesmos das letras, então ele parece parte da palavra.</p>
+      <p class="nota">Risco: visto é um sinal comum; o que o protege é o ponto separado na ponta.</p>
+    </div>
+  </header>
+  <div class="quadros">
+    <figure class="q grande escuro"><svg class="g" role="img" aria-label="Símbolo 4, Visto com ponto, sobre tinta"><use href="#s-visto"/></svg><figcaption>sobre tinta</figcaption></figure>
+    <figure class="q grande claro"><svg class="g" role="img" aria-label="Símbolo 4, Visto com ponto, sobre papel"><use href="#s-visto"/></svg><figcaption>sobre papel</figcaption></figure>
+    <figure class="q perfil escuro">
+      <div class="avs"><div><span class="av" style="width:110px;height:110px"><svg class="" aria-hidden="true"><use href="#s-visto"/></svg></span><span>110 px</span></div><div><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-visto"/></svg></span><span>40 px</span></div></div>
+      <figcaption>foto de perfil, recorte do Instagram</figcaption>
+    </figure>
+    <figure class="q lockup">
+      <div class="lk escuro"><svg class="ls" aria-hidden="true"><use href="#s-visto"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <div class="lk claro"><svg class="ls" aria-hidden="true"><use href="#s-visto"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <figcaption>com o logotipo horizontal</figcaption>
+    </figure>
+    <figure class="q destaque">
+      <div class="dst">
+        <div class="story escuro"><svg class="si" aria-hidden="true"><use href="#s-visto"/></svg></div>
+        <div class="hl escuro"><span class="hc"><svg class="" aria-hidden="true"><use href="#s-visto"/></svg></span><span class="ht">Modelos</span></div>
+      </div>
+      <figcaption>capa de destaque: arquivo e círculo</figcaption>
+    </figure>
+    <figure class="q post">
+      <div class="pp claro">
+        <p class="pt">Seu cardápio no celular<span class="ponto"></span></p>
+        <div class="assina"><span class="sq escuro"><svg class="" aria-hidden="true"><use href="#s-visto"/></svg></span>@sitepronto.ofc</div>
+      </div>
+      <figcaption>canto de post</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="op" id="placa" aria-labelledby="h-placa">
+  <header class="cab">
+    <span class="num">05</span>
+    <div>
+      <h2 id="h-placa">Placa “aberto”<span class="ponto"></span></h2>
+      <p class="ideia">A plaquinha pendurada na porta, virada para “aberto”. O prego que segura a placa é o ponto amarelo.</p>
+      <p class="porque">Um site é a loja aberta a qualquer hora. A forma é de comércio de bairro, não de empresa de tecnologia, e ainda lê como placa em 40 px.</p>
+      <p class="nota">Risco: em 40 px a placa com o cordão pode lembrar uma bolsa ou maleta.</p>
+    </div>
+  </header>
+  <div class="quadros">
+    <figure class="q grande escuro"><svg class="g" role="img" aria-label="Símbolo 5, Placa “aberto”, sobre tinta"><use href="#s-placa"/></svg><figcaption>sobre tinta</figcaption></figure>
+    <figure class="q grande claro"><svg class="g" role="img" aria-label="Símbolo 5, Placa “aberto”, sobre papel"><use href="#s-placa"/></svg><figcaption>sobre papel</figcaption></figure>
+    <figure class="q perfil escuro">
+      <div class="avs"><div><span class="av" style="width:110px;height:110px"><svg class="" aria-hidden="true"><use href="#s-placa"/></svg></span><span>110 px</span></div><div><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-placa"/></svg></span><span>40 px</span></div></div>
+      <figcaption>foto de perfil, recorte do Instagram</figcaption>
+    </figure>
+    <figure class="q lockup">
+      <div class="lk escuro"><svg class="ls" aria-hidden="true"><use href="#s-placa"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <div class="lk claro"><svg class="ls" aria-hidden="true"><use href="#s-placa"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <figcaption>com o logotipo horizontal</figcaption>
+    </figure>
+    <figure class="q destaque">
+      <div class="dst">
+        <div class="story escuro"><svg class="si" aria-hidden="true"><use href="#s-placa"/></svg></div>
+        <div class="hl escuro"><span class="hc"><svg class="" aria-hidden="true"><use href="#s-placa"/></svg></span><span class="ht">Modelos</span></div>
+      </div>
+      <figcaption>capa de destaque: arquivo e círculo</figcaption>
+    </figure>
+    <figure class="q post">
+      <div class="pp claro">
+        <p class="pt">Seu cardápio no celular<span class="ponto"></span></p>
+        <div class="assina"><span class="sq escuro"><svg class="" aria-hidden="true"><use href="#s-placa"/></svg></span>@sitepronto.ofc</div>
+      </div>
+      <figcaption>canto de post</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="op" id="barra" aria-labelledby="h-barra">
+  <header class="cab">
+    <span class="num">06</span>
+    <div>
+      <h2 id="h-barra">Barra de endereço<span class="ponto"></span></h2>
+      <p class="ideia">A barra do endereço seguida do ponto: “/.”. Em sitepronto.com.br/sua-loja, a barra é o lugar onde o nome do cliente entra.</p>
+      <p class="porque">O caminho mais tipográfico e ousado: tem cara de estúdio e conversa com as letras desenhadas à mão. Pede explicação nos primeiros posts.</p>
+      <p class="nota">É a única diagonal do sistema; o logo é todo ortogonal.</p>
+    </div>
+  </header>
+  <div class="quadros">
+    <figure class="q grande escuro"><svg class="g" role="img" aria-label="Símbolo 6, Barra de endereço, sobre tinta"><use href="#s-barra"/></svg><figcaption>sobre tinta</figcaption></figure>
+    <figure class="q grande claro"><svg class="g" role="img" aria-label="Símbolo 6, Barra de endereço, sobre papel"><use href="#s-barra"/></svg><figcaption>sobre papel</figcaption></figure>
+    <figure class="q perfil escuro">
+      <div class="avs"><div><span class="av" style="width:110px;height:110px"><svg class="" aria-hidden="true"><use href="#s-barra"/></svg></span><span>110 px</span></div><div><span class="av" style="width:40px;height:40px"><svg class="" aria-hidden="true"><use href="#s-barra"/></svg></span><span>40 px</span></div></div>
+      <figcaption>foto de perfil, recorte do Instagram</figcaption>
+    </figure>
+    <figure class="q lockup">
+      <div class="lk escuro"><svg class="ls" aria-hidden="true"><use href="#s-barra"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <div class="lk claro"><svg class="ls" aria-hidden="true"><use href="#s-barra"/></svg><svg class="lw" role="img" aria-label="Site Pronto"><use href="#logo"/></svg></div>
+      <figcaption>com o logotipo horizontal</figcaption>
+    </figure>
+    <figure class="q destaque">
+      <div class="dst">
+        <div class="story escuro"><svg class="si" aria-hidden="true"><use href="#s-barra"/></svg></div>
+        <div class="hl escuro"><span class="hc"><svg class="" aria-hidden="true"><use href="#s-barra"/></svg></span><span class="ht">Modelos</span></div>
+      </div>
+      <figcaption>capa de destaque: arquivo e círculo</figcaption>
+    </figure>
+    <figure class="q post">
+      <div class="pp claro">
+        <p class="pt">Seu cardápio no celular<span class="ponto"></span></p>
+        <div class="assina"><span class="sq escuro"><svg class="" aria-hidden="true"><use href="#s-barra"/></svg></span>@sitepronto.ofc</div>
+      </div>
+      <figcaption>canto de post</figcaption>
+    </figure>
+  </div>
+</article>
+</main>
+
+<footer class="escuro">
+  <div class="wrap fim">
+    <h2>Recomendação: 02, a campainha<span class="ponto"></span></h2>
+    <p><b>É o único que diz “pronto” sem escrever a palavra.</b> A campainha de balcão é o som de pedido pronto, existe em lanchonete, barbearia e recepção de escritório, tem silhueta que nenhum perfil de agência usa e guarda o ponto amarelo como botão. Segunda opção: 03, o QR com ponto, se a marca for puxar mais para o webcardápio.</p>
+    <p style="font-size:15px;margin-top:40px">Depois da escolha: o símbolo vira simbolo*.svg, entra no manual e nas assinaturas dos posts. Esta prancha não altera nenhum arquivo da marca.</p>
+  </div>
+</footer>
+</body>
+</html>

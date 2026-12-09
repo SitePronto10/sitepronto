@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço A · Prateleira</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="base.css">
+<script src="../modelos.js"></script>
+<style>
+body{background:var(--papel);color:var(--tinta)}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:20px var(--m)}
+.hero{padding:clamp(40px,7vw,96px) var(--m) clamp(32px,4vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(52px,8.4vw,132px)}
+.hero p{font-size:clamp(18px,1.6vw,22px);max-width:30em;color:var(--tinta)}
+.hero .btn{margin-top:22px}
+.filtros{position:sticky;top:0;z-index:5;background:var(--papel);display:flex;gap:8px;padding:14px var(--m);border-bottom:2px solid var(--tinta);overflow-x:auto}
+.filtros button{font:700 15px/1 var(--fonte);padding:12px 18px;border:2px solid var(--tinta);background:transparent;cursor:pointer;white-space:nowrap}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:clamp(20px,3vw,40px);padding:clamp(28px,4vw,56px) var(--m)}
+.card{text-decoration:none;display:block}
+.tela{position:relative;background:var(--nevoa);padding:14px 14px 0;aspect-ratio:16/11;overflow:hidden}
+.tela .d{width:100%;box-shadow:0 0 0 1px rgba(20,20,20,.15);transition:transform .4s ease}
+.tela .m{position:absolute;right:14px;bottom:-30px;width:24%;border:4px solid var(--tinta);border-radius:14px;transition:transform .4s ease}
+.card:hover .d{transform:translateY(-6px)}.card:hover .m{transform:translateY(-14px)}
+.info{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 0 0}
+.info b{font-size:24px;font-weight:800;font-stretch:85%;letter-spacing:-.02em}
+.info span{color:var(--cinza);font-size:15px}
+.cod{font-weight:800;background:var(--tinta);color:var(--amarelo);padding:3px 7px;font-size:13px}
+.rod{background:var(--tinta);color:var(--papel);padding:48px var(--m) 24px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.grade{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="claro">
+<header class="topo"><a class="marca" href="#"><img src="../../marca/simbolo.svg" alt="">Site Pronto</a><a class="btn btn-tinta" href="#">Falar com a gente</a></header>
+<section class="hero">
+  <h1 class="tit">Escolha o site do seu negócio</h1>
+  <div><p>Modelos para lanchonete, barbearia e escritório. Você escolhe um, manda nome, preços e fotos, e o site vai ao ar com a cara da sua casa.</p><a class="btn btn-tinta" href="#grade">Ver os 14 modelos</a></div>
+</section>
+<nav class="filtros" aria-label="Filtrar"><button aria-pressed="true">Todos</button><button aria-pressed="false">Lanchonete</button><button aria-pressed="false">Barbearia</button><button aria-pressed="false">Escritório</button></nav>
+<main class="grade" id="grade"></main>
+<footer class="rod"><p class="frase" style="font-size:40px">Site Pronto</p><p class="assin">Dev by SitePronto</p></footer>
+<script>
+var g=document.getElementById('grade');
+MODELOS.forEach(function(m){g.insertAdjacentHTML('beforeend','<a class="card" href="../../previas/v0.2/'+m.arq+'.html" data-g="'+m.grupo+'"><div class="tela"><img class="d" src="../img/'+m.img+'-d.webp" alt=""><img class="m" src="../img/'+m.img+'-m.webp" alt=""></div><div class="info"><b>'+m.nome+'</b><span class="cod">'+m.grupo+'</span></div><div class="info" style="padding-top:4px"><span>'+m.estilo+'</span></div></a>')});
+var bs=document.querySelectorAll('.filtros button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});var v=b.textContent;document.querySelectorAll('.card').forEach(function(c){c.hidden=v!=='Todos'&&c.dataset.g!==v})}});
+</script>
+</body>
+</html>

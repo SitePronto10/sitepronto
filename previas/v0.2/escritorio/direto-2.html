@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Serve para advocacia ou contabilidade: mude negocio.profissao.
+     - "advocacia": rótulos com OAB e "Áreas de atuação"; planos e
+       formas de pagamento NUNCA aparecem (regra da OAB).
+     - "contabilidade": rótulos com CRC e "Serviços"; os planos só
+       aparecem se a lista "planos" estiver preenchida.
+     Horários em horas decimais (17.5 = 17h30); dia 0 = domingo.
+     Preços em número (120 = R$ 120). Não precisa mexer abaixo do bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Prado Rocha Contabilidade",
+    apelido: "Prado Rocha",
+    tipo: "escritório de contabilidade",
+    profissao: "contabilidade",         // "advocacia" ou "contabilidade"
+    resumo: "Contabilidade para MEI, pequenas empresas e imposto de renda na Avenida da Estação, 1.050, Vila Ferroviária.",
+    endereco: "Avenida da Estação, 1.050, sala 12",
+    bairro: "Vila Ferroviária",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000011",
+    telefone: "(00) 90000-0011",
+    email: "contato@exemplo.com.br",
+    instagram: "@pradorocha.contabil",
+    linkInstagram: "#",
+    linkMapa: "#",
+    atendimento: "No escritório, por WhatsApp ou por vídeo",
+    pagamento: "Mensalidade por Pix ou boleto, com vencimento no dia 10."
+  },
+  tema: {
+    cores: {
+      placa: "#0f4d33", "placa-2": "#0b3d28", quadro: "#121314", "quadro-2": "#1d1f21",
+      ambar: "#f2b23a", "ambar-2": "#ffc65c", branco: "#ffffff", folha: "#efefec", "folha-2": "#e2e2de", grafite: "#121314", "grafite-2": "#4a4c4f"
+    },
+    fontes: { titulo: "Barlow Condensed:600;700", texto: "Barlow:400;500" }
+  },
+  horarios: {
+    principal: { rotulo: "Escritório", dias: { 1: [[8, 17.5]], 2: [[8, 17.5]], 3: [[8, 17.5]], 4: [[8, 17.5]], 5: [[8, 17.5]], 6: [[8, 12]] }, obs: "Primeira conversa com hora marcada" }
+  },
+  wa: {
+    conversa: "Olá, quero marcar uma primeira conversa com a Prado Rocha Contabilidade"
+  },
+  textos: {
+    titulo: "Contabilidade na Estação",
+    apoio: "Abertura de empresa, MEI, Simples, folha e imposto de renda. Primeira conversa marcada pelo WhatsApp, no escritório ou por vídeo.",
+    quadroTitulo: "Próximos horários",
+    quadroTexto: "Escolha o assunto e um período. O pedido sai pelo WhatsApp e o escritório confirma o horário exato na resposta.",
+    calendarioTitulo: "Prazos de todo mês",
+    calendarioNota: "Datas de referência, como informação geral. Quando o prazo cai em fim de semana ou feriado, a data muda: o escritório confirma cada uma com o cliente.",
+    sobreTitulo: "Duas pessoas, uma sala",
+    sobre: "Helena cuida de abertura de empresa, MEI e Simples Nacional. Davi cuida da folha de pagamento e do imposto de renda. O escritório fica na sala 12, a duas quadras da estação, e atende também por vídeo.",
+    contatoConvite: "Marque a primeira conversa",
+    planosNota: "Valores de exemplo, por mês (o imposto de renda é por declaração). O valor certo sai na primeira conversa, conforme o tipo de empresa e o número de funcionários."
+  },
+  // Serviços (contabilidade) ou áreas de atuação (advocacia).
+  areas: [
+    { nome: "Abertura de empresa", resumo: "ME ou EPP, do contrato social ao CNPJ",
+      cobre: ["Escolha do tipo de empresa e do regime de imposto", "Contrato social e registro na Junta Comercial", "CNPJ, inscrição municipal e alvará", "Primeira nota fiscal"],
+      documentos: ["RG e CPF de cada sócio", "Comprovante de endereço de cada sócio", "IPTU do imóvel onde a empresa vai funcionar", "Descrição do que a empresa vai fazer"] },
+    { nome: "MEI", resumo: "Abertura, guias e declaração anual",
+      cobre: ["Abertura do MEI", "Guia do DAS todo mês", "Declaração anual (DASN-SIMEI)", "Passagem para microempresa quando passa do limite"],
+      documentos: ["RG e CPF", "Título de eleitor ou recibo do último imposto de renda", "Comprovante de endereço", "Login gov.br nível prata ou ouro"] },
+    { nome: "Simples Nacional", resumo: "Impostos do mês para quem já tem empresa",
+      cobre: ["Cálculo da guia do Simples pelo faturamento", "Pró-labore dos sócios", "Declaração anual (DEFIS)", "Livros e balanço"],
+      documentos: ["CNPJ e contrato social", "Notas fiscais emitidas no mês", "Extratos bancários da empresa", "Certificado digital da empresa"] },
+    { nome: "Folha de pagamento", resumo: "Para quem tem funcionário registrado",
+      cobre: ["Admissão e eSocial", "Holerite e guias de FGTS e INSS", "Férias e 13º", "Rescisão"],
+      documentos: ["Documentos do funcionário: RG, CPF e carteira de trabalho", "Exame admissional", "Horário de trabalho combinado", "Salário e benefícios"] },
+    { nome: "Imposto de renda", resumo: "Declaração de pessoa física",
+      cobre: ["Declaração anual", "Carnê-leão de quem recebe de pessoa física", "Declaração com doação ou herança", "Correção de declaração retida"],
+      documentos: ["Informes de rendimentos", "Recibos de saúde e de escola", "Documentos de compra e venda de bens", "Declaração do ano anterior"] },
+    { nome: "Troca de contador", resumo: "Para quem já tem contador e quer mudar",
+      cobre: ["Pedido dos arquivos ao contador anterior", "Conferência de guias e declarações pendentes", "Novo acesso ao certificado digital", "Primeiro mês já com o escritório novo"],
+      documentos: ["Contrato social", "Certificado digital", "Últimos balancetes e guias pagas", "Contato do contador anterior"] }
+  ],
+  equipe: [
+    { nome: "Helena Prado Rocha", registro: "CRC-XX 000120/O-1", formacao: "Contadora. Abertura de empresa, MEI e Simples Nacional", areas: ["Abertura de empresa", "MEI", "Simples Nacional", "Troca de contador"] },
+    { nome: "Davi Rocha Filho", registro: "CRC-XX 000121/O-1", formacao: "Contador. Folha de pagamento e imposto de renda", areas: ["Folha de pagamento", "Imposto de renda"] }
+  ],
+  faq: [
+    { pergunta: "Quanto o MEI pode faturar por ano?", resposta: "Até R$ 81 mil por ano, ou o valor proporcional aos meses de atividade no primeiro ano. Passou disso, a empresa muda de enquadramento." },
+    { pergunta: "Atrasei o DAS. E agora?", resposta: "A guia pode ser emitida de novo com multa e juros, ou parcelada. Na primeira conversa o escritório levanta o que está pendente." },
+    { pergunta: "Preciso de certificado digital?", resposta: "O MEI não precisa. Empresa no Simples com funcionário, em geral, precisa. O escritório indica onde tirar." },
+    { pergunta: "Dá para trocar de contador no meio do ano?", resposta: "Dá. O contador anterior entrega os arquivos e o escritório novo assume a partir do mês seguinte." },
+    { pergunta: "O atendimento é só presencial?", resposta: "Não. A maior parte se resolve por WhatsApp e vídeo. A sala 12 recebe com hora marcada." }
+  ],
+  artigos: [
+    { titulo: "MEI ou microempresa: o que muda", resumo: "Limite de faturamento, funcionários e impostos, lado a lado.", data: "25/11/2026" },
+    { titulo: "Pró-labore: quanto e quando", resumo: "Como funciona a retirada dos sócios no Simples.", data: "11/11/2026" },
+    { titulo: "Documentos do IR para separar desde já", resumo: "A pasta do ano que vem, mês a mês.", data: "28/10/2026" }
+  ],
+  // Planos com "a partir de": só aparecem em contabilidade. Deixe [] para esconder.
+  planos: [
+    { nome: "MEI", preco: 120, desc: "Guias, notas e declaração anual" },
+    { nome: "Simples, sem funcionários", preco: 390, desc: "Impostos do mês e pró-labore" },
+    { nome: "Simples, até 5 funcionários", preco: 590, desc: "Com folha de pagamento" },
+    { nome: "Imposto de renda", preco: 220, desc: "Por declaração" }
+  ],
+  privacidade: "Os dados enviados pelo formulário ou pelo WhatsApp (nome, telefone e assunto) servem só para marcar e fazer o atendimento. Responsável: Helena Prado Rocha. Para pedir a exclusão, escreva para contato@exemplo.com.br. Este site não usa cookies de rastreamento.",
+  formulario: { assuntos: [] },         // vazio = usa os nomes dos serviços
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Adding_machines_at_MIT_flea.agr.jpg/960px-Adding_machines_at_MIT_flea.agr.jpg", alt: "Máquinas de somar antigas sobre uma mesa", credito: "“Adding machines at MIT flea”, ArnoldReinhold, CC BY-SA 4.0" },
+    livro: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Account_Book_Ledger_MET_DP214206.jpg/960px-Account_Book_Ledger_MET_DP214206.jpg", alt: "Livro-caixa antigo aberto", credito: "“Account Book Ledger”, John Carlin, The Metropolitan Museum of Art, CC0" },
+    recibo: { src: "https://upload.wikimedia.org/wikipedia/commons/3/36/Accounts_Book%2C_Holmes_McDougall_%284203789636%29.jpg", alt: "Livro de contas com capa marmorizada e uma fatura antiga", credito: "“Accounts Book, Holmes McDougall”, Edinburgh City of Print, CC BY 2.0" },
+    caixas: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Boxes_of_archival_documents.jpg/960px-Boxes_of_archival_documents.jpg", alt: "Caixas de arquivo empilhadas em estantes", credito: "“Boxes of archival documents”, Smallison, CC BY-SA 4.0" },
+    clipes: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Clips_grandes_y_peque%C3%B1os_2.jpg/960px-Clips_grandes_y_peque%C3%B1os_2.jpg", alt: "Dois clipes de papel sobre madeira", credito: "“Clips grandes y pequeños 2”, Emilio J. Rodríguez Posada, CC BY-SA 4.0" }
+  },
+  aviso: "Exemplo fictício: escritório, nomes, números de CRC, endereço, telefone e valores são de exemplo.",
+  extra: {
+    // Quadro de prazos (opcional, só faz sentido em contabilidade). Deixe [] para esconder.
+    calendario: [
+      { nome: "DAS do MEI", quem: "MEI", quando: "Dia 20" },
+      { nome: "Guia do Simples Nacional", quem: "Simples", quando: "Dia 20" },
+      { nome: "FGTS Digital", quem: "Com funcionário", quando: "Dia 20" },
+      { nome: "INSS da folha (DCTFWeb)", quem: "Com funcionário", quando: "Dia 20" },
+      { nome: "Salário dos funcionários", quem: "Com funcionário", quando: "5º dia útil" },
+      { nome: "DEFIS", quem: "Simples", quando: "31 de março" },
+      { nome: "DASN-SIMEI", quem: "MEI", quando: "31 de maio" }
+    ]
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<script>
+// Rótulos por profissão (não precisa mexer): troca OAB/CRC, "Áreas de atuação"/"Serviços" e o tipo do Google.
+(function (S) {
+  var n = S.negocio || (S.negocio = {}), c = n.profissao === 'contabilidade';
+  S.rotulos = c
+    ? { areas: 'Serviços', area: 'serviço', equipe: 'Equipe', responsaveis: 'Responsável técnico', aviso: 'As informações desta página são gerais e não substituem a análise do seu caso por um contador.' }
+    : { areas: 'Áreas de atuação', area: 'área', equipe: 'Advogados', responsaveis: 'Advogados responsáveis', aviso: 'As informações desta página são gerais e não substituem a conversa com um advogado.' };
+  n.schema = c ? 'AccountingService' : 'LegalService';
+  if (!c) { S.planos = []; n.pagamento = ''; }
+})(window.SITE);
+</script>
+<style>
+:root{
+  --placa:#0f4d33;--placa-2:#0b3d28;--quadro:#121314;--quadro-2:#1d1f21;
+  --ambar:#f2b23a;--ambar-2:#ffc65c;--branco:#ffffff;--folha:#efefec;--folha-2:#e2e2de;--grafite:#121314;--grafite-2:#4a4c4f;
+  --s-disp:clamp(3.5rem,1rem + 8.4vw,8.75rem);
+  --s-head:clamp(2.5rem,1.4rem + 4.2vw,5.5rem);
+  --s-lead:clamp(1.375rem,1.1rem + 1vw,2rem);
+  --s-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --s-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --m:clamp(16px,2vw,28px);
+  --ft:var(--fonte-titulo,"Barlow Condensed","Arial Narrow",sans-serif);
+  --fb:var(--fonte-texto,"Barlow",system-ui,sans-serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--folha);color:var(--grafite);font:400 var(--s-body)/1.5 var(--fb);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+h1,h2,h3{font-family:var(--ft);font-weight:700;letter-spacing:-.02em;line-height:.9;text-wrap:balance}
+p{text-wrap:pretty}
+.preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--ambar);color:var(--quadro);font:700 var(--s-lead)/1 var(--ft);letter-spacing:.01em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:background-color .15s ease-out,transform .15s ease-out}
+.btn:hover{background:var(--ambar-2)}
+.btn:active{transform:scale(.98)}
+.btn.verde{background:var(--placa);color:var(--branco)}
+.btn.verde:hover{background:var(--placa-2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.js [data-sobe]>*{opacity:0;transform:translateY(20px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* primeira tela: placa verde em cima, faixa preta embaixo, foto colada na emenda */
+.abre{min-height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative;overflow:hidden}
+.placa{background:var(--placa);color:var(--branco);padding:0 var(--m) 48px;position:relative}
+.topo{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px;position:relative;z-index:3}
+.topo .marca{font:700 var(--s-lead)/1 var(--ft);text-transform:uppercase;letter-spacing:.01em;text-decoration:none}
+.topo nav{display:flex;gap:28px;font-size:var(--s-small)}
+.topo nav a{text-decoration:none;padding:12px 0}
+.topo nav a:hover{text-decoration:underline}
+.placa .dentro{margin-top:3vh;position:relative;z-index:1}
+.placa h1{font-size:var(--s-disp);text-transform:uppercase;line-height:.86;max-width:13.5ch}
+.infos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:24px 36px;margin-top:32px;max-width:min(58vw,860px)}
+.infos h3{display:block;font:700 var(--s-lead)/1.05 var(--ft);text-transform:uppercase;letter-spacing:.01em;color:var(--ambar)}
+.infos p{font-size:var(--s-body)}
+.infos a{text-underline-offset:3px}
+.planos ul{list-style:none;display:grid;gap:2px;margin-top:8px}
+.planos li{display:flex;justify-content:space-between;gap:16px;font:600 var(--s-body)/1.3 var(--fb)}
+.planos li .preco{color:var(--ambar)}
+.planos small{display:block;font-size:var(--s-small);margin-top:10px;max-width:46ch}
+.arco{position:absolute;z-index:2;right:8vw;bottom:-11vh;width:min(28vw,420px);aspect-ratio:3/4;transform:rotate(5deg);border-radius:999px 999px 0 0;overflow:hidden}
+.arco img{width:100%;height:100%;object-fit:cover}
+.faixa{background:var(--quadro);color:var(--branco);display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:28px calc(38vw + var(--m)) 28px var(--m);position:relative;z-index:1}
+.faixa p{font-size:var(--s-body);max-width:52ch}
+.faixa .lado{display:flex;align-items:center;gap:24px;flex:none}
+
+/* serviços: tabela de partidas, um tamanho só */
+.servicos{background:var(--quadro);color:var(--branco);padding:150px var(--m)}
+.servicos h2{font-size:var(--s-head);color:var(--ambar);text-transform:uppercase}
+.servicos .sub{margin-top:16px;max-width:56ch}
+.linhas{margin-top:56px}
+.linhas details{background:var(--quadro)}
+.linhas details:nth-child(even){background:var(--quadro-2)}
+.linhas summary{list-style:none;display:grid;grid-template-columns:minmax(0,33fr) minmax(0,40fr) minmax(0,27fr);gap:16px;align-items:baseline;padding:18px 12px;cursor:pointer;font:600 clamp(1.375rem,1rem + 1.3vw,2.25rem)/1.1 var(--ft);transition:color .15s ease-out}
+.linhas summary::-webkit-details-marker{display:none}
+.linhas summary:hover{color:var(--ambar)}
+.linhas summary .res{font-weight:600;color:#c9cbcd}
+.linhas summary .ver{text-align:right;color:var(--ambar);font-size:var(--s-lead)}
+.linhas details[open] summary .ver::after{content:" –"}
+.linhas details:not([open]) summary .ver::after{content:" +"}
+.linhas .corpo{display:grid;grid-template-columns:minmax(0,33fr) minmax(0,40fr) minmax(0,27fr);gap:16px;padding:4px 12px 28px}
+.linhas .corpo h3{font:600 var(--s-body)/1.3 var(--fb);color:var(--ambar);margin-bottom:6px;letter-spacing:0}
+.linhas .corpo ul{list-style:none;display:grid;gap:4px}
+.faixa-fotos{display:grid;grid-template-columns:1.2fr 1fr 1fr;height:clamp(220px,30vw,440px)}
+.faixa-fotos img{width:100%;height:100%;min-height:0;object-fit:cover}
+
+/* quadro de horários: a coisa viva */
+.partidas{padding:150px var(--m);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
+.partidas h2{font-size:var(--s-head);text-transform:uppercase}
+.partidas .lado p{margin-top:20px;max-width:38ch}
+.partidas label{display:block;font-weight:500;margin-top:28px}
+.partidas select{display:block;width:100%;min-height:54px;margin-top:6px;padding:0 14px;font:500 var(--s-body) var(--fb);color:var(--grafite);background:var(--branco);border:2px solid var(--grafite)}
+.painel{background:var(--quadro);color:var(--ambar);padding:24px clamp(16px,2.4vw,36px) 32px}
+.painel .cab,.painel label{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(0,2.4fr) minmax(0,2.6fr) 32px;gap:12px;align-items:center}
+.painel .cab{font:600 var(--s-small)/1 var(--fb);color:#c9cbcd;padding:0 10px 12px;border-bottom:1px solid #3a3d40} /* taste-skill-ignore: linhas do quadro de partidas (data-ui) */
+/* taste-skill-ignore: linhas do quadro de partidas (data-ui) */ .painel label{margin:0;min-height:58px;padding:0 10px;border-bottom:1px solid #2a2d30;font:600 clamp(1.25rem,1rem + .9vw,1.875rem)/1 var(--ft);text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:background-color .15s ease-out}
+.painel label:hover{background:var(--quadro-2)}
+.painel label:has(input:checked){background:var(--ambar);color:var(--quadro)}
+.painel input{width:22px;height:22px;accent-color:var(--quadro);justify-self:end}
+.painel .h,.painel .data{font-variant-numeric:tabular-nums}
+.painel .pe-painel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:24px;color:var(--branco)}
+.painel .pe-painel p{font-size:var(--s-small);max-width:44ch}
+
+/* prazos: placa verde */
+.prazos{background:var(--placa);color:var(--branco);padding:130px var(--m)}
+.prazos h2{font-size:var(--s-head);text-transform:uppercase}
+.prazos table{width:100%;max-width:1100px;border-collapse:collapse;margin-top:44px;font-variant-numeric:tabular-nums}
+.prazos th{text-align:left;font:500 var(--s-small)/1 var(--fb);padding:0 8px 12px 0;color:#d9e6df}
+.prazos td{padding:14px 8px 14px 0;border-top:1px solid #2f6b50;font:600 clamp(1.25rem,1rem + .9vw,1.875rem)/1.1 var(--ft)}
+.prazos td:last-child,.prazos th:last-child{text-align:right;color:var(--ambar)}
+.prazos .nota{margin-top:24px;max-width:66ch}
+
+/* perguntas: fichas sobrepostas */
+.fichas{padding:150px var(--m)}
+.fichas .in{max-width:980px;margin:0 auto}
+.fichas h2{font-size:var(--s-head);text-transform:uppercase;margin-bottom:48px}
+.fichas details{position:relative;padding:22px 28px 26px;margin-top:-6px;color:var(--grafite)}
+.fichas details:nth-of-type(3n+1){background:var(--ambar)}
+.fichas details:nth-of-type(3n+2){background:var(--folha-2)}
+.fichas details:nth-of-type(3n){background:var(--placa);color:var(--branco)}
+.fichas summary{list-style:none;cursor:pointer;font:600 var(--s-lead)/1.15 var(--ft);text-transform:uppercase;letter-spacing:.01em;display:flex;justify-content:space-between;gap:24px}
+.fichas summary::-webkit-details-marker{display:none}
+.fichas summary::after{content:"+";flex:none}
+.fichas details[open] summary::after{content:"–"}
+.fichas details p{margin-top:12px;max-width:56ch}
+.fichas .aviso{margin-top:28px;font-size:var(--s-small)}
+
+/* quem atende: painel recuado com foto em arco */
+.quem{margin:0 var(--m);background:var(--quadro);color:var(--branco);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:64px 56px 0;overflow:hidden}
+.quem h2{font-size:var(--s-head);text-transform:uppercase}
+.quem .foto{margin-top:48px;width:min(34vw,460px);aspect-ratio:1;border-radius:999px 999px 0 0;overflow:hidden}
+.quem .foto img{width:100%;height:100%;object-fit:cover}
+.quem .blocos{display:grid;gap:44px;align-content:start;padding-bottom:64px}
+.quem .blocos h3{font-size:var(--s-lead);text-transform:uppercase;color:var(--ambar);margin-bottom:10px}
+.equipe{list-style:none;display:grid;gap:18px}
+.equipe b{display:block;font:600 var(--s-lead)/1.1 var(--ft);text-transform:uppercase;letter-spacing:.01em}
+.artigos{list-style:none;display:grid;gap:14px}
+.artigos b{display:block;font-weight:500}
+.artigos small{font-size:var(--s-small);color:#c9cbcd}
+
+/* contato: endereço em linhas grandes */
+.contato{padding:150px 0 0}
+.contato h2{padding:0 var(--m)}
+.rotas a,.rotas p{display:block;font:600 clamp(2.25rem,1rem + 4.6vw,5.5rem)/1 var(--ft);text-transform:uppercase;letter-spacing:-.01em;padding:44px var(--m) 20px;text-decoration:none;overflow-wrap:anywhere}
+.rotas>:nth-child(odd){background:var(--folha-2)}
+.rotas a:hover{color:var(--placa)}
+.rotas #horas-curtas{font-size:var(--s-lead);line-height:1.25}
+.rotas .ola{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--ambar)!important;color:var(--quadro)}
+.rotas .ola span{flex:none;display:grid;place-items:center;width:.9em;height:.9em;border-radius:50%;background:var(--quadro);color:var(--ambar);font-size:1em;transition:transform .15s ease-out}
+.rotas .ola:hover{color:var(--quadro)}
+.rotas .ola:hover span{transform:translateX(6px)}
+.rotas .ola svg{width:50%;height:50%}
+.form{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:96px var(--m) 140px}
+.form h3{font-size:var(--s-lead);text-transform:uppercase}
+.form .lado p{margin-top:12px;max-width:36ch}
+.form form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.form label{font-weight:500;font-size:var(--s-small)}
+.form input,.form select{display:block;width:100%;min-height:54px;margin-top:6px;padding:0 14px;background:var(--branco);color:var(--grafite);border:2px solid var(--grafite);font:400 var(--s-body) var(--fb)}
+.form button{grid-column:1/-1;justify-self:start;font:500 var(--s-body)/1 var(--fb);text-transform:none;letter-spacing:0}
+.form .lgpd{grid-column:1/-1;font-size:var(--s-small)}
+
+/* rodapé: convite e nome cortado */
+.pe{background:var(--placa);color:var(--branco);padding:96px var(--m) 0;overflow:hidden;position:relative}
+.pe .topo-pe{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
+.pe h2{font-size:var(--s-head);text-transform:uppercase}
+.pe .topo-pe .btn{margin-top:28px}
+.pe ul{list-style:none;display:grid;gap:8px}
+.pe a{text-underline-offset:3px}
+.pe .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;font-size:var(--s-small)}
+.pe .cols b{display:block;font-weight:500;color:var(--ambar);margin-bottom:4px}
+.pe .legal{margin-top:72px;font-size:var(--s-small);max-width:70ch}
+.creditos{font-size:var(--s-small);margin-top:8px}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:70ch;margin-top:6px}
+.pe .nome{font:700 clamp(5rem,24vw,24rem)/.8 var(--ft);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;margin-top:24px;transform:translateY(22%)}
+.fixo{display:none}
+.so-cel,.res-m{display:none}
+
+@media (max-width:900px){
+  .topo nav{display:none}
+  .abre{min-height:0}
+  .placa{padding-bottom:0}
+  .placa .dentro{grid-template-columns:minmax(0,1fr);margin-top:24px}
+  .placa h1{font-size:clamp(3.25rem,15vw,7rem)}
+  .infos{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px;max-width:none}
+  .arco{position:relative;right:auto;bottom:auto;width:58vw;margin:32px -8vw -48px auto}
+  .faixa{flex-direction:column;align-items:stretch;padding:72px var(--m) 28px}
+  .faixa .lado .btn{display:none}
+  .faixa .lado{margin-right:0;flex-direction:column;align-items:stretch}
+  .faixa .btn{width:100%}
+  .servicos,.partidas,.prazos,.fichas{padding:96px var(--m)}
+  .linhas summary{grid-template-columns:minmax(0,1fr) auto;padding:16px 4px}
+  .linhas summary .res{display:none}
+  .res-m{display:block}
+  .so-cel{display:flex;margin-top:24px;width:100%}
+  .linhas summary .ver{align-self:center;font-size:var(--s-body)}
+  .linhas .corpo{grid-template-columns:minmax(0,1fr);padding:4px 4px 24px}
+  .faixa-fotos{grid-template-columns:1fr 1fr;height:auto}
+  .faixa-fotos img{aspect-ratio:1}
+  .faixa-fotos img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+  .partidas{grid-template-columns:minmax(0,1fr);gap:32px}
+  .painel{padding:16px 12px 24px;margin:0 calc(var(--m) * -1)}
+  .painel .cab{display:none}
+  .painel label{grid-template-columns:minmax(0,1fr) auto 28px;grid-template-rows:auto auto;row-gap:4px;padding:12px 8px;min-height:64px}
+  .painel label .dia{grid-column:1;grid-row:1}
+  .painel label .data{grid-column:2;grid-row:1}
+  .painel label .per{grid-column:1;grid-row:2}
+  .painel label .h{grid-column:2;grid-row:2}
+  .painel label input{grid-column:3;grid-row:1/3}
+  .painel .pe-painel .btn{width:100%}
+  .prazos table thead{display:none}
+  .prazos tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid #2f6b50;padding:12px 0}
+  .prazos td{border:0;padding:2px 0}
+  .prazos td:nth-child(2){grid-column:1;grid-row:2;font:400 var(--s-small)/1.3 var(--fb)}
+  .prazos td:last-child{grid-row:1/3;align-self:center}
+  .quem{grid-template-columns:minmax(0,1fr);margin:0 10px;padding:48px 20px 0;gap:32px}
+  .quem .blocos{padding-bottom:0}
+  .quem .foto{width:86%;margin:0 auto}
+  .rotas a,.rotas p{padding:28px var(--m) 14px;font-size:clamp(1.75rem,9.6vw,3rem)}
+  .form{grid-template-columns:minmax(0,1fr);padding:72px var(--m) 96px;gap:24px}
+  .form form{grid-template-columns:minmax(0,1fr)}
+  .form button{width:100%}
+  .pe{padding-top:72px}
+  .pe .topo-pe{grid-template-columns:minmax(0,1fr)}
+  .pe .nome{font-size:34vw}
+  .fixo{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px;background:var(--quadro);transform:translateY(110%);transition:transform .25s ease-out}
+  .js .fixo{display:block}
+  .fixo.on{transform:none}
+  .fixo .btn{width:100%}
+  .pe .legal{padding-bottom:8px}
+  .pe{padding-bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="abre" data-attr="aria-label:negocio.nome">
+  <div class="placa">
+    <header class="topo">
+      <a class="marca" href="#" data-texto="negocio.nome"></a>
+      <nav aria-label="Seções"><a href="#servicos" data-texto="rotulos.areas"></a><a href="#horarios" data-se="horarios.principal">Horários</a><a href="#perguntas" data-se="faq">Perguntas</a><a href="#contato">Contato</a></nav>
+    </header>
+    <div class="dentro">
+      <div>
+        <h1 data-texto="textos.titulo"></h1>
+        <a class="btn so-cel" data-wa="wa.conversa">Marcar conversa</a>
+        <div class="infos">
+          <div><h3 data-status="horarios.principal"></h3><p data-horario="horarios.principal"></p></div>
+          <div><h3>Endereço</h3><p><a data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></a></p></div>
+          <div class="planos" data-se="planos"><h3>Planos, a partir de</h3>
+            <ul data-lista="planos"><template><li><span data-texto=".nome"></span><span class="preco" data-preco-curto=".preco"></span></li></template></ul>
+            <small data-texto="textos.planosNota"></small>
+          </div>
+          <div data-senao="planos"><h3 data-texto="rotulos.areas"></h3>
+            <p><span data-lista="areas"><template><span><span data-texto=".nome"></span>. </span></template></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arco"><img data-foto="capa" width="960" height="720"></div>
+  </div>
+  <div class="faixa">
+    <p data-texto="textos.apoio"></p>
+    <div class="lado"><a class="btn" data-wa="wa.conversa">Marcar conversa</a></div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos" aria-labelledby="t-serv">
+  <h2 id="t-serv" data-texto="rotulos.areas"></h2>
+  <p class="sub">Toque em uma linha para ver o que está incluído e quais documentos separar.</p>
+  <div class="linhas" data-lista="areas">
+    <template>
+      <details data-sobe>
+        <summary><span data-texto=".nome"></span><span class="res" data-texto=".resumo"></span><span class="ver">Detalhes</span></summary>
+        <div class="corpo">
+          <div><p class="res-m" data-texto=".resumo"></p></div>
+          <div><h3>O que inclui</h3><ul data-lista=".cobre"><template><li data-texto="."></li></template></ul></div>
+          <div><h3>Documentos</h3><ul data-lista=".documentos"><template><li data-texto="."></li></template></ul></div>
+        </div>
+      </details>
+    </template>
+  </div>
+</section>
+<div class="faixa-fotos" aria-hidden="true">
+  <img data-foto="recibo" width="1856" height="1530" loading="lazy">
+  <img data-foto="caixas" width="960" height="1280" loading="lazy">
+  <img data-foto="clipes" width="960" height="720" loading="lazy">
+</div>
+
+<section class="partidas" id="horarios" data-sem-fixo aria-labelledby="t-part">
+  <div class="lado">
+    <h2 id="t-part" data-texto="textos.quadroTitulo"></h2>
+    <p data-texto="textos.quadroTexto"></p>
+    <label for="assunto">Assunto</label>
+    <select id="assunto"></select>
+  </div>
+  <div class="painel" data-ui>
+    <div class="cab" aria-hidden="true"><span>Dia</span><span>Data</span><span>Período</span><span>Horário</span><span></span></div>
+    <div id="slots" role="radiogroup" aria-labelledby="t-part"></div>
+    <div class="pe-painel">
+      <p id="slot-resumo" aria-live="polite"></p>
+      <a class="btn" id="pedir" data-wa="wa.conversa">Pedir este horário</a>
+    </div>
+  </div>
+</section>
+
+<section class="prazos" aria-labelledby="t-prazo" data-se="extra.calendario">
+  <h2 id="t-prazo" data-texto="textos.calendarioTitulo"></h2>
+  <table>
+    <thead><tr><th scope="col">Obrigação</th><th scope="col">Quem</th><th scope="col">Vence</th></tr></thead>
+    <tbody data-lista="extra.calendario"><template><tr><td data-texto=".nome"></td><td data-texto=".quem"></td><td data-texto=".quando"></td></tr></template></tbody>
+  </table>
+  <p class="nota" data-texto="textos.calendarioNota"></p>
+</section>
+
+<section class="fichas" id="perguntas" aria-labelledby="t-faq" data-se="faq">
+  <div class="in">
+    <h2 id="t-faq">Perguntas</h2>
+    <div id="fichas" data-lista="faq">
+      <template><details><summary data-texto=".pergunta"></summary><p data-texto=".resposta"></p></details></template>
+    </div>
+    <p class="aviso" data-texto="rotulos.aviso"></p>
+  </div>
+</section>
+
+<section class="quem" data-sem-fixo aria-labelledby="t-quem">
+  <div>
+    <h2 id="t-quem" data-texto="textos.sobreTitulo"></h2>
+    <div class="foto"><img data-foto="livro" width="960" height="720" loading="lazy"></div>
+  </div>
+  <div class="blocos" data-sobe>
+    <div><h3 data-texto="rotulos.equipe"></h3>
+      <p data-texto="textos.sobre" style="margin-bottom:20px"></p>
+      <ul class="equipe" data-lista="equipe"><template><li><b data-texto=".nome"></b><span data-texto=".registro"></span><br><span data-texto=".formacao"></span></li></template></ul>
+    </div>
+    <div data-se="artigos"><h3>Artigos</h3>
+      <ul class="artigos" data-lista="artigos"><template><li><b data-texto=".titulo"></b><span data-texto=".resumo"></span> <small data-texto=".data"></small></li></template></ul>
+    </div>
+    <div><a class="btn" data-wa="wa.conversa">Marcar conversa</a></div>
+  </div>
+</section>
+
+<section class="contato" id="contato" data-sem-fixo aria-labelledby="t-cont">
+  <h2 id="t-cont" class="sr">Contato</h2>
+  <div class="rotas">
+    <p data-texto="negocio.nome"></p>
+    <a data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span></a>
+    <p data-texto="negocio.bairro"></p>
+    <p id="horas-curtas"></p>
+    <a data-tel data-texto="negocio.telefone"></a>
+    <a class="ola" data-wa="wa.conversa" aria-label="Chamar no WhatsApp">Chamar no WhatsApp <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+  <div class="form">
+    <div class="lado"><h3>Ou deixe o pedido</h3><p>Nome, telefone e assunto. O formulário abre o WhatsApp com a mensagem pronta.</p></div>
+    <form id="form" novalidate>
+      <label>Seu nome<input id="f-nome" autocomplete="name" required></label>
+      <label>Telefone<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <label>Assunto<select id="f-assunto"></select></label>
+      <button class="btn verde" type="submit">Enviar pelo WhatsApp</button>
+      <p class="lgpd">Nada fica guardado neste site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pe" data-sem-fixo>
+  <div class="topo-pe">
+    <div>
+      <h2 data-texto="textos.contatoConvite"></h2>
+      <a class="btn" data-wa="wa.conversa">Marcar conversa</a>
+    </div>
+    <div class="cols">
+      <div><b>Endereço</b><span data-texto="negocio.endereco"></span><br><span data-texto="negocio.bairro"></span></div>
+      <div><b>Horário</b><span data-horario="horarios.principal"></span></div>
+      <div><b>Contato</b><ul><li><a data-wa="wa.conversa">WhatsApp <span data-texto="negocio.telefone"></span></a></li><li><a id="mail" data-texto="negocio.email"></a></li><li data-se="negocio.instagram"><a data-attr="href:negocio.linkInstagram" data-texto="negocio.instagram"></a></li></ul></div>
+      <div><b data-texto="rotulos.responsaveis"></b><ul data-lista="equipe"><template><li><span data-texto=".nome"></span>, <span data-texto=".registro"></span></li></template></ul></div>
+      <div data-se="negocio.pagamento"><b>Pagamento</b><span data-texto="negocio.pagamento"></span></div>
+    </div>
+  </div>
+  <p class="legal"><b>Privacidade.</b> <span data-texto="privacidade"></span></p>
+  <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  <p class="nome" aria-hidden="true" data-texto="negocio.apelido"></p>
+</footer>
+<div class="fixo" id="fixo"><a class="btn" data-wa="wa.conversa">Marcar conversa</a></div>
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+// Coisa viva: quadro dos próximos períodos de atendimento, montado de SITE.horarios. Escolha o assunto e o período e o pedido sai pronto.
+(function () {
+  var S = SITE, A = S.areas || [], dias = (S.horarios.principal || {}).dias || {};
+  var NOMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  function hora(x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + 'h' + (m ? String(m).padStart(2, '0') : ''); }
+  function el(t, txt, c) { var e = document.createElement(t); if (txt != null) e.textContent = txt; if (c) e.className = c; return e; }
+  var mail = document.getElementById('mail');
+  if (S.negocio.email) mail.href = 'mailto:' + S.negocio.email; else mail.parentNode.hidden = true;
+
+  // horário curto para a linha grande do contato
+  var linhas = MOTOR.linhasHorario(dias).filter(function (l) { return !/fechado$/.test(l); });
+  document.getElementById('horas-curtas').textContent = linhas.join(' · ');
+
+  // períodos (manhã / tarde) dos próximos dias abertos
+  function periodos(n) {
+    var out = [], agora = new Date(), hNow = agora.getHours() + agora.getMinutes() / 60;
+    for (var k = 0; k < 21 && out.length < n; k++) {
+      var dt = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + k), iv = dias[dt.getDay()] || [];
+      if (!iv.length) continue;
+      var ini = Math.min.apply(null, iv.map(function (f) { return f[0]; })), fim = Math.max.apply(null, iv.map(function (f) { return f[1]; }));
+      var limite = k === 0 ? hNow + 1 : -1;
+      if (ini < 12 && Math.min(12, fim) > limite) out.push({ dt: dt, k: k, per: 'Manhã', h: hora(ini) + '–' + hora(Math.min(12, fim)) });
+      if (fim > 13 && fim > limite && out.length < n) out.push({ dt: dt, k: k, per: 'Tarde', h: hora(Math.max(13, ini)) + '–' + hora(fim) });
+    }
+    return out;
+  }
+  var P = periodos(6), box = document.getElementById('slots'), sel = document.getElementById('assunto');
+  var resumo = document.getElementById('slot-resumo'), pedir = document.getElementById('pedir');
+  A.forEach(function (a) { sel.appendChild(el('option', a.nome)); });
+  sel.appendChild(el('option', 'Outro assunto'));
+  function rotuloDia(p) { return p.k === 0 ? 'Hoje' : p.k === 1 ? 'Amanhã' : NOMES[p.dt.getDay()]; }
+  function data(p) { return String(p.dt.getDate()).padStart(2, '0') + '/' + String(p.dt.getMonth() + 1).padStart(2, '0'); }
+  P.forEach(function (p, i) {
+    var l = el('label'), r = el('input'); r.type = 'radio'; r.name = 'slot'; r.value = i; if (!i) r.checked = true;
+    l.appendChild(el('span', rotuloDia(p), 'dia')); l.appendChild(el('span', data(p), 'data'));
+    l.appendChild(el('span', p.per, 'per')); l.appendChild(el('span', p.h, 'h')); l.appendChild(r);
+    box.appendChild(l);
+  });
+  function atualizar() {
+    var r = box.querySelector('input:checked'), p = r ? P[+r.value] : null, assunto = sel.value;
+    var msg = S.wa.conversa + ' sobre ' + assunto.toLowerCase() + '.';
+    if (p) msg += '\nPrefiro ' + rotuloDia(p).toLowerCase() + ', ' + data(p) + ', de ' + (p.per === 'Manhã' ? 'manhã' : 'tarde') + ' (' + p.h + ').';
+    msg += '\nPode confirmar um horário?';
+    pedir.href = MOTOR.wa(msg);
+    resumo.textContent = p ? assunto + ', ' + rotuloDia(p).toLowerCase() + ' ' + data(p) + ' à ' + (p.per === 'Manhã' ? 'manhã' : 'tarde') + '. O horário exato vem na resposta.' : 'Sem horário nas próximas semanas: chame no WhatsApp.';
+  }
+  box.addEventListener('change', atualizar); sel.addEventListener('change', atualizar); atualizar();
+
+  // perguntas: uma ficha aberta por vez, a primeira já aberta
+  var fichas = [].slice.call(document.querySelectorAll('#fichas details'));
+  if (fichas[0]) fichas[0].open = true;
+  fichas.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) fichas.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+
+  // formulário mínimo pelo WhatsApp
+  var fa = document.getElementById('f-assunto');
+  var assuntos = (S.formulario && S.formulario.assuntos && S.formulario.assuntos.length) ? S.formulario.assuntos : A.map(function (a) { return a.nome; }).concat('Outro assunto');
+  assuntos.forEach(function (t) { fa.appendChild(el('option', t)); });
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = document.getElementById('f-nome');
+    if (!nome.value.trim()) { nome.focus(); nome.setCustomValidity('Escreva seu nome para a mensagem sair completa'); nome.reportValidity(); nome.setCustomValidity(''); return; }
+    var tel = document.getElementById('f-tel').value.trim();
+    window.open(MOTOR.wa(S.wa.conversa + ' sobre ' + fa.value.toLowerCase() + '.\nNome: ' + nome.value.trim() + (tel ? '\nTelefone: ' + tel : '')), '_blank', 'noopener');
+  });
+
+  // barra fixa do celular: aparece depois da primeira tela e some onde já há botão de WhatsApp
+  var fixo = document.getElementById('fixo'), abre = document.querySelector('.abre'), passou = false, vistos = 0;
+  function barra() { fixo.classList.toggle('on', passou && !vistos); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; barra(); }).observe(abre);
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target._v = x.isIntersecting; }); vistos = [].filter.call(document.querySelectorAll('[data-sem-fixo]'), function (t) { return t._v; }).length; barra(); });
+    [].forEach.call(document.querySelectorAll('[data-sem-fixo]'), function (t) { io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>

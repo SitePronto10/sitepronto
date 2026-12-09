@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévias v0.2 · barbearia</title>
+<style>
+:root{--bg:#f4f4f2;--surface:#e9e9e6;--ink:#1b1b1a;--muted:#55554f;--m:clamp(16px,3vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding:56px var(--m) 32px;max-width:1100px}
+header h1{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.03em;line-height:1}
+header p{margin-top:16px;max-width:66ch}
+nav.indice{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:12px var(--m)}
+nav.indice a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;background:var(--surface);text-decoration:none;font-weight:500}
+nav.indice a:hover{background:#dcdcd8}
+.grupo{padding:56px var(--m) 24px}
+.grupo>h2{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.02em;line-height:1.05}
+.grupo>p{margin-top:10px;max-width:70ch;color:var(--muted)}
+.var{padding:40px 0 56px}
+.cab{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:baseline;max-width:1200px}
+.cod{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:.85;letter-spacing:-.04em;grid-row:1/4}
+.cab h3{font-size:clamp(1.25rem,2vw,1.75rem);letter-spacing:-.02em;line-height:1.15}
+.cab dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin-top:6px;max-width:90ch}
+.cab dt{font-weight:600}
+.telas{display:flex;gap:24px;align-items:flex-start;margin-top:24px;flex-wrap:wrap}
+.tela p{font-size:14px;color:var(--muted);margin-top:8px}
+.janela{overflow:hidden;background:#fff}
+.janela iframe{border:0;transform-origin:0 0;display:block}
+.pc .janela{width:900px;height:562px}
+.pc iframe{width:1440px;height:900px;transform:scale(.625)}
+.cel .janela{width:293px;height:633px}
+.cel iframe{width:390px;height:844px;transform:scale(.75)}
+.abrir{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.abrir:hover{background:#333}
+.grupo:nth-of-type(even){background:var(--surface)}
+footer{padding:48px var(--m);color:var(--muted);font-size:15px;max-width:90ch}
+@media (max-width:1280px){.pc .janela{width:640px;height:400px}.pc iframe{transform:scale(.4444)}}
+@media (max-width:720px){.pc{display:none}.cab{grid-template-columns:1fr}.cod{grid-row:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Barbearia e salão: 16 modelos</h1>
+  <p>O modelo aprovado na v0.1, mais 5 estilos com 3 variações cada. Cada modelo serve para barbearia ou salão: o conteúdo todo fica num bloco de configuração no topo do arquivo, e trocando ali mudam nome, cores, serviços, preços, equipe, horários e fotos. Os exemplos são fictícios, com telefone DDD 00, sem avaliação ou cliente inventado. Para escolher, diga o código, por exemplo “D2”.</p>
+</header>
+<nav class="indice" aria-label="Estilos" id="indice"></nav>
+<main id="lista"></main>
+<footer>Fotos de acervos abertos, com autor e licença no rodapé de cada modelo. As janelas mostram a página em 1440 px e em 390 px. Role dentro de cada janela para ver a página inteira.</footer>
+<script>
+var grupos=[
+ {id:"atual",nome:"Atual",desc:"A pegada aprovada na v0.1.",itens:[
+   {cod:"V1",arq:"../../v0.1/c-barbearia.html",nome:"Três Cadeiras",dir:"Um motivo só, o arco do espelho",ideia:"As três cadeiras viram três pastas, uma por barbeiro",viva:"Escolhe cadeira e serviços, vê tempo e preço, manda no WhatsApp"}]},
+ {id:"direto",nome:"Direto",desc:"Preço, horário e botão de agendar na primeira tela, sem rodeio.",itens:[
+   {cod:"D1",arq:"direto-1.html",nome:"Barbearia Parede Verde",dir:"A frase é o layout",ideia:"A tabela de preços pintada à mão na parede verde vira a primeira tela inteira",viva:"Toca nas linhas da tabela, a soma de preço e tempo aparece e vai pronta para o WhatsApp"},
+   {cod:"D2",arq:"direto-2.html",nome:"Barbearia do Odair",dir:"O nome como monumento",ideia:"O cartão de retorno, preenchido à caneta azul, vira o cartão de preços",viva:"Escolhe serviço, barbeiro, dia e hora, e o verso do cartão se preenche"},
+   {cod:"D3",arq:"direto-3.html",nome:"Vinte e Três",dir:"Relatório impresso, uma tela só",ideia:"A casa aberta até as 23h: uma tela com abas Preços, Agendar e Onde",viva:"“Dá tempo hoje?” calcula o último horário possível para o serviço escolhido"}]},
+ {id:"tecnologico",nome:"Tecnológico",desc:"A barbearia apresentada como um app de agendamento bem feito. Agenda, fila e vagas são simuladas pela hora do aparelho; num cliente real, ligam a uma agenda de verdade.",itens:[
+   {cod:"T1",arq:"tecnologico-1.html",nome:"Quarenta",dir:"O produto em ação, escuro",ideia:"Os horários de 40 minutos viram a agenda viva da primeira tela",viva:"Agenda do dia com três cadeiras: toca num horário livre e a mensagem fica pronta"},
+   {cod:"T2",arq:"tecnologico-2.html",nome:"Barbearia Anil",dir:"Painel de peças, claro",ideia:"A porta azul-anil vira um painel com reserva em quatro passos",viva:"Serviço, barbeiro, dia e hora, com total de preço e tempo no fim"},
+   {cod:"T3",arq:"tecnologico-3.html",nome:"Barbearia Carimbo",dir:"Capítulos de cor",ideia:"O cartão de papel carimbado vira o contador digital do clube",viva:"Monte o seu clube: plano, dia fixo e barbeiro, com carimbos e datas do ciclo"}]},
+ {id:"historia",nome:"História do local",desc:"A origem da casa e do bairro, com fotos de arquivo do ofício e da cidade.",itens:[
+   {cod:"H1",arq:"historia-1.html",nome:"Barbearia Ponto Final, desde 1958",dir:"Palco dividido, linha do tempo",ideia:"O ponto final do bonde em frente à porta: a foto de arquivo troca conforme os anos passam",viva:"“Quem cortava no seu ano?” Digita o ano e vê quem estava na cadeira"},
+   {cod:"H2",arq:"historia-2.html",nome:"Correia & Filho, desde 1963",dir:"A página é o objeto",ideia:"A página é o livro-caixa da casa, com os livros 1 a 7 como pastas",viva:"Cupom “anote o seu horário” escreve a linha no livro antes de ir para o WhatsApp"},
+   {cod:"H3",arq:"historia-3.html",nome:"Barbearia Nogueira, desde 1971",dir:"Fotografias em tamanhos diferentes",ideia:"Três gerações, avô, pai e neta, cada um numa cadeira",viva:"Escolhe o barbeiro e o serviço e vê quando ele atende"}]},
+ {id:"animado",nome:"Animado",desc:"Movimento nos elementos, ligado ao ofício. Cores sóbrias. Se o Windows estiver com “Efeitos de animação” desligado, o navegador mostra só esmaecimentos.",itens:[
+   {cod:"A1",arq:"animado-1.html",nome:"Fio Reto",dir:"Relatório impresso",ideia:"A nuca reta vira o eixo da página e a lâmina que corta os títulos",viva:"“Escolha a nuca”: o desenho e o preço mudam conforme o acabamento"},
+   {cod:"A2",arq:"animado-2.html",nome:"Barbearia Aparo",dir:"Só tipografia",ideia:"Letras entram em alturas desiguais e são aparadas na mesma linha",viva:"Próximo horário livre, com contagem regressiva e horários do dia"},
+   {cod:"A3",arq:"animado-3.html",nome:"Barbearia Bento",dir:"Vestida de relojoaria",ideia:"A navalha vira o ponteiro e conta o tempo de cadeira",viva:"“Monte a conta”: as linhas entram no recibo e o total se atualiza"}]},
+ {id:"premium",nome:"Premium",desc:"Acabamento de site de grande marca: tipografia enorme, foto grande, revelação ao rolar.",itens:[
+   {cod:"P1",arq:"premium-1.html",nome:"Linha Fina",dir:"Pôster fixo, preto e branco",ideia:"O corte, a barba e o ritual viram capítulos fixos, como páginas de produto",viva:"“Próximo horário”: escolhe serviço e barbeiro e vê um provável horário livre"},
+   {cod:"P2",arq:"premium-2.html",nome:"Granito",dir:"Vestida de relojoaria, pedra clara",ideia:"A bancada de granito vira o balcão, com galeria horizontal ao rolar",viva:"“Monte o seu”: serviço, extra e barbeiro somam preço e tempo na hora"},
+   {cod:"P3",arq:"premium-3.html",nome:"Casa do Fio",dir:"Sala escura, latão",ideia:"A navalha é o produto herói e se abre conforme a rolagem",viva:"Escolhe o barbeiro e só os dias em que ele atende ficam ativos"}]}
+];
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var ind=document.getElementById('indice'),lista=document.getElementById('lista');
+grupos.forEach(function(g){
+  ind.insertAdjacentHTML('beforeend','<a href="#'+g.id+'">'+esc(g.nome)+'</a>');
+  var h='<section class="grupo" id="'+g.id+'"><h2>'+esc(g.nome)+'</h2><p>'+esc(g.desc)+'</p>';
+  g.itens.forEach(function(it){
+    h+='<article class="var"><div class="cab"><span class="cod">'+esc(it.cod)+'</span><h3>'+esc(it.nome)+'</h3><p class="meta">'+esc(it.dir)+'</p><dl><dt>Ideia</dt><dd>'+esc(it.ideia)+'</dd><dt>Coisa viva</dt><dd>'+esc(it.viva)+'</dd></dl></div>'+
+      '<div class="telas"><div class="tela pc"><div class="janela"><iframe src="'+it.arq+'" title="'+esc(it.cod)+' no computador" loading="lazy"></iframe></div><p>Computador</p></div>'+
+      '<div class="tela cel"><div class="janela"><iframe src="'+it.arq+'" title="'+esc(it.cod)+' no celular" loading="lazy"></iframe></div><p>Celular</p></div></div>'+
+      '<a class="abrir" href="'+it.arq+'" target="_blank" rel="noopener">Abrir '+esc(it.cod)+' em tela cheia</a></article>';
+  });
+  lista.insertAdjacentHTML('beforeend',h+'</section>');
+});
+</script>
+</body>
+</html>

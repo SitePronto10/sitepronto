@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, cardápio, entrega e fotos.
+     Preços em número (19 = R$ 19,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Senha Burger",
+    apelido: "Senha",                   // aparece gigante na primeira tela e no rodapé
+    tipo: "hamburgueria",
+    schema: "FastFoodRestaurant",       // tipo do Google: FastFoodRestaurant, Restaurant, Bakery...
+    resumo: "Smash burger a partir de R$ 24 na Av. dos Ferroviários, 1180, Jardim Paineira. Pedido no WhatsApp, senha chamada no balcão ou na sua porta.",
+    endereco: "Av. dos Ferroviários, 1180",
+    bairro: "Jardim Paineira",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000074",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0074",        // como aparece na tela
+    instagram: "@senhaburger",
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, crédito, débito e dinheiro. Na entrega, maquininha na moto."
+  },
+  meta: {
+    titulo: "Senha Burger · smash na Av. dos Ferroviários, Jardim Paineira (prévia)",
+    descricao: "Smash burger no Jardim Paineira, a partir de R$ 24. Veja a fila da chapa, a taxa do seu bairro e se dá tempo de pedir hoje. Pedido pelo WhatsApp."
+  },
+  tema: {
+    cores: {
+      bg: "#e5e1d8", surface: "#dad5ca", ink: "#2a1d17", muted: "#5a4b42",
+      accent: "#456f3a", "accent-hover": "#3b6131", "accent-ink": "#ffffff",
+      "field-1": "#456f3a", "field-1-ink": "#ffffff",
+      // cores das cinco faixas do "da senha à porta"
+      t1: "#24391f", t2: "#2f4a28", t3: "#3b5d32", t4: "#a9c09c", t5: "#c8d6bf"
+    },
+    fontes: { texto: "Hanken Grotesk:400;500;600" }
+  },
+  horarios: {
+    principal: { rotulo: "Salão", dias: { 0: [[17, 22]], 1: [[18, 23]], 3: [[18, 23]], 4: [[18, 23]], 5: [[18, 23]], 6: [[18, 23]] } },
+    entrega: { rotulo: "Delivery", dias: { 0: [[17.5, 21.5]], 1: [[18.5, 22.5]], 3: [[18.5, 22.5]], 4: [[18.5, 22.5]], 5: [[18.5, 22.5]], 6: [[18.5, 22.5]] } }
+  },
+  links: { ifood: "#", food99: "#" },   // deixe "" para esconder o botão
+  wa: {
+    pedido: "Olá, quero fazer um pedido no Senha Burger",
+    entrega: "Olá, quero pedir para entrega no {bairro} (taxa {taxa}).",   // painel da fila; {bairro} e {taxa} são trocados
+    combo: "Olá, quero um {combo} ({preco})"                                // botões do combo em destaque
+  },
+  textos: {
+    filaTitulo: "Dá tempo de pedir?",
+    filaTexto: "Escolha o bairro. O painel mostra a fila da chapa agora, a taxa e a hora em que o pedido chega. Entrega até 6 km da casa.",
+    cardapioNota: "Carne de 80 g prensada na chapa, pão de batata. Preços em reais. Fotos ilustrativas, de arquivo.",
+    etapasTitulo: "Da senha à porta",
+    etapasTexto: "Todo pedido ganha um número na hora em que entra. É esse número que a chapa segue, que a caixa leva escrito e que a gente chama no balcão.",
+    rodapeTitulo: "Sua senha sai no WhatsApp"
+  },
+  cardapio: [
+    { categoria: "Burgers", itens: [
+      { nome: "Senha simples", desc: "Uma carne, queijo prato, picles, molho da casa", preco: 24 },
+      { nome: "Senha dupla", desc: "Duas carnes, queijo dobrado, cebola crua", preco: 31 },
+      { nome: "Balcão", desc: "Duas carnes, cheddar, cebola na chapa", preco: 33 },
+      { nome: "Maquinista", desc: "Três carnes, três queijos, bacon", preco: 42 },
+      { nome: "Plataforma", desc: "Duas carnes, ovo, bacon, barbecue", preco: 38 },
+      { nome: "Apito verde", desc: "Uma carne, maionese de ervas, alface, tomate", preco: 27 },
+      { nome: "Vagão vegetal", desc: "Disco de feijão-preto, queijo, picles", preco: 28 }
+    ]},
+    { categoria: "Acompanhamentos", itens: [
+      { nome: "Batata média", desc: "Palito, sal e páprica", preco: 13 },
+      { nome: "Batata grande", desc: "Serve dois", preco: 19 },
+      { nome: "Batata com cheddar", desc: "Cheddar cremoso e bacon picado", preco: 22 },
+      { nome: "Mandioca frita", desc: "Com maionese da casa", preco: 16 }
+    ]},
+    { categoria: "Bebidas", itens: [
+      { nome: "Refrigerante lata", desc: "350 ml", preco: 7 },
+      { nome: "Limonada", desc: "Copo de 500 ml", preco: 11 },
+      { nome: "Chá gelado", desc: "Mate com pêssego, 400 ml", preco: 9 },
+      { nome: "Água", desc: "Com ou sem gás", preco: 5 }
+    ]},
+    { categoria: "Sobremesas", itens: [
+      { nome: "Milkshake de chocolate", desc: "400 ml", preco: 18 },
+      { nome: "Brownie", desc: "Com sorvete de creme", preco: 16 }
+    ]}
+  ],
+  // "de": preço separado, aparece riscado antes do preço do combo (opcional)
+  combos: {
+    titulo: "Combos", foto: "batata",
+    itens: [
+      { nome: "Combo Senha", desc: "Senha dupla, batata média e lata", preco: 39, de: 51 },
+      { nome: "Combo simples", desc: "Senha simples, batata média e lata", preco: 36, de: 44 },
+      { nome: "Combo para dois", desc: "Duas Senha dupla, batata grande e duas latas", preco: 72, de: 95 }
+    ]
+  },
+  // minutos: tempo de moto usado no painel da fila
+  entrega: {
+    titulo: "Bairro, taxa e tempo de moto",
+    bairros: [
+      { nome: "Jardim Paineira", tempo: "10 min", minutos: 10, taxa: 5 },
+      { nome: "Vila Operária", tempo: "14 min", minutos: 14, taxa: 6 },
+      { nome: "Parque dos Trilhos", tempo: "18 min", minutos: 18, taxa: 7 },
+      { nome: "Vila Maquinista", tempo: "22 min", minutos: 22, taxa: 8 },
+      { nome: "Bela Estação", tempo: "27 min", minutos: 27, taxa: 10 }
+    ]
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/DZ3_1129_Street_chef_pressing_and_shaping_sizzling_burger_patties_on_a_hot_griddle_in_Ban_Thai_Wat_Khot_Mueang_Rayong_Thailand.jpg/1920px-DZ3_1129_Street_chef_pressing_and_shaping_sizzling_burger_patties_on_a_hot_griddle_in_Ban_Thai_Wat_Khot_Mueang_Rayong_Thailand.jpg", alt: "Foto de arquivo: mãos de luva prensando carnes de hambúrguer numa chapa quente", credito: "“Street chef pressing and shaping sizzling burger patties”, PattayaPatrol, CC BY-SA 4.0" },
+    chapa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Smashed_meatballs.jpg/1280px-Smashed_meatballs.jpg", alt: "Foto de arquivo: carnes prensadas numa chapa escura", credito: "“Smashed meatballs”, Kamil, CC BY-SA 4.0" },
+    batata: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/French_fries_box.jpg/1280px-French_fries_box.jpg", alt: "Foto ilustrativa: batata frita numa caixa de papel", credito: "“French fries box”, Benreis, CC BY-SA 4.0" },
+    shake: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Milkshake_on_table_with_patterns.jpg/1280px-Milkshake_on_table_with_patterns.jpg", alt: "Foto ilustrativa: milkshake num copo alto sobre mesa estampada", credito: "“Milkshake on table with patterns”, Martin Michlmayr, CC BY-SA 4.0" },
+    smash: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Sriracha_Double_Smash_Burger.jpg/1280px-Sriracha_Double_Smash_Burger.jpg", alt: "Foto ilustrativa: smash duplo com molho", credito: "“Sriracha Double Smash Burger”, JIP, CC BY-SA 4.0" },
+    endereco: { src: "https://upload.wikimedia.org/wikipedia/commons/5/57/Brownie_in_Poland.jpg", alt: "Foto ilustrativa: brownie", credito: "“Brownie in Poland”, MichalPL, CC BY-SA 4.0" }
+  },
+  aviso: "Senha Burger, endereço, telefone, preços, bairros e horários são de exemplo. A fila da chapa e os tempos do painel são simulados. Os links de iFood e 99Food são de exemplo e não levam a nenhuma loja. As fotos são ilustrativas e não mostram pratos da casa.",
+  extra: {
+    // painel "Dá tempo de pedir?": fila simulada a partir da hora (a casa pode ligar ao sistema de pedidos depois)
+    painel: {
+      senha: "Senha",                       // vem antes do número: "Senha 48"
+      titulo: "Fila da chapa agora",
+      preparo: "Chapa e caixa",             // rótulo do tempo de preparo
+      aviso: "Fila simulada para esta prévia: a casa liga o painel de verdade ao sistema de pedidos.",
+      daTempo: "Dá tempo. Pedindo agora, chega por volta das {chega}. O delivery recebe pedidos até {fim}.",
+      fechado: "{status}. Pode mandar o pedido antes e a gente confirma quando a chapa acender.",
+      minutosBase: 6, minutosPorPedido: 1.5, senhasPorHora: 14,
+      pico: [{ de: 20, ate: 21.5, pedidos: 8 }, { de: 19, ate: 22, pedidos: 5 }],   // o primeiro que servir vale
+      foraDoPico: 2
+    },
+    // faixas "da senha à porta" (até cinco cores, t1 a t5); foto opcional
+    etapas: [
+      { titulo: "Pedido", texto: "Pelo WhatsApp, pelo iFood ou no balcão. A gente responde com o total, a taxa do bairro e a chave Pix.", foto: "smash" },
+      { titulo: "Senha", texto: "O pedido vira um número, que vai junto na mensagem de confirmação. No salão, ele aparece no painel em cima do balcão.", foto: "shake" },
+      { titulo: "Chapa", texto: "Bola de 80 g, prensada uma vez e virada uma vez. Três minutos de chapa por carne, mais o tempo da fila.", foto: "chapa" },
+      { titulo: "Caixa", texto: "Burger e batata em caixas separadas, para a batata não amolecer. A senha vai escrita na tampa.", foto: "batata" },
+      { titulo: "Moto", texto: "Dois motoboys da casa, saindo a cada dez minutos no pico. Até 6 km, das 18h30 às 22h30." }
+    ],
+    // combo em destaque (posição em combos.itens, começando em 0) e um segundo combo no link de baixo
+    destaque: { item: 0, texto: "Senha dupla, batata média e refrigerante lata. Separado, sai R$ 51.", outro: 2 }
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#e5e1d8;--surface:#dad5ca;--ink:#2a1d17;--muted:#5a4b42;
+  --accent:#456f3a;--accent-hover:#3b6131;--accent-ink:#ffffff;
+  --field-1:#456f3a;--field-1-ink:#ffffff;
+  --t1:#24391f;--t2:#2f4a28;--t3:#3b5d32;--t4:#a9c09c;--t5:#c8d6bf;
+  --step-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-row:clamp(1.25rem,.9rem + 1.1vw,1.875rem);
+  --step-head:clamp(2.25rem,1.2rem + 4.2vw,5.5rem);
+  --step-mono:clamp(6rem,17.5vw,18rem);
+  --m:clamp(16px,2.2vw,32px);--gap:24px;
+  --font:var(--fonte-texto,"Hanken Grotesk",system-ui,sans-serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.45 var(--font);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-weight:500;letter-spacing:-.05em;line-height:.9;text-wrap:balance}
+p{text-wrap:pretty}
+.tab,.preco{font-variant-numeric:tabular-nums}
+.grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-inline:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:background-color .15s ease-out,transform .15s ease-out}
+.btn:hover{background:var(--accent-hover)}.btn:active{transform:scale(.97)}
+.btn.claro{background:var(--bg);color:var(--ink)}.btn.claro:hover{background:#fff}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:var(--ink)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.veu{position:absolute;left:0;right:0;bottom:0;height:46%;background:rgba(20,12,8,.62)}
+.barra{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--m);background:rgba(20,12,8,.55)}
+.barra b{font-weight:600}
+.barra nav{display:flex;gap:24px;font-size:var(--step-small)}
+.barra nav a{text-decoration:none;padding:10px 0}
+.barra nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.base{position:absolute;left:0;right:0;bottom:0;padding:0 var(--m)}
+.sobre{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:12px}
+.sobre .apoio{max-width:44ch}
+.estado{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:500}
+.estado span{display:inline-flex;align-items:center;gap:8px}
+.estado i{width:10px;height:10px;border-radius:50%;background:#b9aea4}
+.estado .aberto i{background:#8fd16f}
+.hero h1{font-size:var(--step-mono);font-weight:600;letter-spacing:-.065em;line-height:.8;white-space:nowrap;margin-left:-.04em;padding-bottom:.06em}
+
+/* painel */
+.painel{padding-block:clamp(96px,11vw,180px);align-items:start}
+.painel-txt{grid-column:1/6;display:grid;gap:20px}
+.painel-txt h2{font-size:var(--step-head)}
+.painel-txt>p{max-width:40ch}
+.bairros{border:0;display:grid;gap:4px;margin-top:8px}
+.bairros legend{font-weight:600;margin-bottom:8px}
+.bairro{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;min-height:52px;padding:6px 16px;background:var(--surface);cursor:pointer;transition:background-color .15s ease-out}
+.bairro:hover{background:#cfc9bc}
+.bairro:has(input:checked){background:var(--ink);color:var(--bg)}
+.bairro input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.bairro .tab{font-size:var(--step-small)}
+.quadro{grid-column:7/13;background:var(--ink);color:var(--bg);padding:clamp(24px,3vw,44px);display:grid;gap:28px;position:sticky;top:24px}
+.quadro .agora{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.quadro .agora p:first-child{font-weight:500}
+.num{font-size:var(--step-head);font-weight:500;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
+.linhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.linhas div{background:#3a2a22;padding:16px 18px;display:grid;gap:4px;min-width:0}
+.linhas .v{font-size:var(--step-row);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1}
+.veredito{background:var(--accent);color:#fff;padding:18px 20px;font-weight:500}
+.veredito.nao{background:#6a3b2c}
+.quadro .btn{justify-self:start}
+.quadro small{font-size:var(--step-small);color:#d3cabf}
+
+/* cardápio em linhas */
+.cardapio{background:var(--surface);padding:clamp(96px,10vw,160px) var(--m)}
+.cardapio h2{font-size:var(--step-head);margin-bottom:12px}
+.cardapio .nota{max-width:46ch}
+.card-topo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:end;margin-bottom:32px}
+.card-topo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tabela{width:100%;border-collapse:collapse;font-size:var(--step-row);line-height:1.5}
+.tabela caption{text-align:left}
+.tabela th,.tabela td{text-align:left;font-weight:400;padding:0;vertical-align:baseline}
+.tabela td.d{color:var(--muted);padding-right:24px}
+.tabela td.p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabela tbody th{width:33%;padding-right:24px}
+.tabela td.d{width:46%}
+.tabela .grupo th{color:var(--t2);font-weight:500;padding-top:72px;padding-bottom:12px}
+.tabela tbody:first-of-type .grupo th{padding-top:24px}
+.tabela .riscado{text-decoration:line-through;color:var(--muted);margin-right:.4em}
+
+/* etapas */
+.etapas{padding-block:clamp(96px,11vw,180px)}
+.etapas-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-inline:var(--m);align-items:end}
+.etapas-intro h2{grid-column:1/6;font-size:var(--step-head)}
+.etapas-intro p{grid-column:7/12;max-width:44ch}
+.fita{display:flex;height:520px;margin:64px var(--m) 0;overflow:hidden}
+.et{position:relative;flex:0 0 9%;min-width:0;overflow:hidden;color:#fff;transition:flex-basis .45s ease-out}
+.et.aberta{flex:1 1 auto}
+.et:nth-of-type(1){background:var(--t1)}.et:nth-of-type(2){background:var(--t2)}.et:nth-of-type(3){background:var(--t3)}
+.et:nth-of-type(4){background:var(--t4);color:var(--ink)}.et:nth-of-type(5){background:var(--t5);color:var(--ink)}
+.et button{position:absolute;inset:0;width:100%;background:none;border:0;color:inherit;font:600 1.25rem/1 var(--font);cursor:pointer;text-align:left}
+.et button span{position:absolute;left:18px;bottom:22px;transform-origin:left bottom;transform:rotate(-90deg) translateY(100%);white-space:nowrap}
+.et.aberta button{display:none}
+.et .conteudo{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .3s ease-out .15s}
+.et.aberta .conteudo{opacity:1;visibility:visible}
+.et .txt{padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}
+.et h3{font-size:var(--step-row);letter-spacing:-.04em}
+.et p{max-width:36ch}
+.et img{width:100%;height:100%;object-fit:cover}
+html:not(.js) .fita{flex-direction:column;height:auto}
+html:not(.js) .et{flex:none}
+html:not(.js) .et button{display:none}
+html:not(.js) .et .conteudo{position:relative;opacity:1;visibility:visible;min-height:360px}
+
+/* combo */
+.combo{background:var(--field-1);color:var(--field-1-ink);min-height:80svh;padding:clamp(96px,10vw,160px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30%);align-content:center;gap:64px var(--gap)}
+.combo>img{grid-column:2;grid-row:1/3;width:100%;height:100%;min-height:420px;object-fit:cover}
+.combo h2,.combo .linha{grid-column:1}
+.combo h2{font-size:clamp(3rem,1rem + 5.6vw,7.5rem);letter-spacing:-.055em;line-height:.95;max-width:12ch}
+.combo h2 .bloco{background:var(--bg);color:var(--ink);padding:0 .15em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.combo .linha{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.combo .linha p{max-width:46ch;font-size:var(--step-row);line-height:1.35}
+.combo .acoes{display:grid;gap:14px;justify-items:end}
+.combo .acoes a.l{font-weight:500;text-underline-offset:4px;padding:6px 0}
+
+/* endereço */
+.enderecos{padding-block:clamp(96px,10vw,160px)}
+.fila{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;min-height:clamp(84px,10vw,150px);padding:0 var(--m) 16px;font-size:clamp(2.25rem,1rem + 5vw,5.5rem);letter-spacing:-.045em;line-height:1;text-decoration:none}
+.fila:nth-child(odd){background:var(--surface)}
+a.fila:hover span:first-child{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.fila img{width:clamp(72px,9vw,140px);aspect-ratio:1;object-fit:cover;flex:none;align-self:center}
+.fila .seta{display:inline-grid;place-items:center;width:.9em;height:.9em;border-radius:50%;background:var(--accent);color:#fff;flex:none;transition:transform .2s ease-out}
+a.fila:hover .seta{transform:translateX(8px)}
+.seta svg{width:45%;height:45%}
+.info{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding:56px var(--m) 0}
+.info>div{grid-column:span 4;display:grid;gap:8px;align-content:start}
+.info h3{font-size:var(--step-row);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+.info .r{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;max-width:34ch}
+.info a{padding:4px 0;display:inline-block}
+
+/* rodapé */
+.rodape{background:var(--ink);color:var(--bg);min-height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:clamp(64px,8vw,120px) var(--m) 0}
+.convite{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.convite>div{grid-column:1/8;display:grid;gap:28px;justify-items:start}
+.convite h2{font-size:clamp(2.5rem,1rem + 4.6vw,5.5rem)}
+.convite ul{grid-column:10/13;list-style:none;display:grid;gap:6px;align-content:start}
+.convite ul a{padding:6px 0;display:inline-block}
+.legal{margin-top:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:var(--step-small);padding-top:64px}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:72ch;margin-top:8px;padding-bottom:12px}
+.gigante{font-size:clamp(9rem,28vw,30rem);font-weight:600;letter-spacing:-.07em;line-height:.8;white-space:nowrap;transform:translateY(28%);margin-left:-.05em;margin-top:24px}
+
+@media (max-width:900px){
+  .painel-txt,.quadro{grid-column:1/-1}.quadro{position:relative;top:0;margin-top:48px}
+  .base{display:flex;flex-direction:column}
+  .hero h1{order:-1;margin-bottom:20px}
+  .etapas-intro h2,.etapas-intro p{grid-column:1/-1}
+  .info>div{grid-column:span 6}
+  .convite>div,.convite ul{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .grade,.etapas-intro,.info,.convite{grid-template-columns:minmax(0,1fr)}
+  .grade>*,.info>div{grid-column:1/-1!important}
+  .barra nav a:not(.cta){display:none}
+  .sobre{flex-direction:column;align-items:flex-start}
+  .sobre .btn{width:100%}
+  .hero h1{font-size:22vw}
+  .veu{height:62%}
+  .linhas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .tabela,.tabela tbody,.tabela tr,.tabela th,.tabela td{display:block;width:auto!important}
+  .tabela thead{display:none}
+  .tabela tr.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;margin-bottom:18px}
+  .tabela tr.item th{font-size:1.375rem;padding:0}
+  .tabela tr.item td.d{grid-column:1/-1;grid-row:2;font-size:var(--step-small);padding:0}
+  .tabela tr.item td.p{grid-column:2;grid-row:1;font-size:1.375rem}
+  .tabela .grupo th{padding-top:40px;font-size:1.375rem}
+  .fita{flex-direction:column;height:auto;margin-inline:16px}
+  .et,.et.aberta{flex:none}
+  .et button{position:relative;height:64px}
+  .et button span{transform:none;left:18px;bottom:auto;top:50%;transform:translateY(-50%)}
+  .et .conteudo{position:relative;display:none;grid-template-columns:minmax(0,1fr)}
+  .et.aberta .conteudo{display:grid}
+  .et .txt{padding:20px 18px}
+  .et img{height:220px}
+  .combo{grid-template-columns:minmax(0,1fr);gap:40px}
+  .combo>img{grid-column:1;grid-row:auto;min-height:0;aspect-ratio:4/3;height:auto}
+  .combo h2{font-size:11vw}
+  .card-topo{grid-template-columns:minmax(0,1fr)}
+  .combo .acoes{justify-items:stretch;width:100%}
+  .fila{font-size:8vw;min-height:84px;padding-inline:16px}
+  .gigante{font-size:34vw}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" data-attr="aria-label:negocio.nome">
+  <img data-foto="capa" width="1920" height="1280">
+  <div class="veu" aria-hidden="true"></div>
+  <div class="barra">
+    <b data-texto="negocio.nome"></b>
+    <nav aria-label="Seções"><a href="#fila" data-se="entrega.bairros">Fila</a><a href="#cardapio">Cardápio</a><a href="#combo" data-se="extra.destaque">Combo</a><a href="#endereco">Endereço</a></nav>
+  </div>
+  <div class="base">
+    <div class="sobre">
+      <div>
+        <p class="apoio" data-texto="negocio.resumo"></p>
+        <p class="estado" aria-live="polite"><span id="st-salao"><i aria-hidden="true"></i><span></span></span><span id="st-entrega" data-se="horarios.entrega"><i aria-hidden="true"></i><span></span></span></p>
+      </div>
+      <a class="btn claro" data-wa="wa.pedido">Pedir no WhatsApp</a>
+    </div>
+    <h1 data-texto="negocio.apelido"></h1>
+  </div>
+</section>
+
+<section class="grade painel" id="fila" aria-labelledby="t-fila" data-se="entrega.bairros">
+  <div class="painel-txt" data-sobe>
+    <h2 id="t-fila" data-texto="textos.filaTitulo"></h2>
+    <p data-texto="textos.filaTexto"></p>
+    <fieldset class="bairros" id="bairros">
+      <legend data-texto="entrega.titulo"></legend>
+      <div style="display:contents" data-lista="entrega.bairros">
+        <template><label class="bairro"><input type="radio" name="bairro" data-attr="value:.nome;data-taxa:.taxa;data-rota:.minutos"><span data-texto=".nome"></span><span class="tab" data-texto=".tempo"></span><span class="tab" data-preco-curto=".taxa"></span></label></template>
+      </div>
+    </fieldset>
+  </div>
+  <div class="quadro" id="quadro" aria-live="polite" data-sobe>
+    <div class="agora"><p class="num" id="q-senha"></p><p id="q-titulo"></p></div>
+    <div class="linhas">
+      <div><span>Na sua frente</span><span class="v" id="q-fila"></span></div>
+      <div><span data-texto="extra.painel.preparo"></span><span class="v" id="q-chapa"></span></div>
+      <div><span>Moto até você</span><span class="v" id="q-rota"></span></div>
+      <div><span>Taxa</span><span class="v" id="q-taxa"></span></div>
+    </div>
+    <p class="veredito" id="q-veredito"></p>
+    <a class="btn claro" id="q-pedir" data-wa="wa.pedido">Pedir no WhatsApp</a>
+    <small data-texto="extra.painel.aviso"></small>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="t-card">
+  <div class="card-topo">
+    <div><h2 id="t-card">Cardápio</h2>
+    <p class="nota" data-texto="textos.cardapioNota"></p></div>
+    <img data-foto="chapa" width="1280" height="720" loading="lazy">
+  </div>
+  <table class="tabela" data-lista="cardapio">
+    <caption class="sr" style="position:absolute;left:-9999px" data-fixo>Cardápio completo com preços</caption>
+    <template>
+    <tbody>
+      <tr class="grupo"><th colspan="3" scope="colgroup" data-texto=".categoria"></th></tr>
+    </tbody>
+    <tbody data-lista=".itens">
+      <template><tr class="item"><th scope="row" data-texto=".nome"></th><td class="d" data-texto=".desc"></td><td class="p" data-attr="data-n:.preco"></td></tr></template>
+    </tbody>
+    </template>
+    <tbody data-fixo data-se="combos.itens">
+      <tr class="grupo"><th colspan="3" scope="colgroup" data-texto="combos.titulo"></th></tr>
+    </tbody>
+    <tbody data-fixo data-lista="combos.itens">
+      <template><tr class="item"><th scope="row" data-texto=".nome"></th><td class="d" data-texto=".desc"></td><td class="p"><span class="riscado" data-se=".de" data-attr="data-n:.de"></span><span data-attr="data-n:.preco"></span></td></tr></template>
+    </tbody>
+  </table>
+</section>
+
+<section class="etapas" aria-labelledby="t-etapas" data-se="extra.etapas">
+  <div class="etapas-intro" data-sobe>
+    <h2 id="t-etapas" data-texto="textos.etapasTitulo"></h2>
+    <p data-texto="textos.etapasTexto"></p>
+  </div>
+  <div class="fita" id="fita" data-lista="extra.etapas">
+    <template><div class="et"><button type="button" aria-expanded="false"><span data-texto=".titulo"></span></button>
+      <div class="conteudo"><div class="txt"><h3 data-texto=".titulo"></h3><p data-texto=".texto"></p></div><img data-foto=".foto" width="1280" height="960" loading="lazy"></div></div></template>
+  </div>
+</section>
+
+<section class="combo" id="combo" aria-labelledby="t-combo" data-se="extra.destaque">
+  <img data-foto="combos.foto" width="1280" height="904" loading="lazy">
+  <h2 id="t-combo"><span id="cb-nome"></span> <span class="bloco" id="cb-preco"></span></h2>
+  <div class="linha">
+    <p data-texto="extra.destaque.texto"></p>
+    <div class="acoes">
+      <a class="btn claro" id="cb-pedir">Pedir o combo</a>
+      <a class="l" id="cb-outro"></a>
+    </div>
+  </div>
+</section>
+
+<section class="enderecos" id="endereco" aria-label="Endereço e contato">
+  <a class="fila" data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span><img data-foto="endereco" width="1440" height="1360" loading="lazy"></a>
+  <p class="fila"><span data-texto="negocio.bairro"></span></p>
+  <a class="fila" data-wa=""><span data-texto="negocio.telefone"></span></a>
+  <a class="fila" data-wa="wa.pedido" aria-label="Pedir no WhatsApp"><span>Peça agora</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+  <div class="info">
+    <div id="info-principal"><h3 data-texto="horarios.principal.rotulo"></h3></div>
+    <div id="info-entrega" data-se="horarios.entrega"><h3 data-texto="horarios.entrega.rotulo"></h3></div>
+    <div><h3>Pagamento e apps</h3><p data-texto="negocio.pagamento"></p><p><span data-se="links.ifood"><a data-attr="href:links.ifood">Pedir pelo iFood</a><br></span><a data-se="links.food99" data-attr="href:links.food99">Pedir pelo 99Food</a></p></div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="convite">
+    <div><h2 data-texto="textos.rodapeTitulo"></h2><a class="btn" data-wa="wa.pedido">Pedir no WhatsApp</a></div>
+    <ul><li data-se="negocio.instagram"><a data-attr="href:negocio.linkInstagram">Instagram <span data-texto="negocio.instagram"></span></a></li><li><a data-attr="href:negocio.linkMapa">Como chegar</a></li><li><a data-wa="" data-texto="negocio.telefone"></a></li></ul>
+  </div>
+  <div class="legal">
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+    <p><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></p>
+  </div>
+  <p class="gigante" aria-hidden="true" data-texto="negocio.apelido"></p>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+(function(){
+  var S=SITE,H=S.horarios||{},X=S.extra||{},brl=MOTOR.brl;
+  function preencher(t,o){return String(t||'').replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
+  function minus(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+  function curto(v){return brl(v,true).replace(' ',' ')}
+
+  // preços curtos, só o número (24 ou 9,50)
+  [].forEach.call(document.querySelectorAll('[data-n]'),function(el){
+    var v=el.getAttribute('data-n');el.textContent=/^\d+(\.\d+)?$/.test(v)?(v%1?(+v).toFixed(2).replace('.',','):v):v;
+  });
+
+  // horários resumidos: "Seg, qua a sáb", "Domingo"
+  var CURTO=['dom','seg','ter','qua','qui','sex','sáb'],LONGO=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],ORDEM=[1,2,3,4,5,6,0];
+  function hora(x){x=((x%24)+24)%24;var h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h=(h+1)%24;m=0}return h+'h'+(m?String(m).padStart(2,'0'):'')}
+  function hm(x){x=((x%24)+24)%24;var h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h=(h+1)%24;m=0}return h+'h'+String(m).padStart(2,'0')}
+  function faixa(f){return hora(f[0])+'–'+hora(f[1])}
+  function diasTexto(ds){
+    var pos=ds.map(function(d){return ORDEM.indexOf(+d)}).sort(function(a,b){return a-b}),runs=[];
+    pos.forEach(function(p){var r=runs[runs.length-1];if(r&&p===r[1]+1)r[1]=p;else runs.push([p,p])});
+    if(runs.length===1&&runs[0][0]===runs[0][1])return LONGO[ORDEM[runs[0][0]]];
+    var t=runs.map(function(r){return r[0]===r[1]?CURTO[ORDEM[r[0]]]:CURTO[ORDEM[r[0]]]+(r[1]-r[0]===1?' e ':' a ')+CURTO[ORDEM[r[1]]]}).join(', ');
+    return t.charAt(0).toUpperCase()+t.slice(1);
+  }
+  function grupos(dias){
+    var g={},ks=[];dias=dias||{};
+    ORDEM.forEach(function(d){var k=(dias[d]||[]).map(faixa).join(' e ');if(!(k in g)){g[k]=[];ks.push(k)}g[k].push(d)});
+    return ks.filter(function(k){return k}).map(function(k){return {dias:diasTexto(g[k]),horas:k}})
+      .concat(g['']?[{dias:diasTexto(g['']),horas:'Fechado'}]:[]);
+  }
+  [['info-principal',H.principal],['info-entrega',H.entrega]].forEach(function(p){
+    var el=document.getElementById(p[0]);if(!p[1])return;
+    grupos(p[1].dias).forEach(function(g){var l=document.createElement('p'),a=document.createElement('span'),b=document.createElement('span');l.className='r';a.textContent=g.dias;b.textContent=g.horas;l.appendChild(a);l.appendChild(b);el.appendChild(l)});
+  });
+
+  // status aberto/fechado
+  function poe(id,h){var el=document.getElementById(id);if(!el||!h||!h.dias)return null;var s=statusAberto(h.dias);el.lastChild.textContent=(h.rotulo?h.rotulo+' ':'')+minus(s.texto);if(s.aberto)el.classList.add('aberto');return s}
+  var sp=poe('st-salao',H.principal),se=poe('st-entrega',H.entrega)||sp;
+
+  // painel "Dá tempo de pedir?": fila simulada pela hora do dia
+  var P=X.painel||{},hEnt=(H.entrega||H.principal||{}).dias||{},radios=document.querySelectorAll('[name=bairro]');
+  var qualquer=null;Object.keys(hEnt).some(function(d){if(hEnt[d]&&hEnt[d].length){qualquer=hEnt[d];return true}});
+  function fila(h){var p=(P.pico||[]).filter(function(x){return h>=x.de&&h<x.ate})[0];return p?p.pedidos:(P.foraDoPico||0)}
+  function painel(){
+    var r=document.querySelector('[name=bairro]:checked');if(!r||!se)return;
+    var agora=new Date(),h=agora.getHours()+agora.getMinutes()/60,dia=agora.getDay();
+    var hoje=hEnt[dia]||[],aberto=se.aberto,base=h,titulo=P.titulo||'';
+    if(!aberto){
+      var abre=null;for(var i=0;i<hoje.length;i++)if(h<hoje[i][0]){abre=hoje[i][0];break}
+      base=abre!==null?abre:(qualquer?qualquer[0][0]:h);titulo=abre!==null?'Previsão para quando abrir, '+hm(abre):'Previsão para a próxima abertura';
+    }
+    var f=fila(base),chapa=(P.minutosBase||0)+f*(P.minutosPorPedido||0),rota=+r.dataset.rota||0,taxa=+r.dataset.taxa||0,total=Math.round(chapa+rota);
+    var inicio=hoje.length?hoje[0][0]:(qualquer?qualquer[0][0]:h);
+    var senha=aberto?Math.max(1,Math.round((h-inicio)*(P.senhasPorHora||10))):1;
+    document.getElementById('q-titulo').textContent=titulo;
+    document.getElementById('q-senha').textContent=(P.senha?P.senha+' ':'')+senha;
+    document.getElementById('q-fila').textContent=f+(f===1?' pedido':' pedidos');
+    document.getElementById('q-chapa').textContent=Math.round(chapa)+' min';
+    document.getElementById('q-rota').textContent=rota+' min';
+    document.getElementById('q-taxa').textContent=brl(taxa);
+    var v=document.getElementById('q-veredito'),fim=hoje.length?hoje[hoje.length-1][1]:(qualquer?qualquer[qualquer.length-1][1]:h);
+    if(aberto){v.textContent=preencher(P.daTempo,{chega:hm(h+total/60),fim:hm(fim)});v.classList.remove('nao')}
+    else{v.textContent=preencher(P.fechado,{status:se.texto});v.classList.add('nao')}
+    var msg=preencher(S.wa.entrega||S.wa.pedido,{bairro:r.value,taxa:brl(taxa)})+'\nMeu pedido: ';
+    document.getElementById('q-pedir').href=MOTOR.wa(msg);
+  }
+  if(radios.length){radios[0].checked=true;document.getElementById('bairros').addEventListener('change',painel);painel()}
+
+  // faixas "da senha à porta": a primeira começa aberta
+  var ets=[].slice.call(document.querySelectorAll('.et'));
+  if(ets.length){ets[0].classList.add('aberta');ets[0].querySelector('button').setAttribute('aria-expanded','true')}
+  ets.forEach(function(et){et.querySelector('button').addEventListener('click',function(){
+    ets.forEach(function(o){o.classList.remove('aberta');o.querySelector('button').setAttribute('aria-expanded','false')});
+    et.classList.add('aberta');this.setAttribute('aria-expanded','true');
+  })});
+
+  // combo em destaque
+  var D=X.destaque,C=(S.combos&&S.combos.itens)||[];
+  if(D&&C[D.item||0]){
+    var c=C[D.item||0];
+    document.getElementById('cb-nome').textContent=c.nome;
+    document.getElementById('cb-preco').textContent=curto(c.preco);
+    document.getElementById('cb-pedir').href=MOTOR.wa(preencher(S.wa.combo,{combo:c.nome,preco:brl(c.preco,true)}));
+    var o=D.outro!=null?C[D.outro]:null,lo=document.getElementById('cb-outro');
+    if(o){lo.textContent=o.nome+', '+curto(o.preco);lo.href=MOTOR.wa(preencher(S.wa.combo,{combo:o.nome,preco:brl(o.preco,true)}))}else lo.hidden=true;
+  }else document.getElementById('combo').hidden=true;
+})();
+</script>
+</body>
+</html>

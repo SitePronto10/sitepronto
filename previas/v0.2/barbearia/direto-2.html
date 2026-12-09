@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, serviços, equipe e fotos.
+     Preços em número (35 = R$ 35,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Barbearia do Odair",
+    apelido: "Odair",                   // nome curto: vira o letreiro gigante da primeira tela e do rodapé
+    tipo: "barbearia",
+    schema: "HairSalon",                // tipo do Google: HairSalon, BeautySalon...
+    resumo: "Barbearia do Odair, Rua Seis de Agosto, 77, Jardim Pirambóia. Corte R$ 35. Marque o retorno pelo WhatsApp.",
+    endereco: "Rua Seis de Agosto, 77",
+    bairro: "Jardim Pirambóia",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000042",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0042",        // como aparece na tela
+    instagram: "@barbeariadoodair",     // deixe "" para esconder o link do Instagram
+    linkInstagram: "#",
+    linkMapa: "https://www.google.com/maps/search/?api=1&query=Rua+Seis+de+Agosto+77",
+    pagamento: "Pix, débito, crédito e dinheiro"   // sem ponto final
+  },
+  meta: { titulo: "Barbearia do Odair · Jardim Pirambóia (prévia direto 2)" },
+  tema: {
+    // nomes iguais às variáveis CSS da página (--bg, --accent...)
+    cores: {
+      bg: "#ffffff", surface: "#f2f2f2", ink: "#111111", muted: "#5c5c5c",
+      accent: "#1a4be0", "accent-ink": "#ffffff",   // botões e valores do cartão
+      field: "#111111", "field-ink": "#ffffff"      // faixa escura do retorno e do rodapé
+    },
+    fontes: { titulo: "Big Shoulders:800", texto: "Public Sans:400;600" },   // Google Fonts: "Nome:pesos"
+    reserva: { titulo: '"Arial Narrow", sans-serif' }                       // fonte de reserva enquanto carrega
+  },
+  horarios: {
+    principal: { rotulo: "Atendimento", dias: { 2: [[10, 20]], 3: [[10, 20]], 4: [[10, 20]], 5: [[10, 20]], 6: [[9, 18]] } }
+  },
+  wa: {
+    agendar: "Olá, quero marcar um horário na Barbearia do Odair.",
+    // cartão do retorno: {pedido} vira "corte com o Odair para amanhã, 09/12, às 10h"
+    retorno: "Olá, quero marcar {pedido} na Barbearia do Odair. Pode confirmar?"
+  },
+  textos: {
+    apoio: "Barbearia de bairro no Jardim Pirambóia. Corte, barba e pezinho com hora marcada.",
+    referencia: "ao lado da lotérica",  // vem depois do endereço; "" para não mostrar
+    retornoTitulo: "Marque o retorno",
+    retornoTexto: "No balcão, o Odair anota o próximo horário à caneta, no verso do cartão. Aqui você preenche o mesmo cartão e manda para ele confirmar.",
+    equipeTitulo: "Três cadeiras",
+    ondeNota: "Ao lado da lotérica, com vaga na rua.",   // entre os dias fechados (automático) e o pagamento
+    chamada: "Marque o próximo corte"   // título do rodapé
+  },
+  // duracao em minutos. "msg" (opcional) é como o serviço aparece no cartão e na mensagem;
+  // sem ele, vai o nome em minúsculas. "nota" (opcional, curta) aparece no lugar do tempo no cartaz.
+  servicos: [
+    { nome: "Corte", desc: "", preco: 35, duracao: 30 },
+    { nome: "Barba", desc: "", preco: 30, duracao: 30 },
+    { nome: "Corte e barba", desc: "", preco: 60, duracao: 60 },
+    { nome: "Pezinho", desc: "", preco: 10, duracao: 15 },
+    { nome: "Infantil", msg: "corte infantil", nota: "até 12 anos", desc: "", preco: 30, duracao: 30 },
+    { nome: "Sobrancelha", desc: "", preco: 10, duracao: 10 }
+  ],
+  // dias em que cada um atende (0 = domingo); "ate" (opcional) = sai mais cedo, em horas;
+  // "artigo" ("o" ou "a") entra na mensagem: "com o Odair", "com a Neide"
+  equipe: [
+    { nome: "Odair", papel: "barbeiro", artigo: "o", dias: [2, 3, 4, 5, 6], desc: "Corta na mesma esquina desde 1991. Corte social e barba na navalha." },
+    { nome: "Thiago", papel: "barbeiro", artigo: "o", dias: [2, 3, 4, 5], ate: 20, desc: "Filho do Odair. Degradê, risco e desenho." },
+    { nome: "Neide", papel: "cabeleireira", artigo: "a", dias: [3, 4, 5, 6], desc: "Corte infantil, sobrancelha e pezinho." }
+  ],
+  // opcional: os planos entram no fim do cartaz ("R$ 120 por mês"); o texto vai depois do pagamento
+  clube: {
+    titulo: "Clube",
+    texto: "Quem é do clube marca o próximo corte antes de levantar da cadeira.",
+    planos: [{ nome: "Clube", preco: 120, desc: "4 cortes" }]
+  },
+  galeria: ["cadeiras", "ferramentas", "poste"],   // opcional: faixa de fotos depois dos preços (feita para 3)
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  fotos: {
+    cadeiras: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Phoenix_Old_Spaghetti_Factory_restaurant_barber_chairs.JPG/960px-Phoenix_Old_Spaghetti_Factory_restaurant_barber_chairs.JPG", alt: "Cadeiras antigas de barbeiro entre postes listrados", credito: "“Phoenix Old Spaghetti Factory restaurant barber chairs”, Tomwsulcer, CC0" },
+    ferramentas: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Conjunto_de_itens_barbearia_lado.jpg/960px-Conjunto_de_itens_barbearia_lado.jpg", alt: "Pincel, tesoura, navalha e máquina manual de barbeiro", credito: "“Conjunto de itens barbearia lado”, NatPhotograph, CC BY-SA 4.0" },
+    fotoEquipe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/DSCF1083_Vintage_red_barber_chairs_in_a_rustic_wooden_shop_waiting_for_the_next_customer.jpg/1280px-DSCF1083_Vintage_red_barber_chairs_in_a_rustic_wooden_shop_waiting_for_the_next_customer.jpg", alt: "Duas cadeiras de barbeiro antigas, vazias, em sala de madeira", legenda: "Foto de arquivo de PattayaPatrol, não é a barbearia", credito: "“Vintage red barber chairs in a rustic wooden shop”, PattayaPatrol, CC BY-SA 4.0" },   // ao lado da equipe
+    fachada: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Barbearia_oldschool..._-_panoramio.jpg/960px-Barbearia_oldschool..._-_panoramio.jpg", alt: "Vitrine de barbearia antiga com poste listrado (foto de arquivo)", credito: "“Barbearia oldschool…”, RicardoSAPO, CC BY 3.0" },   // miniatura na linha do endereço
+    poste: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/BARBER_POLE.jpg/960px-BARBER_POLE.jpg", alt: "Poste listrado de barbearia", credito: "“BARBER POLE”, 07hervaas, CC0" }
+  },
+  aviso: "Exemplo fictício: barbearia, endereço, telefone e preços são de exemplo. Nenhuma foto é da barbearia: são fotos de arquivo via Wikimedia Commons, em preto e branco nesta página.",
+  extra: {
+    noCartao: 3                         // quantos serviços (os primeiros da lista) aparecem no cartão da primeira tela
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#ffffff;--surface:#f2f2f2;--ink:#111111;--muted:#5c5c5c;--accent:#1a4be0;--accent-ink:#ffffff;--field:#111111;--field-ink:#ffffff;
+  --s-mon:clamp(10rem,44vw,48rem);
+  --s-poster:clamp(3rem,9vw,8.5rem);
+  --s-head:clamp(2.25rem,1.4rem + 3.4vw,4.5rem);
+  --s-lead:clamp(1.25rem,1.05rem + .6vw,1.625rem);
+  --s-body:clamp(1.0625rem,1rem + .2vw,1.1875rem);
+  --s-small:1rem;
+  --m:clamp(16px,2vw,28px);
+  --disp:var(--fonte-titulo,"Big Shoulders","Arial Narrow",sans-serif);--text:var(--fonte-texto,"Public Sans",system-ui,sans-serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.5 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.88;text-wrap:balance}
+.preco{font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;background:var(--accent);color:var(--accent-ink);font:600 var(--s-body)/1 var(--text);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#1440c4}
+.btn:active{transform:scale(.97)}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* primeira tela: o cartão e o nome */
+.hero{min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:24px;padding:0 var(--m);overflow:hidden}
+.topo{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:var(--s-small)}
+.topo b{font-weight:600}
+.topo nav{display:flex;gap:28px}
+.topo nav a{text-decoration:none;padding:12px 0}
+.topo nav a:hover{text-decoration:underline}
+.lado{grid-column:1/7;padding-top:clamp(24px,5vh,72px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.lado .apoio{font-size:var(--s-lead);line-height:1.3;max-width:28ch}
+.status{font-weight:600}
+.cartao{grid-column:7/13;margin-top:clamp(24px,5vh,72px);background:var(--surface);padding:20px 28px;align-self:start}
+.cartao ul{list-style:none}
+.cartao li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding:10px 0}
+.cartao .disp{font-size:var(--s-head)}
+.cartao .val{font-family:var(--disp);font-weight:800;font-size:var(--s-head);line-height:.88}
+.cartao .t{grid-column:1/-1;font-size:var(--s-small)}
+.cartao .mais{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;font-weight:600;text-underline-offset:4px}
+.monumento{grid-column:1/-1;align-self:end;font:800 var(--s-mon)/.8 var(--disp);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;margin:24px 0 -.13em -.07em;transform-origin:left bottom}
+
+/* tabela como cartaz */
+.cartaz{padding:clamp(80px,10vw,160px) var(--m)}
+.cartaz ul{list-style:none}
+.cartaz li{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.cartaz .disp{font-size:var(--s-poster);line-height:.92}
+.cartaz .det{font-size:var(--s-lead);text-align:right;white-space:nowrap;line-height:1.2}
+.cartaz .det b{font-weight:600}
+.cartaz .obs{margin-top:32px;max-width:60ch}
+
+/* faixa de fotos */
+.fotos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.fotos figure{margin:0}
+.fotos img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.fotos figcaption{grid-column:1/-1;padding:12px var(--m) 0;font-size:var(--s-small)}
+
+/* retorno: a coisa viva */
+.retorno{background:var(--field);color:var(--field-ink);padding:clamp(80px,10vw,160px) var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;margin-top:clamp(80px,10vw,140px)}
+.retorno h2{grid-column:1/-1;font-size:var(--s-head)}
+.retorno .intro{grid-column:1/7;max-width:52ch}
+.escolhas{grid-column:1/7;display:grid;gap:32px}
+fieldset{border:0;min-width:0}
+legend{font-weight:600;margin-bottom:12px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{position:relative}
+.opcoes input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.opcoes span{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:#262626;transition:background-color .15s ease-out,color .15s ease-out}
+.opcoes label:hover span{background:#3a3a3a}
+.opcoes input:checked+span{background:var(--field-ink);color:var(--ink)}
+.opcoes input:focus-visible+span{outline:3px solid var(--field-ink);outline-offset:3px}
+html:not(.js) .so-js{display:none}
+.verso{grid-column:8/13;align-self:start;position:sticky;top:24px;background:var(--bg);color:var(--ink);padding:28px}
+.verso .cab{font:600 var(--s-lead)/1.2 var(--text)}
+.verso dl{margin-top:20px;display:grid;gap:14px}
+.verso dt{font-size:var(--s-small)}
+.verso dd{font:600 var(--s-lead)/1.2 var(--text);color:var(--accent);padding-bottom:6px;border-bottom:3px solid var(--surface);min-height:1.6em}
+.verso .btn{width:100%;margin-top:24px}
+.semjs{grid-column:1/7}
+
+/* equipe */
+.equipe{padding:clamp(80px,10vw,160px) var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:start}
+.equipe figure{grid-column:1/6;margin:0}
+.equipe figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.equipe figcaption{font-size:var(--s-small);margin-top:10px}
+.equipe .lista{grid-column:7/13}
+.equipe h2{font-size:var(--s-head);margin-bottom:40px}
+.equipe ul{list-style:none;display:grid;gap:36px}
+.equipe h3{font-size:var(--s-head)}
+.equipe p{margin-top:8px;max-width:44ch}
+
+/* onde: linhas grandes */
+.onde{padding-bottom:clamp(80px,10vw,140px)}
+.onde h2{padding:0 var(--m) 24px;font-size:var(--s-head)}
+.linha{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:clamp(84px,9vw,150px);padding:0 var(--m) 18px;font:800 clamp(2.25rem,1.2rem + 4.4vw,5.5rem)/1 var(--disp);text-transform:uppercase;text-decoration:none}
+.linha:nth-child(even){background:var(--surface)}
+a.linha:hover span{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.linha img{width:clamp(72px,9vw,140px);height:clamp(72px,9vw,140px);object-fit:cover;filter:grayscale(1) contrast(1.08);align-self:center}
+.onde .nota{padding:24px var(--m) 0;max-width:70ch}
+
+/* rodapé */
+footer{background:var(--field);color:var(--field-ink);overflow:hidden;padding:clamp(80px,10vw,140px) var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+footer .conv{grid-column:1/8}
+footer h2{font-size:var(--s-head)}
+footer .btn{margin-top:28px}
+footer .contato{grid-column:10/13;display:grid;gap:10px;align-content:start}
+footer .contato a{text-decoration:none}
+footer .contato a:hover{text-decoration:underline}
+.creditos{grid-column:1/-1;margin-top:72px;font-size:var(--s-small)}
+.creditos summary{cursor:pointer;padding:12px 0}
+.creditos p{max-width:68ch;margin-top:4px}
+footer .monumento{grid-column:1/-1;margin-top:16px;transform:translateY(8%)}
+.barra{display:none}
+
+@media (max-width:900px){
+  .lado{grid-column:1/-1}
+  .cartao{grid-column:1/-1}
+  .hero .monumento{margin-top:72px}
+  .retorno .intro,.escolhas,.semjs{grid-column:1/-1}
+  .verso{grid-column:1/-1;position:static}
+  .equipe figure,.equipe .lista{grid-column:1/-1}
+  .equipe figure{max-width:420px}
+  footer .conv,footer .contato{grid-column:1/-1}
+  footer .contato{margin-top:40px}
+}
+@media (max-width:640px){
+  :root{--s-mon:46vw;--s-poster:12vw}
+  .topo nav{display:none}
+  .hero{grid-template-rows:auto auto auto auto 1fr;min-height:100svh;padding-bottom:96px}
+  .hero .monumento{grid-row:2;margin:0 0 4px -.07em;align-self:start}
+  .lado{grid-row:3;padding-top:8px;gap:8px}
+  .lado .apoio{font-size:var(--s-body);max-width:none}
+  .lado .btn{display:none}
+  .cartao{grid-row:4;margin-top:16px;padding:8px 16px}
+  .cartao li{padding:6px 0;grid-template-columns:minmax(0,1fr) 84px 52px;gap:8px}
+  .cartao .val{text-align:right;white-space:nowrap}
+  .cartao .t{grid-column:auto;text-align:right;white-space:nowrap}
+  .cartao .disp,.cartao .val{font-size:1.75rem;white-space:nowrap}
+  .cartaz li{flex-direction:column;gap:6px;margin-bottom:22px}
+  .cartaz .det{text-align:left;font-size:var(--s-body)}
+  .fotos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .fotos figure:first-of-type{grid-column:1/-1}
+  .linha{font-size:9.6vw;min-height:84px;padding-bottom:14px}
+  .barra{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));transition:transform .2s ease-out}
+  .barra.some{transform:translateY(110%)}
+  .barra .btn{width:100%}
+  footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}  /* a barra fixa não cobre o fim do rodapé */
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="nome">
+  <header class="topo">
+    <b data-texto="negocio.nome"></b>
+    <nav aria-label="Seções"><a href="#precos">Preços</a><a href="#retorno">Retorno</a><a href="#onde">Onde</a></nav>
+  </header>
+  <div class="lado">
+    <p class="apoio" data-texto="textos.apoio"></p>
+    <p class="status" id="status" data-status="horarios.principal"></p>
+    <p><span data-texto="negocio.endereco"></span><span data-se="textos.referencia">, <span data-texto="textos.referencia"></span></span></p>
+    <a class="btn" data-zap data-wa="wa.agendar">Agendar no WhatsApp</a>
+  </div>
+  <div class="cartao">
+    <ul id="cartao"></ul>
+    <a class="mais" href="#precos">Todos os preços</a>
+  </div>
+  <h1 class="monumento" id="nome" data-attr="aria-label:negocio.apelido" data-texto="negocio.apelido"></h1>
+</section>
+
+<section class="cartaz" id="precos" aria-labelledby="t-precos">
+  <h2 class="vh" id="t-precos">Preços</h2>
+  <ul data-sobe id="cartaz"></ul>
+  <p class="obs"><span data-se="negocio.pagamento"><span data-texto="negocio.pagamento"></span>.</span><span data-se="clube.texto"> <span data-texto="clube.texto"></span></span></p>
+</section>
+
+<div class="fotos" data-se="galeria" data-lista="galeria">
+  <template><figure><img data-foto="." width="960" height="720" loading="lazy"></figure></template>
+  <p class="vh" data-fixo>Fotos de arquivo</p>
+</div>
+
+<section class="retorno" id="retorno" aria-labelledby="t-ret">
+  <h2 id="t-ret" data-texto="textos.retornoTitulo"></h2>
+  <p class="intro" data-texto="textos.retornoTexto"></p>
+  <form class="escolhas" id="form" method="get">
+    <fieldset>
+      <legend>Serviço</legend>
+      <div class="opcoes" id="o-serv"></div>
+    </fieldset>
+    <fieldset data-se="equipe">
+      <legend>Com quem</legend>
+      <div class="opcoes" id="o-quem"></div>
+    </fieldset>
+    <fieldset class="so-js">
+      <legend>Dia</legend>
+      <div class="opcoes" id="dias"></div>
+    </fieldset>
+    <fieldset class="so-js">
+      <legend>Hora</legend>
+      <div class="opcoes" id="horas"></div>
+    </fieldset>
+  </form>
+  <div class="verso" aria-live="polite">
+    <p class="cab">Seu retorno</p>
+    <dl>
+      <dt>Dia e hora</dt><dd id="v-quando"></dd>
+      <dt>Serviço</dt><dd id="v-serv"></dd>
+      <dt>Valor e tempo</dt><dd id="v-valor"></dd>
+    </dl>
+    <a class="btn" id="enviar" data-zap data-wa="wa.agendar">Mandar no WhatsApp</a>
+  </div>
+  <noscript><p class="semjs">Sem JavaScript o cartão não se preenche sozinho: toque em “Mandar no WhatsApp” e escreva o dia e o serviço.</p></noscript>
+</section>
+
+<section class="equipe" aria-labelledby="t-eq" data-se="equipe">
+  <figure data-sobe data-se="fotos.fotoEquipe">
+    <img data-foto="fotoEquipe" width="1280" height="853" loading="lazy">
+    <figcaption data-texto="fotos.fotoEquipe.legenda"></figcaption>
+  </figure>
+  <div class="lista" data-sobe>
+    <h2 id="t-eq" data-texto="textos.equipeTitulo"></h2>
+    <ul id="equipe"></ul>
+  </div>
+</section>
+
+<section class="onde" id="onde" aria-labelledby="t-onde">
+  <h2 id="t-onde">Onde fica</h2>
+  <div id="linhas">
+    <a class="linha" data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span><img data-foto="fachada" width="960" height="720" loading="lazy"></a>
+    <p class="linha" data-texto="negocio.bairro"></p>
+    <a class="linha" data-tel><span data-texto="negocio.telefone"></span></a>
+  </div>
+  <p class="nota" id="nota-onde"></p>
+</section>
+</main>
+
+<footer>
+  <div class="conv">
+    <h2 data-texto="textos.chamada"></h2>
+    <a class="btn" data-zap data-wa="wa.agendar">Agendar no WhatsApp</a>
+  </div>
+  <div class="contato">
+    <a data-tel data-texto="negocio.telefone"></a>
+    <a data-attr="href:negocio.linkMapa">Como chegar</a>
+    <a href="#precos">Preços</a>
+    <a data-se="negocio.instagram" data-attr="href:negocio.linkInstagram">Instagram</a>
+  </div>
+  <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  <p class="monumento" aria-hidden="true" data-texto="negocio.apelido"></p>
+</footer>
+
+<div class="barra some"><a class="btn" data-zap data-wa="wa.agendar">Agendar no WhatsApp</a></div>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+// Cartão, cartaz, equipe, horários e o "Marque o retorno": tudo lido de SITE.
+(function(){
+  var S=SITE,sv=S.servicos||[],eq=S.equipe||[],brl=MOTOR.brl;
+  var H=S.horarios.principal.dias||{};
+  var AB=['dom','seg','ter','qua','qui','sex','sáb'],nomesDia=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],ORD=[1,2,3,4,5,6,0];
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
+  function hora(x){var h=Math.floor(x+1e-9),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'')}
+  function tempo(t){var h=Math.floor(t/60),m=t%60;return h?h+' h'+(m?' '+m+' min':''):m+' min'}
+  function nomeMsg(s){return s.msg||s.nome.toLowerCase()}
+  function diasTxt(d){var r=[];ORD.forEach(function(x,i){if(d.indexOf(x)<0)return;var g=r[r.length-1];if(g&&g.f===i-1)g.f=i;else r.push({i:i,f:i})});
+    return lista(r.map(function(g){return AB[ORD[g.i]]+(g.f>g.i?(g.f-g.i===1?' e ':' a ')+AB[ORD[g.f]]:'')}))}
+  function grupos(dias){var o=ORD.slice(),k=o.findIndex(function(d){return dias[d]&&dias[d].length});if(k>0)o=o.slice(k).concat(o.slice(0,k));
+    var g=[];o.forEach(function(d){var t=(dias[d]||[]).map(function(f){return hora(f[0])+'–'+hora(f[1])}).join(' e ')||'',u=g[g.length-1];if(u&&u.t===t){u.f=d;u.n++}else g.push({i:d,f:d,t:t,n:1})});
+    return g.map(function(x){return [x.n===1?cap(nomesDia[x.i]):cap(AB[x.i])+(x.n===2?' e ':' a ')+AB[x.f],x.t]})}
+
+  // cartão da primeira tela e cartaz de preços
+  var cartao=document.getElementById('cartao'),cartaz=document.getElementById('cartaz');
+  sv.slice(0,(S.extra&&S.extra.noCartao)||3).forEach(function(s){
+    var li=el('li');li.appendChild(el('span','disp',s.nome));li.appendChild(el('span','val preco',brl(s.preco,true)));li.appendChild(el('span','t',tempo(s.duracao)));cartao.appendChild(li);
+  });
+  function linhaCartaz(nome,valor,baixo){
+    var li=el('li'),d=el('span','det preco');li.appendChild(el('span','disp',nome));
+    d.appendChild(el('b','',valor));d.appendChild(el('br'));d.appendChild(document.createTextNode(baixo));li.appendChild(d);cartaz.appendChild(li);
+  }
+  sv.forEach(function(s){linhaCartaz(s.nome,brl(s.preco,true),s.nota||tempo(s.duracao))});
+  ((S.clube&&S.clube.planos)||[]).forEach(function(p){linhaCartaz(p.nome,brl(p.preco,true)+' por mês',p.desc||'')});
+
+  // equipe
+  var ul=document.getElementById('equipe');
+  eq.forEach(function(p){
+    var li=el('li');li.appendChild(el('h3','',p.nome));
+    li.appendChild(el('p','',[p.desc,p.dias&&p.dias.length?cap(diasTxt(p.dias))+(p.ate?', até '+hora(p.ate):'')+'.':''].filter(Boolean).join(' ')));
+    ul.appendChild(li);
+  });
+
+  // onde: linhas de horário (só os dias abertos) antes do telefone; dias fechados na nota
+  var linhas=document.getElementById('linhas'),tel=linhas.lastElementChild;
+  grupos(H).forEach(function(g){if(g[1])linhas.insertBefore(el('p','linha',g[0]+' '+g[1]),tel)});
+  var fech=[0,1,2,3,4,5,6].filter(function(d){return !(H[d]&&H[d].length)}).map(function(d){return nomesDia[d]});
+  document.getElementById('nota-onde').textContent=[fech.length?cap(lista(fech))+' fechado.':'',S.textos.ondeNota||'',S.negocio.pagamento?S.negocio.pagamento+'.':''].filter(Boolean).join(' ');
+
+  // "Marque o retorno": opções do formulário
+  var form=document.getElementById('form'),boxDias=document.getElementById('dias'),boxHoras=document.getElementById('horas');
+  form.action=MOTOR.wa('');
+  function opcao(box,nome,valor,rot,marcado){var l=el('label'),i=el('input');i.type='radio';i.name=nome;i.value=valor;i.checked=!!marcado;l.appendChild(i);l.appendChild(el('span','',rot));box.appendChild(l)}
+  sv.forEach(function(s,i){opcao(document.getElementById('o-serv'),'serv',i,s.nome,i===0)});
+  eq.forEach(function(p,i){opcao(document.getElementById('o-quem'),'quem',(p.artigo?p.artigo+' ':'')+p.nome,p.nome,i===0)});
+  if(eq.length)opcao(document.getElementById('o-quem'),'quem','','Tanto faz');
+  var agora=new Date(),dias=[];
+  for(var d=0;dias.length<6&&d<14;d++){
+    var dt=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()+d);
+    if(H[dt.getDay()]&&H[dt.getDay()].length)dias.push(dt);
+  }
+  function dd(n){return String(n).padStart(2,'0')}
+  function rotulo(dt){
+    var dif=Math.round((dt-new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()))/864e5);
+    var base=dif===0?'hoje':dif===1?'amanhã':nomesDia[dt.getDay()];
+    return base+', '+dd(dt.getDate())+'/'+dd(dt.getMonth()+1);
+  }
+  dias.forEach(function(dt,i){
+    var r=rotulo(dt),curto=r.indexOf('hoje')===0?'Hoje':r.indexOf('amanhã')===0?'Amanhã':cap(nomesDia[dt.getDay()].slice(0,3))+' '+dd(dt.getDate())+'/'+dd(dt.getMonth()+1);
+    opcao(boxDias,'dia',i,curto,i===0);
+  });
+  function servico(){var x=form.querySelector('[name=serv]:checked');return x?sv[x.value]:null}
+  function horas(){
+    var di=form.querySelector('[name=dia]:checked'),s=servico();
+    var antes=boxHoras.querySelector('[name=hora]:checked');antes=antes&&antes.value;
+    boxHoras.innerHTML='';
+    if(!di||!s)return;
+    var dt=dias[di.value],faixa=H[dt.getDay()][0],ehHoje=dt.toDateString()===agora.toDateString();
+    var lim=faixa[1]-s.duracao/60,h0=ehHoje?Math.max(faixa[0],Math.ceil(agora.getHours()+agora.getMinutes()/60+.5)):faixa[0],n=0;
+    for(var h=h0;h<=lim;h++){opcao(boxHoras,'hora',h,h+'h',String(h)===antes);n++}
+    if(!n)boxHoras.appendChild(el('p','','Não dá mais tempo neste dia. Escolha outro.'));
+  }
+  function conta(){
+    var s=servico();if(!s)return;
+    var q=form.querySelector('[name=quem]:checked'),quem=q?q.value:'';
+    var di=form.querySelector('[name=dia]:checked'),ho=form.querySelector('[name=hora]:checked');
+    var quando=di&&ho?rotulo(dias[di.value])+', às '+ho.value+'h':'';
+    document.getElementById('v-quando').textContent=quando?cap(quando):'Escolha o dia e a hora';
+    document.getElementById('v-serv').textContent=cap(nomeMsg(s))+(quem?' com '+quem:', com quem estiver livre');
+    document.getElementById('v-valor').textContent=brl(s.preco,true)+', '+tempo(s.duracao);
+    var pedido=nomeMsg(s)+(quem?' com '+quem:'')+(quando?' para '+quando:'');
+    document.getElementById('enviar').href=MOTOR.wa(S.wa.retorno?S.wa.retorno.replace('{pedido}',pedido):S.wa.agendar);
+  }
+  form.addEventListener('change',function(e){if(e.target.name==='dia'||e.target.name==='serv')horas();conta()});
+  horas();conta();
+
+  // letreiro: diminui a letra só quando o nome passa mais de 15% da largura (o corte leve do original fica)
+  function cabe(els,tol){function f(){els.forEach(function(e){e.style.fontSize='';var sw=e.scrollWidth,cw=e.clientWidth;if(cw&&sw>cw*(1+tol))e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*cw/sw)+'px'})}
+    f();if(document.fonts)document.fonts.ready.then(f);addEventListener('resize',f)}
+  cabe([].slice.call(document.querySelectorAll('.monumento')),.15);
+
+  // barra fixa do celular: só aparece depois da primeira tela
+  var barra=document.querySelector('.barra');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){barra.classList.toggle('some',e[0].isIntersecting||e[0].boundingClientRect.top>0)}).observe(document.querySelector('.hero'))}
+  else barra.classList.remove('some');
+})();
+</script>
+</body>
+</html>

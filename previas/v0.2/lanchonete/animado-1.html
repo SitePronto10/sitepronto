@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete</title>
+<meta name="description" content="">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, cardápio, entrega e fotos.
+     Preços em número (19 = R$ 19,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Camada Hamburgueria",
+    apelido: "Camada",                  // marca curta: topo e nome grande do rodapé
+    tipo: "hamburgueria",
+    schema: "FastFoodRestaurant",       // tipo do Google: FastFoodRestaurant, Restaurant, Bakery...
+    resumo: "Hamburgueria de balcão e delivery na Vila Pedrosa. Monte o burger camada por camada, veja o preço e mande pelo WhatsApp.",
+    endereco: "Rua Tenente Lopes, 212",
+    bairro: "Vila Pedrosa",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000079",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0079",        // como aparece na tela
+    instagram: "@camada.burger",
+    linkInstagram: "#",
+    linkMapa: "https://www.google.com/maps/search/?api=1&query=Rua%20Tenente%20Lopes%20212",
+    pagamento: "Pix, débito, crédito, VR"
+  },
+  meta: { titulo: "Camada · hamburgueria na Vila Pedrosa (prévia animado 1)" },
+  tema: {
+    cores: {
+      bg: "#dedad3", surface: "#d3cec6", "surface-2": "#c9c3b9", ink: "#0a0a0a", muted: "#4f4b46",
+      accent: "#256f82", "accent-hover": "#1d5b6b", "accent-ink": "#ffffff",
+      // cores do desenho do burger (só valem com extra.desenho: "burger")
+      pao: "#b8894f", "pao-esc": "#5a3a24", carne: "#2b211c", cheddar: "#d9952e", prato: "#e6c77a",
+      bacon: "#8c3b2b", alface: "#6b7b3c", tomate: "#a8432f", cebola: "#a98260", ovo: "#efe9dc",
+      gema: "#e2a12a", molho: "#c9ab7f", bbq: "#5b2316", picante: "#b5361f"
+    },
+    // Fonte sem ":pesos" não é baixada do Google; ela vem do link em linkFontes (Fontshare).
+    // Para usar uma fonte do Google, escreva "Nome:400;600" e apague linkFontes.
+    fontes: { texto: "Clash Grotesk" },
+    linkFontes: "https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap"
+  },
+  regras: { precos: true },               // false: nenhum preço aparece (ex.: advocacia)
+  horarios: {
+    // curto (opcional): rótulo usado no status do topo e no rodapé; rotulo: usado no quadro de horários
+    principal: { rotulo: "Salão e balcão", curto: "Salão", dias: { 0: [[18, 23.5]], 2: [[18, 23.5]], 3: [[18, 23.5]], 4: [[18, 23.5]], 5: [[18, 23.5]], 6: [[18, 23.5]] } },
+    secundario: { rotulo: "Delivery", dias: { 0: [[18.5, 23]], 2: [[18.5, 23]], 3: [[18.5, 23]], 4: [[18.5, 23]], 5: [[18.5, 23]], 6: [[18.5, 23]] }, obs: "Último pedido às 22h45" }
+  },
+  // textos de interface (o que não estiver aqui fica com o padrão da página)
+  rotulos: { catalogo: "Cardápio", acao: "Pedir no WhatsApp", pacotes: "Combos", area: "Entrega", equipe: "Quem faz" },
+  links: [ { rotulo: "iFood", url: "#" }, { rotulo: "99Food", url: "#" } ],   // apps de pedido; [] esconde
+  wa: {
+    principal: "Olá, quero fazer um pedido na Camada",
+    montar: "Olá, quero pedir na Camada um burger montado"   // abre a mensagem do "Monte o seu"
+  },
+  // parte interativa: "montar" (a própria desta página), "agendar", "checklist" ou "nenhum"
+  viva: { tipo: "montar", titulo: "Monte o seu", texto: "Cada carne é uma bola de 90 g prensada na chapa. Escolha as camadas e o preço muda na hora." },
+  // frases próprias deste modelo (todas opcionais)
+  textos: {
+    titulo: "Smash a partir de R$ 26",           // título grande do topo (  = espaço que não quebra)
+    monteNota: "A mensagem vai pronta com as camadas e o total. A taxa de entrega depende do bairro.",
+    catalogoNota: "Todo burger vem no pão brioche selado na manteiga, com picles e molho da casa. Preços para retirar no balcão ou receber em casa.",
+    areaTitulo: "Entrega até 4 km",
+    areaTexto: "A moto sai da Rua Tenente Lopes a cada pedido fechado. O burger vai em caixa de papelão com respiro, para o pão não murchar.",
+    linksNota: "com preços dos aplicativos",
+    visitaTitulo: "No balcão",
+    contatoTitulo: "Pedidos",
+    referencia: "perto da praça da feira"              // aparece depois do bairro, no cartão do endereço
+  },
+  // Catálogo: "foto" é o nome de uma entrada de fotos; ela aparece parada ao lado enquanto o grupo passa.
+  catalogo: [
+    { categoria: "Burgers", foto: "extra3", itens: [
+      { nome: "Clássico", desc: "Uma carne de 90 g, cheddar, picles, molho da casa", preco: 26 },
+      { nome: "Duplo", desc: "Duas carnes, cheddar dobrado, picles", preco: 35 },
+      { nome: "Salada", desc: "Uma carne, queijo prato, alface, tomate, cebola roxa", preco: 29 },
+      { nome: "Caramelo", desc: "Duas carnes, queijo prato, cebola caramelizada no açúcar mascavo", preco: 37 },
+      { nome: "Bacon e cheddar", desc: "Duas carnes, bacon em tira, cheddar, barbecue", preco: 38 },
+      { nome: "Triplo da casa", desc: "Três carnes, três fatias de cheddar, picles, molho da casa", preco: 44 },
+      { nome: "Grão", desc: "Hambúrguer de grão-de-bico, queijo prato, picles. Vegetariano", preco: 30 }
+    ]},
+    { categoria: "Acompanhamentos", foto: "detalhe", itens: [
+      { nome: "Batata palito", desc: "Porção para um, sal e alecrim", preco: 15 },
+      { nome: "Batata com cheddar e bacon", desc: "Porção para dois", preco: 24 },
+      { nome: "Anéis de cebola", desc: "Empanados na hora, oito unidades", preco: 18 },
+      { nome: "Molho extra", desc: "Da casa, barbecue ou picante, pote de 50 ml", preco: 4 }
+    ]},
+    { categoria: "Bebidas", foto: "extra4", itens: [
+      { nome: "Refrigerante lata", desc: "350 ml", preco: 7 },
+      { nome: "Suco de laranja", desc: "400 ml, espremido na hora", preco: 10 },
+      { nome: "Limonada suíça", desc: "400 ml", preco: 12 },
+      { nome: "Cerveja long neck", desc: "355 ml, só no salão e no balcão", preco: 12 },
+      { nome: "Água", desc: "500 ml, com ou sem gás", preco: 5 }
+    ]},
+    { categoria: "Sobremesas", foto: "extra5", itens: [
+      { nome: "Brownie com calda", desc: "Calda de chocolate meio amargo", preco: 14 },
+      { nome: "Milkshake", desc: "Baunilha, chocolate ou morango, 400 ml", preco: 19 }
+    ]}
+  ],
+  pacotes: {
+    titulo: "Combos", foto: "extra3",
+    itens: [
+      { nome: "Combo Clássico", desc: "Clássico, batata palito e refrigerante lata", preco: 42 },
+      { nome: "Combo Duplo", desc: "Duplo, batata palito e refrigerante lata", preco: 50 },
+      { nome: "Combo para dois", desc: "Dois Clássicos, batata com cheddar e bacon, duas latas", preco: 78 }
+    ]
+  },
+  // Montar ("Monte o seu"): cada grupo é uma escolha. tipo "um" = escolhe uma opção; "varios" = marca quantas quiser.
+  // Em grupo com base: true, o preço da opção é o preço do lanche (não um adicional).
+  // Campos opcionais desta página: legenda (título do quadro, se diferente do grupo); junto: true (entra no mesmo
+  // quadro do grupo anterior); resumo: false (vai só na mensagem, não na linha embaixo do total);
+  // nas opções, qtd (quantas carnes desenhar) e desenho (a camada do desenho: pao, pao-esc, molho, bbq,
+  // picante, cheddar, prato, bacon, cebola, ovo, salada; só com extra.desenho: "burger"). Sem montar,
+  // o quadro é montado com os itens do catálogo.
+  montar: [
+    { grupo: "Carnes", tipo: "um", base: true, opcoes: [
+      { nome: "Uma", valor: "1 carne", preco: 26, qtd: 1, padrao: true },
+      { nome: "Duas", valor: "2 carnes", preco: 35, qtd: 2 },
+      { nome: "Três", valor: "3 carnes", preco: 44, qtd: 3 } ]},
+    { grupo: "Queijo em cada carne", tipo: "um", opcoes: [
+      { nome: "Cheddar", valor: "cheddar", preco: 0, desenho: "cheddar", padrao: true },
+      { nome: "Prato", valor: "prato", preco: 0, desenho: "prato" },
+      { nome: "Sem queijo", valor: "sem queijo", preco: 0 } ]},
+    { grupo: "Extras", tipo: "varios", opcoes: [
+      { nome: "Bacon", valor: "bacon", preco: 6, desenho: "bacon" },
+      { nome: "Cebola caramelizada", valor: "cebola caramelizada", preco: 4, desenho: "cebola" },
+      { nome: "Ovo", valor: "ovo", preco: 4, desenho: "ovo" },
+      { nome: "Alface e tomate", valor: "alface e tomate", preco: 3, desenho: "salada" } ]},
+    { grupo: "Molho", legenda: "Molho e pão", tipo: "um", resumo: false, opcoes: [
+      { nome: "Molho da casa", valor: "molho da casa", preco: 0, desenho: "molho", padrao: true },
+      { nome: "Barbecue", valor: "barbecue", preco: 0, desenho: "bbq" },
+      { nome: "Picante", valor: "molho picante", preco: 0, desenho: "picante" } ]},
+    { grupo: "Pão", junto: true, tipo: "um", resumo: false, opcoes: [
+      { nome: "Pão brioche", valor: "pão brioche", preco: 0, desenho: "pao", padrao: true },
+      { nome: "Australiano", valor: "pão australiano", preco: 2, desenho: "pao-esc" } ]}
+  ],
+  area: {
+    titulo: "Taxa e tempo médio por bairro",
+    locais: [
+      { nome: "Vila Pedrosa", tempo: "25–35 min", taxa: 4 },
+      { nome: "Parque das Acácias", tempo: "30–40 min", taxa: 6 },
+      { nome: "Jardim Ipiranga Novo", tempo: "30–45 min", taxa: 7 },
+      { nome: "Conjunto Bela Vista", tempo: "35–45 min", taxa: 8 },
+      { nome: "Vila Nova Esperança", tempo: "40–50 min", taxa: 9 },
+      { nome: "Recanto dos Ipês", tempo: "45–55 min", taxa: 10 }
+    ]
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // capa e as da galeria: topo (trocadas devagar); ambiente: fundo do endereço; detalhe e extras: catálogo.
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Double_Smashed_Burger_at_Deluxe_Burger_and_Pizza.jpg/1920px-Double_Smashed_Burger_at_Deluxe_Burger_and_Pizza.jpg", alt: "Smash duplo com batata frita num balde de metal (foto ilustrativa)", credito: "“Double Smashed Burger at Deluxe Burger and Pizza”, JIP, CC BY-SA 4.0" },
+    extra1: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXM5OTQ1LWltYWdlLWt3eXMzOTZiLmpwZw.jpg", alt: "Hambúrguer com bacon, queijo e alface no pão com gergelim (foto ilustrativa)", credito: "“Burger Bun”, domínio público CC0 (via Rawpixel)" },
+    extra2: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Sriracha_Double_Smash_Burger.jpg/1920px-Sriracha_Double_Smash_Burger.jpg", alt: "Smash duplo com queijo derretido e batata (foto ilustrativa)", credito: "“Sriracha Double Smash Burger”, JIP, CC BY-SA 4.0" },
+    extra3: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Sriracha_Double_Smash_Burger.jpg/1280px-Sriracha_Double_Smash_Burger.jpg", alt: "Smash duplo com queijo (foto ilustrativa)" },   // mesma obra da extra2 (crédito já está lá)
+    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/French_fries_box.jpg/1280px-French_fries_box.jpg", alt: "Batata frita ondulada (foto ilustrativa)", credito: "“French fries box”, Benreis, CC BY-SA 4.0" },
+    extra4: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Milkshake_on_table_with_patterns.jpg/1280px-Milkshake_on_table_with_patterns.jpg", alt: "Milkshake com chantili num copo alto (foto ilustrativa)", credito: "“Milkshake on table with patterns”, Martin Michlmayr, CC BY-SA 4.0" },
+    extra5: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Chocolate_brownies.jpg/1280px-Chocolate_brownies.jpg", alt: "Brownies de chocolate empilhados num prato (foto ilustrativa)", credito: "“Chocolate brownies”, Gdr, CC BY-SA 3.0" },
+    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Fresh_burger_buns_%286211726607%29.jpg/1920px-Fresh_burger_buns_%286211726607%29.jpg", alt: "Pães de hambúrguer recém-assados numa travessa (foto ilustrativa)", credito: "“Fresh burger buns”, jeffreyw, CC BY 2.0" }
+  },
+  galeria: ["capa", "extra1", "extra2"],   // fotos do topo, nesta ordem
+  aviso: "Exemplo fictício: negócio, endereço, telefone, cardápio e preços são de exemplo. Os botões iFood e 99Food são links de exemplo, sem loja real. O desenho do lanche é feito em código.",
+  // recursos próprios deste modelo (todos opcionais)
+  extra: {
+    // desenho ao lado do "Monte o seu": "burger" (pilha desenhada com as camadas escolhidas)
+    // ou "nenhum" (sem desenho: aparece a foto detalhe ou a capa)
+    desenho: "burger"
+  }
+};
+</script>
+<script src="../exemplo.js"></script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<script>(function(l){[].concat(l||[]).forEach(function(h){var e=document.createElement('link');e.rel='stylesheet';e.href=h;document.head.appendChild(e);});})(SITE.tema&&SITE.tema.linkFontes);</script>
+<style>
+:root{
+  --bg:#dedad3;--surface:#d3cec6;--surface-2:#c9c3b9;--ink:#0a0a0a;--muted:#4f4b46;
+  --accent:#256f82;--accent-hover:#1d5b6b;--accent-ink:#ffffff;
+  --pao:#b8894f;--pao-esc:#5a3a24;--carne:#2b211c;--cheddar:#d9952e;--prato:#e6c77a;--bacon:#8c3b2b;--alface:#6b7b3c;--tomate:#a8432f;--cebola:#a98260;--ovo:#efe9dc;--gema:#e2a12a;--molho:#c9ab7f;--bbq:#5b2316;--picante:#b5361f;
+  --step-small:clamp(.9375rem,.85rem + .35vw,1rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.25rem,1.3rem + 3.6vw,4.5rem);
+  --step-display:clamp(3rem,4.6vw,6.25rem);
+  --m:clamp(20px,2.4vw,36px);
+  --font:var(--fonte-texto,"Clash Grotesk",system-ui,sans-serif);
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in-out:cubic-bezier(.76,0,.24,1);--ease-soft:cubic-bezier(.33,1,.68,1);
+  --t-press:140ms;--t-hover:180ms;
+  --viva-acento:var(--ink);--viva-sobre-acento:var(--bg);--viva-raio:0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.45 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
+p{text-wrap:pretty;max-width:68ch}
+.preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--accent);color:var(--accent-ink);font:500 var(--step-body)/1 var(--font);text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:transform var(--t-press) var(--ease-out),background-color var(--t-hover) ease}
+.btn:active{transform:scale(.97)}
+.btn.tinta{background:var(--ink);color:var(--bg)}
+.lk{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em;text-decoration-thickness:.07em;transition:text-decoration-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-hover)}.btn.tinta:hover{background:#2a2622}.lk:hover{text-decoration-color:currentColor}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* entradas: grupos [data-g] ganham .in uma vez; reduzido = só opacidade */
+.io [data-g] [data-r]{opacity:0;transition:opacity 700ms ease;transition-delay:calc(var(--i,0) * 70ms + 80ms)}
+.io [data-g].in [data-r]{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .io [data-g] [data-r]{transform:translateY(26px);transition:opacity 700ms var(--ease-out),transform 850ms var(--ease-out);transition-delay:calc(var(--i,0) * 70ms + 80ms)}
+  .io [data-g].in [data-r]{transform:none}
+}
+.js .hero [data-h]{opacity:0;animation:aparece 700ms ease forwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero [data-h]{transform:translateY(20px);animation:sobe 800ms var(--ease-out) forwards;animation-delay:calc(var(--i,0) * 90ms + 250ms)}
+}
+@keyframes aparece{to{opacity:1}}
+@keyframes sobe{to{opacity:1;transform:none}}
+
+/* ===== hero: o burger grande, cortado pela borda ===== */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+.h-txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:22px;padding:26px var(--m) 44px}
+.marca{font-weight:600;font-size:var(--step-lead);letter-spacing:-.03em;text-decoration:none;width:fit-content}
+.hero h1{margin-top:auto;font-size:var(--step-display);max-width:9ch}
+.apoio{max-width:34ch}
+.status{display:grid;gap:4px;font-weight:500}
+.status span{display:flex;align-items:center;gap:10px}
+.status span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--muted);flex:none}
+.status span.aberto::before{background:var(--accent)}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.apps{font-size:var(--step-small)}
+.apps a{padding:10px 0}
+.h-txt .apps a{margin-right:18px}
+.h-foto{position:relative;min-width:0}
+.h-foto .palco{position:absolute;top:0;right:calc(var(--m) * -1);bottom:-8vh;left:0;overflow:hidden;background:var(--surface)}
+.h-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1600ms ease-in-out}
+.h-foto img.on{opacity:1}
+.h-foto .nav{position:absolute;z-index:2;top:22px;right:var(--m);display:flex;gap:6px;background:var(--bg);padding:6px 14px}
+.h-foto .nav a{text-decoration:none;padding:6px 8px;font-size:var(--step-small);font-weight:500}
+.legenda{position:absolute;z-index:2;left:0;bottom:calc(8vh + 0px);background:var(--bg);padding:8px 14px;font-size:var(--step-small)}
+@media (prefers-reduced-motion:no-preference){
+  .js .h-foto .palco{clip-path:inset(0 0 0 100%);animation:abre 1200ms var(--ease-in-out) 150ms forwards}
+  .h-foto img.on{animation:deriva 12s var(--ease-soft) both}
+}
+@keyframes abre{to{clip-path:inset(0)}}
+@keyframes deriva{from{transform:scale(1.1)}to{transform:scale(1)}}
+
+/* ===== monte o seu ===== */
+.monte{padding:200px 0 0}
+.monte-in,.viva-lugar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0}
+.pilha{position:sticky;top:0;align-self:start;height:100svh;background:var(--surface);display:flex;flex-direction:column;justify-content:center;padding:40px var(--m)}
+.pilha svg{width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+.pilha>img{width:100%;max-width:520px;aspect-ratio:4/3;object-fit:cover;margin:0 auto}
+.pilha .l{transition:transform 420ms var(--ease-out)}
+@media (prefers-reduced-motion:no-preference){
+  .pilha .cai{animation:cai 520ms var(--ease-out) both}
+}
+@keyframes cai{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.pilha .total-box{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px}
+.pilha .total{white-space:nowrap;font-size:var(--step-head);font-weight:500;letter-spacing:-.04em;line-height:1;overflow:hidden}
+.pilha .total span{display:inline-block}
+.pilha .total span.troca{animation:troca 420ms var(--ease-out)}
+@keyframes troca{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.form{padding:0 var(--m) 40px clamp(24px,5vw,96px)}
+.form h2{font-size:var(--step-head)}
+.form .lead{font-size:var(--step-lead);line-height:1.3;max-width:30ch;margin-top:18px}
+fieldset{border:0;min-width:0;margin-top:44px}
+legend{font-weight:600;font-size:var(--step-lead);margin-bottom:14px}
+.opc{display:flex;flex-wrap:wrap;gap:8px}
+.opc label{position:relative;display:block;cursor:pointer}
+.opc input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opc span{display:flex;gap:10px;align-items:center;min-height:50px;padding:10px 18px;background:var(--surface);transition:background-color var(--t-hover) ease,color var(--t-hover) ease,transform var(--t-press) var(--ease-out)}
+.opc span em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opc label:active span{transform:scale(.97)}
+.opc input:checked+span{background:var(--ink);color:var(--bg)}
+.opc input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.opc input:not(:checked)+span:hover{background:var(--surface-2)}}
+.envio{margin-top:52px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.envio p{flex:1 1 260px;max-width:44ch}
+/* parte interativa genérica (viva.js) no mesmo desenho do "Monte o seu" */
+.v-foto{position:sticky;top:0;align-self:start;height:100svh;background:var(--surface);display:flex;align-items:center;padding:40px var(--m)}
+.v-foto img{width:100%;max-width:520px;aspect-ratio:4/3;object-fit:cover;margin:0 auto}
+.v-form{padding:0 var(--m) 40px clamp(24px,5vw,96px)}
+.v-form .viva{gap:44px}
+.v-form .viva h3{font-size:var(--step-head);font-weight:500;letter-spacing:-.03em;line-height:.95;margin-bottom:18px}
+.v-form .viva h3+p{font-size:var(--step-lead);line-height:1.3;max-width:30ch}
+.v-form .viva legend{font-size:var(--step-lead);font-weight:600;margin-bottom:14px}
+.v-form .viva .chip{background:var(--surface);min-height:50px;padding:10px 18px}
+.v-form .viva .conta{background:var(--surface)}
+.v-form .viva .conta strong{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);font-weight:500;letter-spacing:-.03em}
+.v-form .viva-btn{background:var(--accent);color:var(--accent-ink);font-weight:500;min-height:54px;padding:0 30px}
+
+/* ===== cardápio: foto parada, lista que corre ===== */
+.cardapio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(24px,5vw,96px);padding:200px var(--m) 0}
+.c-foto{position:sticky;top:12vh;align-self:start;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
+.c-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 500ms ease}
+.c-foto img.on{opacity:1}
+.c-foto p{position:absolute;left:0;bottom:0;background:var(--bg);padding:8px 14px;font-size:var(--step-small)}
+.c-lista{max-width:40rem}
+.c-lista h2{font-size:var(--step-head)}
+.c-lista>p{margin-top:16px;max-width:44ch}
+.grupo{margin-top:72px}
+.grupo h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);margin-bottom:12px}
+.grupo ul{list-style:none}
+.grupo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0}
+.grupo li b{font-weight:500;font-size:var(--step-lead);letter-spacing:-.02em;line-height:1.2}
+.grupo li .preco{font-size:var(--step-lead);font-weight:500}
+.grupo li span.d{grid-column:1/-1;font-size:var(--step-small);max-width:52ch}
+.grupo li+li{background:none}
+.grupo.combos li{background:var(--surface);padding:16px 18px;margin-bottom:8px}
+.grupo .g-txt{margin-bottom:16px;max-width:44ch}
+
+/* ===== entrega: o campo vira preto ===== */
+.entrega{margin-top:200px;background:var(--ink);color:var(--bg);padding:140px var(--m) 160px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.entrega h2{grid-column:1/8;font-size:var(--step-head)}
+.entrega .lead{grid-column:1/6;font-size:var(--step-lead);line-height:1.3;margin-top:12px}
+.horas{grid-column:1/6;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;align-content:start}
+.horas div{background:#1d1b19;padding:22px}
+.horas b{display:block;font-weight:500;font-size:var(--step-lead);margin-bottom:8px}
+.taxas{grid-column:7/13;grid-row:2/5;align-self:start;width:100%;border-collapse:collapse;font-size:var(--step-lead)}
+.taxas caption{text-align:left;font-size:var(--step-small);padding-bottom:12px}
+.taxas td{padding:13px 0;border-bottom:1px solid #3a3733}
+.taxas td+td{text-align:right;padding-left:16px}
+.taxas td.t{font-size:var(--step-small)}
+.entrega .apps{grid-column:1/6;margin-top:28px}
+
+/* ===== visita: cartão sobre a foto ===== */
+.visita{position:relative;min-height:100svh;overflow:hidden}
+.visita>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cartao{position:relative;z-index:1;margin:60px var(--m) 60px auto;width:400px;max-width:calc(100% - 2 * var(--m));background:var(--bg);padding:32px 32px 0;display:grid;gap:14px}
+.cartao h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem)}
+.cartao dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.cartao dt{font-weight:500}
+.cartao dd{text-align:right}
+.cartao .btn{margin:14px -32px 0;width:calc(100% + 64px)}
+@media (prefers-reduced-motion:no-preference){
+  .visita>img{animation:deriva linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+
+/* ===== rodapé ===== */
+footer{padding:120px var(--m) 28px}
+.rod-nome{font-size:clamp(4rem,1rem + 15vw,17rem);font-weight:600;letter-spacing:-.05em;line-height:.8}
+.rod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;font-size:var(--step-small)}
+.rod b{font-weight:600;display:block}
+.creditos{grid-column:1/-1;margin-top:20px}
+.rod .priv{grid-column:1/-1;max-width:60ch;margin-top:20px}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:60ch;margin-top:8px}
+.io footer .rod-nome{opacity:0;transition:opacity 800ms ease}
+.io footer.in .rod-nome{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .io footer .rod-nome{transform:translateY(30%);transition:opacity 800ms var(--ease-out),transform 1000ms var(--ease-out)}
+  .io footer.in .rod-nome{transform:none}
+}
+
+/* ===== celular ===== */
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .h-foto{order:-1;height:50svh}
+  .h-foto .palco{right:0;bottom:0}
+  .h-foto .nav{display:none}
+  .legenda{bottom:auto;top:14px;left:auto;right:var(--m)}
+  .c-foto p{bottom:auto;top:0}
+  footer{padding-top:170px}
+  .h-txt{padding:22px var(--m) 40px;gap:18px}
+  .marca{position:absolute;top:-50svh;left:0;margin:14px var(--m);background:var(--bg);padding:6px 12px;font-size:1.25rem}
+  .hero h1{font-size:12vw;max-width:none;margin-top:4px}
+  .btn{width:100%}
+  .monte{padding-top:120px}
+  .monte-in,.viva-lugar{grid-template-columns:minmax(0,1fr)}
+  .v-foto{position:relative;height:auto;padding:0 var(--m)}
+  .v-foto img{max-width:none;aspect-ratio:16/9}
+  .v-form{padding:32px var(--m) 0}
+  .pilha{position:sticky;top:0;z-index:3;height:auto;padding:12px var(--m) 14px}
+  .pilha svg,.pilha>img{max-width:210px}
+  .pilha .total-box{margin-top:6px}
+  .pilha .total{font-size:2rem}
+  .form{padding:32px var(--m) 0}
+  .cardapio{grid-template-columns:minmax(0,1fr);padding-top:120px}
+  .c-foto{position:relative;top:0;aspect-ratio:4/3;margin-bottom:24px}
+  .entrega{margin-top:120px;padding:100px var(--m);grid-template-columns:minmax(0,1fr)}
+  .entrega>*{grid-column:1!important;grid-row:auto!important}
+  .horas{grid-template-columns:minmax(0,1fr)}
+  .taxas{margin-top:40px}
+  .visita{min-height:0;padding-top:62svh}
+  .visita>img{height:70svh}
+  .cartao{margin:0 var(--m) 0;width:auto}
+  .rod{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rod-nome{font-size:24vw}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero" id="topo">
+  <div class="h-txt">
+    <a class="marca" href="#topo" data-texto="negocio.apelido"></a>
+    <h1 data-h style="--i:0" id="h-titulo" data-texto="textos.titulo"></h1>
+    <p class="apoio" data-h style="--i:1" data-texto="negocio.resumo"></p>
+    <p class="status" data-h style="--i:2"><span id="st-salao"></span><span id="st-deliv"></span></p>
+    <div class="acoes" data-h style="--i:3">
+      <a class="btn" data-wa="wa.principal" data-rotulo="acao">Pedir no WhatsApp</a>
+      <p class="apps" data-se="links" data-lista="links"><template><a class="lk" data-attr="href:.url" data-texto=".rotulo"></a></template></p>
+    </div>
+  </div>
+  <div class="h-foto">
+    <nav class="nav" aria-label="Seções"><a class="lk" href="#monte" id="nav-viva">Monte o seu</a><a class="lk" href="#cardapio" id="nav-cat" data-rotulo="catalogo">Cardápio</a><a class="lk" href="#entrega" id="nav-area" data-rotulo="area">Entrega</a><a class="lk" href="#visita">Endereço</a></nav>
+    <div class="palco" id="palco"></div>
+    <p class="legenda">Fotos ilustrativas</p>
+  </div>
+</header>
+
+<section class="monte" id="monte" aria-labelledby="t-monte" data-viva-secao>
+  <div class="monte-in" data-viva-nativo="montar">
+  <div class="pilha" aria-live="polite">
+    <svg id="svg" viewBox="0 0 400 300" role="img" aria-label="Desenho do lanche montado">
+      <g id="camadas"></g>
+    </svg>
+    <img id="monte-foto" alt="" width="960" height="720">
+    <div class="total-box"><p class="total"><span id="total"></span></p><p id="resumo"></p></div>
+  </div>
+  <form class="form" id="monta" data-g onsubmit="return false">
+    <h2 id="t-monte" data-r style="--i:0">Monte o seu</h2>
+    <p class="lead" data-r style="--i:1" data-se="viva.texto" data-texto="viva.texto"></p>
+    <div class="envio" data-r>
+      <a class="btn" id="enviar" data-wa="wa.montar" data-rotulo="acao">Pedir no WhatsApp</a>
+      <p id="msg-prev" data-se="textos.monteNota" data-texto="textos.monteNota"></p>
+    </div>
+    <noscript><p>Sem JavaScript o preço não se atualiza: anote o que escolheu e escreva no WhatsApp.</p></noscript>
+  </form>
+  </div>
+  <div class="viva-lugar" id="viva-lugar">
+    <div class="v-foto"><img id="viva-foto" alt="" width="960" height="720" loading="lazy"></div>
+    <div class="v-form" data-viva></div>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="t-card" data-se="catalogo">
+  <div class="c-foto" id="cfoto">
+    <p>Foto ilustrativa</p>
+  </div>
+  <div class="c-lista">
+    <div data-g><h2 id="t-card" data-r style="--i:0" data-rotulo="catalogo">Cardápio</h2>
+    <p data-r style="--i:1" data-se="textos.catalogoNota" data-texto="textos.catalogoNota"></p></div>
+    <div data-lista="catalogo">
+    <template>
+    <div class="grupo" data-g data-attr="data-cat:.foto"><h3 data-r data-texto=".categoria"></h3><ul data-lista=".itens">
+      <template><li data-r><b data-texto=".nome"></b><span class="preco" data-preco-curto=".preco"></span><span class="d" data-se=".desc" data-texto=".desc"></span></li></template>
+    </ul></div>
+    </template>
+    </div>
+    <div class="grupo combos" data-g data-se="pacotes.itens" data-com-preco data-attr="data-cat:pacotes.foto"><h3 data-r id="t-pac" data-texto="pacotes.titulo"></h3><ul data-lista="pacotes.itens">
+      <template><li data-r><b data-texto=".nome"></b><span class="preco" data-preco-curto=".preco"></span><span class="d" data-se=".desc" data-texto=".desc"></span></li></template>
+    </ul></div>
+    <div class="grupo combos" data-g data-se="planos.itens" data-com-preco><h3 data-r id="t-pla" data-texto="planos.titulo"></h3><p class="g-txt" data-r data-se="planos.texto" data-texto="planos.texto"></p><ul data-lista="planos.itens">
+      <template><li data-r><b data-texto=".nome"></b><span class="preco" data-preco-curto=".preco"></span><span class="d" data-se=".desc" data-texto=".desc"></span></li></template>
+    </ul></div>
+    <div class="grupo" data-g data-se="equipe"><h3 data-r data-rotulo="equipe">Equipe</h3><ul data-lista="equipe">
+      <template><li data-r><b data-texto=".nome"></b><span class="d"><span data-texto=".papel"></span><span data-se=".registro">, <span data-texto=".registro"></span></span></span></li></template>
+    </ul></div>
+  </div>
+</section>
+
+<section class="entrega" id="entrega" aria-labelledby="t-ent" data-g>
+  <h2 id="t-ent" data-r style="--i:0" data-texto="textos.areaTitulo"></h2>
+  <p class="lead" id="ent-lead" data-r style="--i:1" data-texto="textos.areaTexto"></p>
+  <div class="horas" data-r style="--i:2">
+    <div id="h-ent" data-se="horarios.secundario"><b data-texto="horarios.secundario.rotulo"></b><span></span></div>
+    <div id="h-pri"><b data-texto="horarios.principal.rotulo"></b><span></span></div>
+  </div>
+  <table class="taxas" data-r style="--i:3" data-se="area.locais">
+    <caption data-se="area.titulo" data-texto="area.titulo"></caption>
+    <tbody data-lista="area.locais">
+      <template><tr><td data-texto=".nome"></td><td class="t" data-texto=".tempo"></td><td class="preco" data-preco-curto=".taxa"></td></tr></template>
+    </tbody>
+  </table>
+  <p class="apps" id="ent-apps" data-r style="--i:4" data-se="links"></p>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-vis">
+  <img data-foto="ambiente" width="1920" height="1316" loading="lazy">
+  <div class="cartao" data-g>
+    <h2 id="t-vis" data-r style="--i:0" data-texto="textos.visitaTitulo"></h2>
+    <p data-r style="--i:1"><span data-texto="negocio.endereco"></span><br><span data-texto="negocio.bairro"></span><span data-se="textos.referencia">, <span data-texto="textos.referencia"></span></span></p>
+    <dl data-r style="--i:2" id="v-dl">
+      <dt data-se="negocio.pagamento" data-com-preco>Pagamento</dt><dd data-se="negocio.pagamento" data-com-preco data-texto="negocio.pagamento"></dd>
+      <dt>Telefone</dt><dd><a class="lk" data-tel data-texto="negocio.telefone"></a></dd>
+    </dl>
+    <a class="btn tinta" data-r style="--i:3" data-attr="href:negocio.linkMapa">Como chegar</a>
+  </div>
+</section>
+</main>
+
+<footer data-g>
+  <p class="rod-nome" aria-hidden="true" data-texto="negocio.apelido"></p>
+  <div class="rod">
+    <div><b data-texto="negocio.nome"></b><span data-texto="negocio.endereco"></span><br><span data-texto="negocio.bairro"></span><span data-se="negocio.registro"><br><span data-texto="negocio.registro"></span></span></div>
+    <div><b id="rod-contato">Contato</b><a class="lk" data-wa="wa.principal">WhatsApp <span class="preco" data-texto="negocio.telefone"></span></a><span data-se="negocio.instagram"><br><a class="lk" data-attr="href:negocio.linkInstagram">Instagram</a> <span data-texto="negocio.instagram"></span></span></div>
+    <div><b>Horários</b><span id="rod-horas"></span></div>
+    <div><a class="lk" href="#topo">Voltar ao topo</a></div>
+    <p class="priv" data-se="privacidade" data-texto="privacidade"></p>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script src="../viva.js"></script>
+<script>
+(function(){
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S=SITE,X=S.extra||{},T=S.textos||{},F=S.fotos||{},H=S.horarios||{},P=H.principal,E=H.secundario,brl=MOTOR.brl,sem=MOTOR.semPreco,R=MOTOR.rotulo;
+  function $(id){return document.getElementById(id);}
+  function cheio(v){return v&&(!Array.isArray(v)||v.length);}
+  function foto(lista){for(var i=0;i<lista.length;i++){var f=F[lista[i]];if(f&&f.src)return f;}return null;}
+
+  // ----- reservas dos textos próprios (sem textos, o modelo usa os campos universais)
+  if(!T.titulo){$('h-titulo').textContent=(S.negocio||{}).nome||'';$('h-titulo').style.maxWidth='14ch';}
+  if(!T.visitaTitulo)$('t-vis').textContent='Onde fica';
+  if(T.contatoTitulo)$('rod-contato').textContent=T.contatoTitulo;
+  if(!(S.pacotes&&S.pacotes.titulo))$('t-pac').textContent=R('pacotes','Pacotes');
+  if(!(S.planos&&S.planos.titulo))$('t-pla').textContent=R('planos','Planos');
+
+  // ----- horários: agrupa dias seguidos com o mesmo horário; a semana começa no primeiro dia aberto depois de um fechado
+  var NOMES=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],CURTO=['dom','seg','ter','qua','qui','sex','sáb'];
+  function hh(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'');}
+  function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+  function grupos(dias,fds){
+    dias=dias||{};
+    function t(d){return (dias[d]||[]).map(function(f){return hh(f[0])+'–'+hh(f[1]);}).join(' e ');}
+    var ini=1,gs=[];
+    for(var d=0;d<7;d++){if(!t(d)&&t((d+1)%7)){ini=(d+1)%7;break;}}
+    for(var k=0;k<7;k++){var dd=(ini+k)%7,h=t(dd),g=gs[gs.length-1];
+      if(g&&g.h===h&&!(fds&&dd===6))g.dias.push(dd);else gs.push({h:h,dias:[dd]});}
+    gs.forEach(function(g){var a=g.dias[0],b=g.dias[g.dias.length-1];
+      g.nome=cap(g.dias.length===1?NOMES[a]:CURTO[a]+(g.dias.length===2?' e ':' a ')+CURTO[b]);});
+    return {abertos:gs.filter(function(g){return g.h;}),fechados:gs.filter(function(g){return !g.h;})};
+  }
+  function linhas(el,partes){el.textContent='';partes.forEach(function(t,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(t));});}
+  function rot(h){return h.curto||h.rotulo||'';}
+  function status(id,h){
+    var el=$(id);
+    if(!h){el.hidden=true;return;}
+    if(!window.statusAberto)return;
+    var r=statusAberto(h.dias||{});
+    el.textContent=rot(h)?rot(h)+': '+r.texto.charAt(0).toLowerCase()+r.texto.slice(1):r.texto;el.classList.toggle('aberto',r.aberto);
+  }
+  status('st-salao',P);status('st-deliv',E);
+  function quadro(id,h,fechados){
+    if(!h)return;var g=grupos(h.dias),p=[];
+    g.abertos.forEach(function(x){p.push(x.nome,x.h);});
+    if(fechados)g.fechados.forEach(function(x){p.push(x.nome+', fechado');});
+    if(h.obs)p.push(h.obs);
+    linhas(document.querySelector('#'+id+' span'),p);
+  }
+  quadro('h-ent',E,false);quadro('h-pri',P,true);
+  // cartão do endereço: dias úteis e fim de semana em linhas separadas, fechados no fim
+  if(P){
+    var dl=$('v-dl'),ref=dl.firstElementChild,gp=grupos(P.dias,true);
+    gp.abertos.concat(gp.fechados).forEach(function(x){
+      var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=x.nome;dd.textContent=x.h||'fechado';
+      dl.insertBefore(dt,ref);dl.insertBefore(dd,ref);
+    });
+  }
+  // rodapé: "Salão ter a dom, 18h–23h30" e "Delivery 18h30–23h" (sem os dias quando são os mesmos)
+  var rod=[],dP=P?grupos(P.dias).abertos:[];
+  function txtDias(gs,comDias){return gs.map(function(x){return (comDias?x.nome.toLowerCase()+', ':'')+x.h;}).join('; ');}
+  function pre(h){return rot(h)?rot(h)+' ':'';}
+  if(P)rod.push(pre(P)+txtDias(dP,true));
+  if(E){var dE=grupos(E.dias).abertos,mesmo=JSON.stringify(dE.map(function(x){return x.nome;}))===JSON.stringify(dP.map(function(x){return x.nome;}));
+    rod.push(pre(E)+txtDias(dE,!mesmo));}
+  linhas($('rod-horas'),rod);
+
+  // ----- área atendida e horários: só aparece com locais ou com um segundo horário
+  var A=S.area||{},locais=cheio(A.locais);
+  if(!locais&&!E){$('entrega').hidden=true;$('nav-area').hidden=true;}
+  else{
+    if(!T.areaTitulo)$('t-ent').textContent=R('area',A.titulo&&!locais?A.titulo:'Horários');
+    if(!T.areaTexto){if(A.obs)$('ent-lead').textContent=A.obs;else $('ent-lead').hidden=true;}
+  }
+  // apps de pedido: "Também no iFood e no 99Food"
+  var LK=(S.links||[]).filter(function(l){return l&&l.rotulo&&l.url;}),ea=$('ent-apps');
+  if(LK.length){
+    ea.textContent='Também no ';
+    LK.forEach(function(l,i){
+      var a=document.createElement('a');a.className='lk';a.href=l.url;a.textContent=l.rotulo;
+      if(i){var sp=document.createElement('span');sp.textContent=' e no ';sp.appendChild(a);ea.appendChild(sp);}else ea.appendChild(a);
+    });
+    ea.appendChild(document.createTextNode((T.linksNota?', '+T.linksNota:'')+'.'));
+  }else ea.hidden=true;
+
+  // ----- fotos do topo (ordem de SITE.galeria)
+  var palco=$('palco');
+  (S.galeria||['capa']).forEach(function(k){
+    var f=F[k];if(!f||!f.src)return;
+    var im=document.createElement('img');im.src=f.src;im.alt=f.alt||'';
+    if(!palco.children.length){im.className='on';im.setAttribute('fetchpriority','high');}else im.loading='lazy';
+    palco.appendChild(im);
+  });
+
+  // ----- catálogo: uma foto parada por grupo (a mesma chave de foto aparece uma vez só); sem fotos nos grupos, uma foto fixa
+  var cf=$('cfoto'),chaves=[];
+  (S.catalogo||[]).concat(S.pacotes&&cheio(S.pacotes.itens)&&!sem?[S.pacotes]:[]).forEach(function(c){if(c.foto&&F[c.foto]&&F[c.foto].src&&chaves.indexOf(c.foto)<0)chaves.push(c.foto);});
+  if(!chaves.length)['extra1','detalhe','capa'].some(function(k){if(F[k]&&F[k].src){chaves.push(k);return true;}});
+  chaves.forEach(function(k,i){
+    var im=document.createElement('img');im.src=F[k].src;im.alt=F[k].alt||'';im.loading='lazy';im.setAttribute('data-f',k);
+    if(!i)im.className='on';cf.insertBefore(im,cf.lastElementChild);
+  });
+  if(!chaves.length)cf.hidden=true;
+  if(!cheio(S.catalogo))$('nav-cat').hidden=true;
+  // grupo único com o mesmo nome da seção: o subtítulo repetido some
+  var tc=$('t-card').textContent.trim();document.querySelectorAll('#cardapio .grupo>h3').forEach(function(h){if(h.textContent.trim()===tc)h.hidden=true;});
+  document.querySelectorAll('.grupo ul').forEach(function(ul){[].forEach.call(ul.children,function(li,i){li.style.setProperty('--i',i+1);});});
+
+  // ----- parte interativa: a própria ("montar") ou a genérica do viva.js
+  var V=window.VIVA||{tipo:'montar',nativo:true},secao=$('monte'),navV=$('nav-viva'),VT=(S.viva||{}).titulo;
+  var CURTOS={montar:'Monte o seu',agendar:'Agendar',checklist:'O que levar'};
+  if(!V.nativo){
+    $('viva-lugar').hidden=false;
+    var vf=foto(['detalhe','capa']),vi=$('viva-foto');
+    if(vf){vi.src=vf.src;vi.alt=vf.alt||'';}else vi.parentNode.hidden=true;
+    navV.textContent=VT&&VT.length<=24?VT:CURTOS[V.tipo]||navV.textContent;
+  }else $('viva-lugar').hidden=true;
+  var M=S.montar&&S.montar.length?S.montar:(S.catalogo||[]).filter(function(c){return cheio(c.itens);}).map(function(c){
+    return {grupo:c.categoria,tipo:'varios',base:true,opcoes:c.itens.map(function(i){return {nome:i.nome,preco:i.preco||0};})};
+  }),f=$('monta');
+  if(V.nativo){
+    if(VT){$('t-monte').textContent=VT;navV.textContent=VT;}
+    if(!M.length)secao.hidden=true;
+  }
+  if(V.nativo&&M.length){
+    var envio=f.querySelector('.envio'),fs=null,n=2;
+    M.forEach(function(g,gi){
+      if(!g.junto||!fs){
+        fs=document.createElement('fieldset');fs.setAttribute('data-r','');fs.style.setProperty('--i',n++);
+        var lg=document.createElement('legend');lg.textContent=g.legenda||g.grupo;fs.appendChild(lg);
+        var box=document.createElement('div');box.className='opc';fs.appendChild(box);f.insertBefore(fs,envio);
+      }
+      g.opcoes.forEach(function(o,oi){
+        var l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');
+        i.type=g.tipo==='um'?'radio':'checkbox';i.name='g'+gi;i.value=oi;
+        if(o.padrao||(g.tipo==='um'&&oi===0&&!g.opcoes.some(function(x){return x.padrao;})))i.checked=true;
+        s.textContent=o.nome;
+        var pr=g.base?brl(o.preco,true):(o.preco?'+'+brl(o.preco,true):'');
+        if(pr){s.appendChild(document.createTextNode(' '));var e=document.createElement('em');e.textContent=pr;s.appendChild(e);}
+        l.appendChild(i);l.appendChild(s);fs.lastElementChild.appendChild(l);
+      });
+    });
+    envio.style.setProperty('--i',n);
+
+    var svg=$('svg'),g=$('camadas'),mf=$('monte-foto');
+    var tot=$('total'),res=$('resumo'),env=$('enviar');
+    var burger=X.desenho==='burger';
+    if(burger)mf.hidden=true;else{svg.setAttribute('hidden','');var mfo=foto(['detalhe','capa']);if(mfo){mf.src=mfo.src;mf.alt=mfo.alt||'';}else mf.hidden=true;}
+    var NS='http://www.w3.org/2000/svg';
+    var forma={
+      'pao-b':function(p){return {h:30,svg:'<rect x="60" y="0" width="280" height="30" rx="12" fill="var(--'+p+')"/>'};},
+      molho:function(m){return {h:8,svg:'<rect x="66" y="0" width="268" height="8" rx="4" fill="var(--'+m+')"/>'};},
+      carne:function(){return {h:26,svg:'<rect x="52" y="0" width="296" height="26" rx="11" fill="var(--carne)"/>'};},
+      queijo:function(q){return {h:7,svg:'<rect x="46" y="0" width="308" height="7" fill="var(--'+q+')"/><path d="M90 7 h22 l-11 12 Z M250 7 h22 l-11 10 Z" fill="var(--'+q+')"/>'};},
+      bacon:function(){return {h:10,svg:'<path d="M58 5 q30 -10 60 0 t60 0 t60 0 t60 0 t40 0 v6 q-20 -8 -40 0 t-60 0 t-60 0 t-60 0 t-60 0 Z" fill="var(--bacon)"/>'};},
+      cebola:function(){return {h:9,svg:'<rect x="70" y="0" width="260" height="9" rx="4.5" fill="var(--cebola)"/>'};},
+      ovo:function(){return {h:14,svg:'<ellipse cx="200" cy="7" rx="130" ry="7" fill="var(--ovo)"/><ellipse cx="200" cy="6" rx="30" ry="6" fill="var(--gema)"/>'};},
+      tomate:function(){return {h:9,svg:'<rect x="76" y="0" width="118" height="9" rx="4.5" fill="var(--tomate)"/><rect x="206" y="0" width="118" height="9" rx="4.5" fill="var(--tomate)"/>'};},
+      alface:function(){return {h:10,svg:'<path d="M50 4 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v6 h-300 Z" fill="var(--alface)"/>'};},
+      'pao-t':function(p){return {h:70,svg:'<path d="M60 70 Q60 0 200 0 Q340 0 340 70 Z" fill="var(--'+p+')"/>'+(p==='pao'?'<g fill="var(--ovo)"><ellipse cx="160" cy="24" rx="5" ry="2.6"/><ellipse cx="205" cy="16" rx="5" ry="2.6"/><ellipse cx="248" cy="28" rx="5" ry="2.6"/><ellipse cx="128" cy="44" rx="5" ry="2.6"/><ellipse cx="280" cy="46" rx="5" ry="2.6"/></g>':'')};}
+    };
+    var vivos={};
+    function desenha(des,c,primeira){
+      var p=des['pao-esc']?'pao-esc':'pao',m=des.molho?'molho':des.bbq?'bbq':des.picante?'picante':null,q=des.cheddar?'cheddar':des.prato?'prato':null;
+      var lista=[['pao-b',p]];if(m)lista.push(['molho',m]);
+      for(var i=1;i<=c;i++){lista.push(['carne'+i,null,'carne']);if(q)lista.push(['queijo'+i,q,'queijo']);}
+      ['bacon','cebola','ovo'].forEach(function(k){if(des[k])lista.push([k]);});
+      if(des.salada){lista.push(['tomate']);lista.push(['alface']);}
+      lista.push(['pao-t',p]);
+      if(primeira)g.innerHTML='';
+      var y=290,usados={};
+      lista.forEach(function(it){
+        var chave=it[0],tipo=it[2]||chave,arg=it[1],d=forma[tipo](arg),id=chave+'|'+arg;
+        y-=d.h;usados[id]=1;
+        var el=vivos[id];
+        if(!el){el=document.createElementNS(NS,'g');el.setAttribute('class','l');var dentro=document.createElementNS(NS,'g');if(!primeira)dentro.setAttribute('class','cai');dentro.innerHTML=d.svg;el.appendChild(dentro);g.appendChild(el);vivos[id]=el;}
+        el.style.transform='translateY('+y+'px)';
+      });
+      // ordem no DOM = ordem de baixo para cima
+      lista.forEach(function(it){g.appendChild(vivos[it[0]+'|'+it[1]]);});
+      Object.keys(vivos).forEach(function(k){if(!usados[k]){g.removeChild(vivos[k]);delete vivos[k];}});
+    }
+    // taxa por local: a mensagem avisa que ela não está no total
+    var comTaxa=!sem&&locais&&A.locais.some(function(l){return l.taxa;});
+    function conta(primeira){
+      var t=0,r1=[],r2=[],des={},qtd=1,algum=false;
+      M.forEach(function(gr,gi){
+        var os=[].map.call(f.querySelectorAll('input[name="g'+gi+'"]:checked'),function(i){return gr.opcoes[+i.value];});
+        os.forEach(function(o){t+=o.preco||0;if(o.desenho)des[o.desenho]=1;if(o.qtd)qtd=o.qtd;});
+        var vals=os.map(function(o){return o.valor||o.nome;});
+        if(vals.length){algum=true;(gr.resumo===false?r2:r1).push(vals.join(', '));}
+      });
+      if(burger)desenha(des,qtd,primeira);
+      var novo=!algum?R('vivaVazio','Escolha os itens'):sem?R('vivaPronto','Pronto'):brl(t,true);
+      if(tot.textContent!==novo){tot.textContent=novo;if(!reduz&&!primeira){tot.classList.remove('troca');void tot.offsetWidth;tot.classList.add('troca');}}
+      var desc=r1.join(', ');
+      res.textContent=desc;
+      var ab=(S.wa&&(S.wa.montar||S.wa.principal))||'Olá';
+      var msg=ab+(algum?':\n'+desc+(r2.length?'\n'+r2.join(', '):'')+(sem?'':'\nTotal: '+brl(t,true)+(comTaxa?' (sem a taxa de entrega)\nMeu bairro é: ':'')):'');
+      env.href=MOTOR.wa(msg);
+    }
+    f.addEventListener('change',function(){conta(false);});
+    conta(true);
+  }
+  if(secao.hidden)navV.hidden=true;
+
+  // ----- entradas
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.05});
+    document.querySelectorAll('[data-g]').forEach(function(g){io.observe(g);});
+    document.documentElement.classList.add('io');
+
+    // cardápio: a foto parada troca conforme o grupo que está no meio da tela
+    var fotos=document.querySelectorAll('#cfoto img');
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target.getAttribute('data-cat');fotos.forEach(function(f){f.classList.toggle('on',f.getAttribute('data-f')===c);});});},{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.grupo[data-cat]').forEach(function(g){io2.observe(g);});
+  }
+
+  // assinatura: troca lenta das fotos do topo
+  if(!reduz){
+    var hs=document.querySelectorAll('#palco img'),k=0;
+    if(hs.length>1)setInterval(function(){if(document.hidden)return;hs[k].classList.remove('on');k=(k+1)%hs.length;hs[k].classList.add('on');},6000);
+  }
+})();
+(function(){var n=document.querySelector(".rod-nome");if(!n)return;function caber(){n.style.fontSize="";var max=n.clientWidth,t=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&t>24){t-=2;n.style.fontSize=t+"px"}}caber();addEventListener("resize",caber)})();
+</script>
+</body>
+</html>

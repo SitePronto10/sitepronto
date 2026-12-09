@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1350">
+<title>Série 1, post 2, tela 2: tela inicial do modelo</title>
+<!-- Prints e exportação: veja o topo de p2.css. Chamadas: bottom = 1350 - y do alvo; width = x do alvo - 72. -->
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+window.POST = {
+  posicao: [2, 5],
+  titulo: "Nome, horário e cardápio",
+  texto: "Tempo de entrega, taxa e pedido mínimo também aparecem logo de cara.",
+  c1: "“Aberto até 23h45” segue o horário que você cadastra",
+  c2: "Um toque na categoria leva direto à seção",
+  ficticio: "A Chapa Norte é uma lanchonete fictícia, criada para mostrar o modelo.",
+  print: "file:///C:/Users/Micro/AppData/Local/Temp/claude/s/597970895266/scratchpad/posts-serie1/prints/inicio.png"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../post.css">
+<link rel="stylesheet" href="serie.css">
+<link rel="stylesheet" href="p2.css">
+</head>
+<body class="feed">
+<main id="arte">
+  <div class="topo-pos" data-posicao aria-hidden="true"></div>
+  <h1 class="titulo com-ponto" data-campo="titulo"></h1>
+  <p class="texto" data-campo="texto"></p>
+  <div class="fone"><div class="tela" data-print="print" data-vazio="Print do webcardápio"></div></div>
+  <p class="chamada" style="bottom:554px;width:540px"><span data-campo="c1"></span></p>
+  <p class="chamada" style="bottom:342px;width:540px"><span data-campo="c2"></span></p>
+  <p class="nota-ficticio" data-campo="ficticio"></p>
+  <div class="emenda esq" style="top:300px"></div>
+  <div class="emenda dir" style="top:1180px"></div>
+</main>
+<script src="../post.js"></script>
+<script src="serie.js"></script>
+</body>
+</html>

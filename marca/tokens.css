@@ -1,0 +1,29 @@
+/* Site Pronto: fonte única da verdade para cores e tipo.
+
+   Fonte: Archivo (Google Fonts, SIL Open Font License), uma família só, com eixos de largura e peso.
+   Coloque no <head>, antes deste arquivo:
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+
+   Tipo:  título  peso 800, font-stretch 80%, letter-spacing -0.035em, line-height 0.9
+          frase   peso 700, font-stretch 85%, letter-spacing -0.025em, line-height 1.02
+          texto   peso 450, font-stretch 95%, line-height 1.3 a 1.55
+          Em posts de 1080 px, nenhum texto abaixo de 36 px.
+
+   Regras de cor: o amarelo só aparece sobre tinta/grafite (o ponto, a ação, um campo inteiro);
+   sobre papel ou amarelo, tudo vai em tinta (amarelo sobre papel = 1,3:1, proibido).
+   Contrastes: tinta/papel 16,4  amarelo/tinta 12,6  papel/grafite 13,3  prata/tinta 7,3
+               prata/grafite 5,9  cinza/papel 5,0  cinza/névoa 4,2 (só texto grande).
+
+   O ponto final: todo título da marca termina num quadrado de .18em
+   (amarelo sobre tinta, tinta sobre papel/amarelo), nunca num ponto redondo.
+   Arquivos: simbolo.svg (perfil), simbolo-amarelo.svg, simbolo-claro.svg, logo*.svg, icones/*.svg */
+:root{
+  --tinta:#141414;     /* fundo principal e texto sobre claro */
+  --papel:#F2F2EE;     /* fundo claro e texto sobre tinta */
+  --amarelo:#FFD100;   /* acento: o ponto, a ação, um campo inteiro */
+  --grafite:#272725;   /* degrau de superfície sobre tinta */
+  --nevoa:#DEDED8;     /* degrau de superfície sobre papel */
+  --cinza:#686863;     /* texto secundário, só sobre papel */
+  --prata:#A3A39C;     /* texto secundário, só sobre tinta ou grafite */
+  --fonte:"Archivo", "Arial Narrow", Arial, sans-serif;
+}

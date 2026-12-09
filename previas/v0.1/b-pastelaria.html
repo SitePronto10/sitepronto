@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastel da Olga · pastelaria (prévia B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111111;--surface:#1c1c1c;--ink:#f2f2f2;--muted:#a3a3a3;--accent:#a08672;--accent-ink:#111111;
+  --step-small:clamp(.9375rem,.9rem + .1vw,1rem);--step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --m:clamp(20px,2.2vw,32px);--disp:"Unbounded",system-ui,sans-serif;--txt:"Onest",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:clip;background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.5 var(--txt);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.88}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--accent-ink);font:500 var(--step-body)/1 var(--txt);text-decoration:none;transition:transform .15s ease-out,filter .15s ease-out}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.98)}
+.preco{font-variant-numeric:tabular-nums}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:var(--m)}
+.topo{display:flex;justify-content:space-between;align-items:center;font-size:var(--step-small)}
+.topo nav{display:flex;gap:clamp(16px,3vw,48px)}
+.topo a{text-decoration:none;padding:10px 0}.topo a:hover{text-decoration:underline}
+.nome{align-self:center;display:flex;align-items:baseline;justify-content:center;gap:.22em;font-size:clamp(3rem,9vw,10rem);white-space:nowrap}
+.nome .o{display:inline-block;width:.74em;height:.74em;border-radius:50%;overflow:hidden;align-self:baseline;transform:translateY(.02em)}
+.nome .o img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.2s ease-out}
+.nome .o:hover img{transform:scale(1.3)}
+.pe{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.pe p{grid-column:5/10;max-width:46ch}
+.pe .acao{grid-column:9/13;justify-self:end;text-align:right;display:grid;gap:12px;justify-items:end}
+.hoje{font-weight:500;max-width:34ch}
+.hoje b{color:var(--accent);font-weight:500}
+
+/* sabores */
+.sabores{padding:200px 0 160px}
+.palavra{font-size:clamp(3.5rem,13.5vw,15rem);padding:0 var(--m);color:var(--ink);line-height:.8;margin-bottom:-.12em;position:relative;z-index:0}
+.barras{position:relative;z-index:1;display:grid;gap:6px;padding:0 var(--m)}
+.barra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--surface);padding:22px 28px;transition:background-color .2s ease-out}
+.barra:hover{background:#262626}
+.barra h3{font:500 var(--step-lead)/1.2 var(--txt)}
+.barra p{color:var(--muted);font-size:var(--step-small);margin-top:4px}
+.barra .preco{font:500 var(--step-lead)/1 var(--txt)}
+.barra.doce{background:#2a2520}
+.nota-sab{padding:28px var(--m) 0;color:var(--muted);max-width:60ch}
+
+/* sobre */
+.sobre{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 var(--m) 200px}
+.fatos{grid-column:1/4;list-style:none;display:grid;gap:28px;align-content:start}
+.fatos strong{display:block;font:800 var(--step-head)/1 var(--disp);letter-spacing:-.04em}
+.fatos span{color:var(--muted);font-size:var(--step-small)}
+.sobre .texto{grid-column:5/12;font-size:clamp(1.25rem,1rem + .9vw,1.875rem);line-height:1.4;letter-spacing:-.01em}
+.sobre .texto p+p{margin-top:24px}
+.fotos{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:96px}
+.fotos img{width:100%;height:clamp(240px,34vw,520px);object-fit:cover;filter:saturate(.85)}
+
+/* faixa */
+.faixa-foto img{width:100%;height:clamp(280px,48vw,720px);object-fit:cover;filter:saturate(.85)}
+
+/* contato */
+.contato{background:var(--ink);color:var(--bg);padding:160px var(--m)}
+.contato h2{font:500 var(--step-lead)/1.2 var(--txt)}
+.contato .num{display:block;font-size:clamp(2.6rem,8.6vw,9rem);text-decoration:none;margin:24px 0 40px;white-space:nowrap;transition:color .2s ease-out}
+.contato .num:hover{color:#5c4a3e}
+.contato .linha{display:flex;flex-wrap:wrap;gap:16px 48px;font-size:var(--step-body)}
+.contato .btn{background:var(--bg);color:var(--ink)}
+
+/* rodapé */
+footer{padding:96px var(--m) var(--m)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;font-size:var(--step-small);color:var(--muted)}
+.cols b{display:block;color:var(--ink);font-weight:500;margin-bottom:8px}
+.cols a{text-decoration:none}.cols a:hover{text-decoration:underline}
+.marca-pe{font-size:clamp(3rem,14vw,14rem);margin-top:80px;white-space:nowrap;line-height:.8}
+.creditos{margin-top:32px;font-size:var(--step-small);color:var(--muted);max-width:110ch}
+
+@media (max-width:760px){
+  .nome{flex-direction:column;align-items:center;gap:0;font-size:13.5vw;line-height:.9}
+  .nome .o{width:.7em;height:.7em}
+  .nome .linha2{display:flex;align-items:baseline}
+  .pe{grid-template-columns:1fr}
+  .pe p,.pe .acao{grid-column:1;justify-self:start;text-align:left;justify-items:start}
+  .topo nav a:not(:last-child){display:none}
+  .barra{padding:18px}
+  .sobre{grid-template-columns:1fr;padding-bottom:120px}
+  .fatos,.sobre .texto,.fotos{grid-column:1}
+  .fatos{grid-template-columns:1fr 1fr}
+  .fotos{grid-template-columns:1fr 1fr;margin-top:64px}
+  .fotos img:first-child{grid-column:1/-1}
+  .cols{grid-template-columns:1fr 1fr}
+  .contato .num{font-size:9.4vw}
+}
+
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <header class="topo">
+    <span>Pastel da Olga</span>
+    <nav aria-label="Seções"><a href="#sabores">Sabores</a><a href="#onde">Onde estamos</a><a href="#contato">Encomendas</a></nav>
+  </header>
+  <h1 class="nome disp" aria-label="Pastel da Olga">
+    <span>Pastel da</span>
+    <span class="linha2"><span class="o"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Brazilian_pastel.jpg/1920px-Brazilian_pastel.jpg" alt="" width="1920" height="1440"></span><span>lga</span></span>
+  </h1>
+  <div class="pe">
+    <p>Pastel de feira frito na hora, massa aberta no rolo. Terça e sábado na feira da Rua do Moinho, no resto da semana no balcão da ladeira.</p>
+    <div class="acao">
+      <p class="hoje" id="hoje" aria-live="polite">Ter e sáb na feira, qua a sex no balcão</p>
+      <a class="btn" href="https://wa.me/5500900000012?text=Ol%C3%A1%20Olga%2C%20quero%20encomendar%20past%C3%A9is">Encomendar</a>
+    </div>
+  </div>
+</section>
+
+<section class="sabores" id="sabores" aria-labelledby="t-sab">
+  <h2 class="palavra disp" id="t-sab">Sabores</h2>
+  <div class="barras" data-sobe>
+    <div class="barra"><div><h3>Carne</h3><p>Moída com cebola e azeitona</p></div><span class="preco">R$ 12</span></div>
+    <div class="barra"><div><h3>Queijo</h3><p>Muçarela que puxa</p></div><span class="preco">R$ 11</span></div>
+    <div class="barra"><div><h3>Palmito</h3><p>Com tomate e cheiro-verde</p></div><span class="preco">R$ 13</span></div>
+    <div class="barra"><div><h3>Frango com catupiry</h3><p>Desfiado no dia</p></div><span class="preco">R$ 13</span></div>
+    <div class="barra"><div><h3>Pizza</h3><p>Queijo, presunto, tomate e orégano</p></div><span class="preco">R$ 12</span></div>
+    <div class="barra"><div><h3>Bauru</h3><p>Rosbife, queijo e tomate</p></div><span class="preco">R$ 14</span></div>
+    <div class="barra"><div><h3>Especial da Olga</h3><p>Carne seca com abóbora, só no sábado</p></div><span class="preco">R$ 16</span></div>
+    <div class="barra doce"><div><h3>Banana com canela</h3><p>Açúcar por cima, sai quente</p></div><span class="preco">R$ 10</span></div>
+    <div class="barra doce"><div><h3>Romeu e Julieta</h3><p>Goiabada e queijo branco</p></div><span class="preco">R$ 11</span></div>
+    <div class="barra"><div><h3>Caldo de cana</h3><p>300 ml ou 500 ml, com limão se quiser</p></div><span class="preco">R$ 8 · R$ 12</span></div>
+  </div>
+  <p class="nota-sab">Encomenda a partir de 20 pastéis, fritos ou crus para fritar em casa. Pix, cartão e dinheiro.</p>
+</section>
+
+<section class="sobre" id="onde" aria-label="Onde estamos">
+  <ul class="fatos" data-sobe>
+    <li><strong>1997</strong><span>primeira barraca na feira</span></li>
+    <li><strong>2</strong><span>feiras por semana</span></li>
+    <li><strong>40 cm</strong><span>o pastel grande de sábado</span></li>
+  </ul>
+  <div class="texto" data-sobe>
+    <p>Terça e sábado, das 7h às 13h, a barraca fica na feira da Rua do Moinho, entre a banca de frutas e a do peixe. De quarta a sexta, das 10h às 18h, é o balcão no número 12 da ladeira.</p>
+    <p>A massa é aberta no rolo de madeira toda manhã. O óleo é trocado no meio do dia, e quem chega depois das 11h no sábado pega fila.</p>
+  </div>
+  <div class="fotos">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Feira_Livre_Mourato_Coelho.jpg/1920px-Feira_Livre_Mourato_Coelho.jpg" alt="Barracas de feira livre numa rua de São Paulo" width="1920" height="1440" loading="lazy">
+    <img src="https://live.staticflickr.com/294/19703617416_873620886f_b.jpg" alt="Pastel frito" width="1023" height="725" loading="lazy">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Feira_livre_de_Pau_dos_Ferros_%28RN%29.jpg/1920px-Feira_livre_de_Pau_dos_Ferros_%28RN%29.jpg" alt="Movimento numa feira livre" width="1920" height="1421" loading="lazy">
+  </div>
+</section>
+
+<figure class="faixa-foto"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Feira_Livre_Mourato_Coelho_2.jpg/1920px-Feira_Livre_Mourato_Coelho_2.jpg" alt="Rua tomada por barracas de feira livre" width="1920" height="1440" loading="lazy"></figure>
+<section class="contato" id="contato" aria-labelledby="t-cont">
+  <h2 id="t-cont">Encomendas pelo WhatsApp</h2>
+  <a class="num disp" href="https://wa.me/5500900000012?text=Ol%C3%A1%20Olga%2C%20quero%20encomendar%20past%C3%A9is">00 90000-0012</a>
+  <div class="linha"><span>Ladeira do Sol, 12, Vila Esperança</span><span>Feira: Rua do Moinho, ter e sáb</span><a href="#">Como chegar</a></div>
+</section>
+</main>
+<footer>
+  <div class="cols">
+    <div><b>Balcão</b>Qua a sex, 10h às 18h</div>
+    <div><b>Feira</b>Ter e sáb, 7h às 13h</div>
+    <div><b>Pagamento</b>Pix, cartão e dinheiro</div>
+    <div><b>Redes</b><a href="#">Instagram @pasteldaolga</a></div>
+  </div>
+  <p class="marca-pe disp" aria-hidden="true">Olga</p>
+  <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p>Fotos: “Brazilian pastel”, BuenosAiresPhotographer, CC BY-SA 2.0; “Feira Livre Mourato Coelho” e “Feira Livre Mourato Coelho 2”, Isabela Couto Barbosa, CC BY-SA 4.0; “Pastel”, Mauro Cateb, CC BY 2.0 (Flickr); “Feira livre de Pau dos Ferros (RN)”, Marcos Elias de Oliveira Júnior, CC0. Via Wikimedia Commons, exceto quando indicado.</p></details>
+</footer>
+<script src="comum.js"></script>
+<script>
+(function(){
+  var d=new Date(),dia=d.getDay(),h=d.getHours()+d.getMinutes()/60,el=document.getElementById('hoje');
+  var nomes=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  var feira=(dia===2||dia===6),balcao=(dia>=3&&dia<=5);
+  var t;
+  if(feira&&h<13)t=(h<7?'Hoje a Olga monta a barraca às 7h, na <b>feira da Rua do Moinho</b>':'Agora a Olga está na <b>feira da Rua do Moinho</b>, até 13h');
+  else if(balcao&&h<18)t=(h<10?'Hoje o balcão abre às 10h, na <b>Ladeira do Sol, 12</b>':'Agora a Olga está no <b>balcão da ladeira</b>, até 18h');
+  else{var p=dia;for(var i=1;i<=7;i++){var x=(dia+i)%7;if(x===2||x===6||(x>=3&&x<=5)){p=x;break}}
+    t='Fechado agora. '+(p===(dia+1)%7?'Amanhã':(p===0||p===6?'No ':'Na ')+nomes[p])+(p===2||p===6?' na <b>feira</b>, a partir das 7h':' no <b>balcão</b>, a partir das 10h');}
+  el.innerHTML=t;
+})();
+</script>
+</body>
+</html>

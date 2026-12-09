@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Pronto · modelos de site para lanchonete, barbearia e escritório</title>
+<meta name="description" content="Veja os modelos de site da Site Pronto funcionando no computador e no celular, com uma lanchonete, uma barbearia ou um escritório.">
+<link rel="icon" href="marca/simbolo-amarelo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script src="vitrine/modelos.js"></script>
+<style>
+:root{
+  --tinta:#141414;--papel:#F2F2EE;--amarelo:#FFD100;--grafite:#272725;--nevoa:#DEDED8;--cinza:#686863;--prata:#A3A39C;
+  --fonte:"Archivo","Arial Narrow",Arial,sans-serif;--m:clamp(18px,4vw,56px);--larg:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--tinta);color:var(--papel);font:450 17px/1.5 var(--fonte);font-stretch:95%;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.miolo{max-width:var(--larg);margin:0 auto;padding:0 var(--m)}
+.tit{font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.92}
+.frase{font-weight:700;font-stretch:85%;letter-spacing:-.025em;line-height:1.02}
+/* o quadrado no fim de todo título da marca; .fim segura a última palavra junto dele */
+.fim{white-space:nowrap}
+.q{display:inline-block;width:.18em;height:.18em;margin-left:.06em;background:var(--amarelo)}
+.claro .q{background:var(--tinta)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 24px;font:700 15px/1 var(--fonte);text-decoration:none;border:0;cursor:pointer;
+  transition:transform .15s ease,background-color .15s ease,color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-am{background:var(--amarelo);color:var(--tinta)}
+.btn-am:hover{background:#ffe14d}
+.btn-linha{box-shadow:inset 0 0 0 2px var(--papel);color:var(--papel);background:none}
+.btn-linha:hover{background:var(--papel);color:var(--tinta)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(20,20,20,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--grafite)}
+.topo .miolo{display:flex;align-items:center;gap:24px;min-height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:85%;font-size:20px;letter-spacing:-.02em}
+.marca img{width:30px;height:30px}
+.topo nav{display:flex;gap:4px;margin-left:auto}
+.topo nav a{text-decoration:none;font-weight:600;padding:10px 12px;color:var(--prata)}
+.topo nav a:hover{color:var(--papel)}
+.topo .btn{min-height:44px}
+@media (max-width:760px){.topo nav{display:none}.topo .btn{margin-left:auto}}
+
+/* primeira tela */
+.hero{padding:clamp(44px,7vw,104px) 0 clamp(24px,3vw,36px)}
+.hero .miolo{display:grid;gap:clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(50px,8.4vw,124px)}
+.hero p{font-size:clamp(18px,1.5vw,21px);color:var(--prata);max-width:34em;justify-self:end}
+.hero p b{color:var(--papel);font-weight:600}
+@media (max-width:860px){.hero p{justify-self:start}}
+
+/* provador: a parte viva */
+.prov{padding:clamp(20px,3vw,36px) 0 clamp(64px,8vw,112px)}
+.prov .miolo{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.lista{border-top:1px solid var(--grafite);position:sticky;top:84px}
+.lista h3{font:700 13px/1 var(--fonte);letter-spacing:.08em;text-transform:uppercase;color:var(--prata);padding:18px 4px 8px}
+.lista button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 4px;background:none;border:0;border-bottom:1px solid var(--grafite);color:var(--papel);font:600 17px/1.2 var(--fonte);cursor:pointer;transition:color .15s ease,padding .15s ease}
+.lista button:hover{color:var(--amarelo);padding-left:8px}
+.lista button small{margin-left:auto;color:var(--prata);font-weight:450;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.lista button{white-space:nowrap}
+.lista button[aria-pressed=true]{color:var(--amarelo)}
+.lista button[aria-pressed=true]::before{content:"";width:10px;height:10px;background:var(--amarelo);flex:none}
+.palco-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:16px}
+.palco-cab b{display:block;font-size:clamp(30px,3vw,44px)}
+.palco-cab span{color:var(--prata)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.barra span{color:var(--prata);margin-right:4px}
+.barra button{font:700 14px/1 var(--fonte);min-height:42px;padding:0 14px;background:var(--grafite);color:var(--papel);border:0;cursor:pointer;transition:background-color .15s ease}
+.barra button:hover{background:#3a3a37}
+.barra button[aria-pressed=true]{background:var(--amarelo);color:var(--tinta)}
+.palco{position:relative;padding-bottom:40px}
+.pc{background:var(--grafite);padding:10px;width:84%}
+.pc .moldura{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--papel)}
+.cel{position:absolute;right:0;bottom:0;width:23%;min-width:180px;background:var(--grafite);border-radius:28px;padding:9px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.cel .moldura{position:relative;width:100%;aspect-ratio:390/844;overflow:hidden;border-radius:20px;background:var(--papel)}
+.moldura iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.pc iframe{width:1280px;height:800px}
+.cel iframe{width:390px;height:844px}
+.moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.nota{margin-top:14px;font-size:14px;color:var(--prata)}
+@media (max-width:900px){
+  .prov .miolo{grid-template-columns:1fr}
+  .lista{position:static;display:flex;gap:8px;overflow-x:auto;border:0;padding-bottom:4px;scrollbar-width:none}
+  .lista::-webkit-scrollbar{display:none}
+  .lista h3{display:none}
+  .lista button{flex:none;width:auto;border:1px solid var(--grafite);padding:12px 14px}
+  .lista button:hover{padding-left:14px}
+  .lista button small{display:none}
+  .pc{display:none}
+  .cel{position:relative;width:min(320px,84%);margin:0 auto}
+  .palco{padding-bottom:0}
+}
+
+/* todos os modelos */
+.todos{background:var(--papel);color:var(--tinta);padding:clamp(64px,8vw,112px) 0}
+.todos h2{font-size:clamp(44px,6vw,92px)}
+.todos .intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(28px,4vw,48px)}
+.todos .intro p{max-width:28em;font-size:18px}
+.grupo+.grupo{margin-top:clamp(40px,5vw,64px)}
+.grupo h3{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(28px,3vw,40px);padding-bottom:10px;border-bottom:3px solid var(--tinta);margin-bottom:22px}
+.grupo h3 small{font:600 15px/1 var(--fonte);color:var(--cinza);letter-spacing:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(18px,2.4vw,32px)}
+.card{display:block;text-decoration:none;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:0}
+.tela{position:relative;background:var(--nevoa);padding:14px 14px 0;aspect-ratio:16/11;overflow:hidden}
+.tela .d{width:100%;box-shadow:0 0 0 1px rgba(20,20,20,.12);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tela .m{position:absolute;right:14px;bottom:-34px;width:25%;border:4px solid var(--tinta);border-radius:14px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.card:hover .d{transform:translateY(-6px)}
+.card:hover .m{transform:translateY(-16px)}
+.card .info{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px}
+.card b{font-size:24px;font-weight:800;font-stretch:85%;letter-spacing:-.02em}
+.card .ver{font-weight:700;font-size:15px;white-space:nowrap}
+.card .est{display:block;color:var(--cinza);font-size:15px;margin-top:2px}
+
+/* o que vem em todo modelo */
+.vem{padding:clamp(64px,8vw,112px) 0}
+.vem h2{font-size:clamp(40px,5vw,76px);max-width:12ch;margin-bottom:clamp(28px,4vw,48px)}
+.itens{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--grafite)}
+.itens div{padding:26px 26px 30px 0;border-bottom:1px solid var(--grafite)}
+.itens div:not(:nth-child(3n+1)){padding-left:26px;border-left:1px solid var(--grafite)}
+.itens b{display:block;font-size:22px;font-weight:700;font-stretch:85%;letter-spacing:-.015em;margin-bottom:8px}
+.itens b::before{content:"";display:block;width:14px;height:14px;background:var(--amarelo);margin-bottom:16px}
+.itens p{color:var(--prata)}
+@media (max-width:860px){.itens{grid-template-columns:1fr}.itens div:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
+
+/* como pedir */
+.pedir{background:var(--amarelo);color:var(--tinta);padding:clamp(64px,8vw,112px) 0}
+.pedir .miolo{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,80px);align-items:start}
+.pedir h2{font-size:clamp(44px,6vw,96px)}
+.pedir ol{list-style:none;counter-reset:p}
+.pedir li{counter-increment:p;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:20px 0;border-top:2px solid var(--tinta)}
+.pedir li::before{content:counter(p);font-weight:800;font-stretch:80%;font-size:48px;line-height:.9}
+.pedir li b{display:block;font-size:22px;font-weight:700;font-stretch:85%;letter-spacing:-.015em}
+.pedir .btn{margin-top:28px;background:var(--tinta);color:var(--papel)}
+.pedir .btn:hover{background:var(--grafite)}
+@media (max-width:860px){.pedir .miolo{grid-template-columns:1fr}}
+
+/* rodapé */
+.rodape{padding:clamp(48px,6vw,80px) 0 28px}
+.rodape .grande{font-size:clamp(56px,11vw,176px);margin-bottom:28px}
+.rodape .linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid var(--grafite);color:var(--prata);font-size:14px}
+.rodape .linha a{color:var(--papel)}
+.assinatura-sp{font-size:12px;opacity:.75;margin-top:16px}
+.assinatura-sp a{text-decoration:none}
+
+/* entrada */
+.js .sobe>*{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .sobe.visto>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .sobe>*{opacity:1;transform:none;transition:none}.tela .d,.tela .m{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="#"><img src="marca/simbolo-amarelo.svg" alt="">Site Pronto</a>
+    <nav aria-label="Seções"><a href="#provador">Provador</a><a href="#modelos">Modelos</a><a href="#pedir">Como pedir</a></nav>
+    <a class="btn btn-am" href="https://ig.me/m/sitepronto.ofc" target="_blank" rel="noopener">Quero o meu</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="miolo sobe">
+    <h1 class="tit">Prove o site antes de <span class="fim">pedir<i class="q"></i></span></h1>
+    <p>Sites para <b>lanchonete, barbearia e escritório</b>. Escolha um modelo e veja como ele fica com outro tipo de negócio: o conteúdo troca na hora e o desenho continua o mesmo.</p>
+  </div>
+</section>
+
+<section class="prov" id="provador" aria-label="Provador de modelos">
+  <div class="miolo">
+    <div class="lista" id="lista"></div>
+    <div>
+      <div class="palco-cab"><div><b class="frase" id="p-nome"></b><span id="p-est"></span></div></div>
+      <div class="barra" role="group" aria-label="Ver o modelo com">
+        <span>Ver com:</span>
+        <button type="button" data-ex="" aria-pressed="true">O exemplo dele</button>
+        <button type="button" data-ex="lanchonete" aria-pressed="false">Lanchonete</button>
+        <button type="button" data-ex="barbearia" aria-pressed="false">Barbearia</button>
+        <button type="button" data-ex="advocacia" aria-pressed="false">Advocacia</button>
+        <button type="button" data-ex="contabilidade" aria-pressed="false">Contabilidade</button>
+      </div>
+      <div class="palco">
+        <div class="pc"><div class="moldura"><img id="i-pc" alt=""><iframe id="f-pc" title="Modelo no computador" tabindex="-1"></iframe></div></div>
+        <div class="cel"><div class="moldura"><img id="i-cel" alt=""><iframe id="f-cel" title="Modelo no celular" tabindex="-1"></iframe></div></div>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-am" id="abrir" target="_blank" rel="noopener">Abrir o modelo inteiro</a>
+        <a class="btn btn-linha" id="quero" href="https://ig.me/m/sitepronto.ofc" target="_blank" rel="noopener">Quero este</a>
+      </div>
+      <p class="nota">Nomes, endereços, preços e telefones dos modelos são de exemplo. Os telefones usam DDD 00.</p>
+    </div>
+  </div>
+</section>
+
+<section class="todos claro" id="modelos" aria-labelledby="t-mod">
+  <div class="miolo">
+    <div class="intro sobe"><h2 class="tit" id="t-mod"><span id="qtd"></span> <span class="fim">modelos<i class="q"></i></span></h2><p>Cada modelo já tem cardápio ou tabela de preços, horário, endereço e botão de WhatsApp. Toque num deles para ver no provador.</p></div>
+    <div id="grupos"></div>
+  </div>
+</section>
+
+<section class="vem" aria-labelledby="t-vem">
+  <div class="miolo">
+    <h2 class="tit sobe" id="t-vem"><span>O que vem em todo <span class="fim">modelo<i class="q"></i></span></span></h2>
+    <div class="itens sobe">
+      <div><b>WhatsApp com a mensagem pronta</b><p>O cliente escolhe o pedido, o serviço ou o horário e a mensagem chega escrita no seu WhatsApp.</p></div>
+      <div><b>Aberto ou fechado, na hora</b><p>O site lê o seu horário e mostra se está aberto agora e até que horas.</p></div>
+      <div><b>Feito para o celular</b><p>Cada modelo tem um desenho próprio para tela pequena, com botões do tamanho do dedo.</p></div>
+      <div><b>Seus preços e suas fotos</b><p>Cardápio, tabela ou lista de serviços com os seus valores. Escritório de advocacia sai sem preço nenhum, como pede a OAB.</p></div>
+      <div><b>Endereço que o Google entende</b><p>Nome, endereço, telefone e horário vão marcados no código para a busca do Google.</p></div>
+      <div><b>Troca rápida</b><p>Todo o conteúdo fica num bloco só. Mudou o preço ou o horário, muda num lugar e o site inteiro acompanha.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pedir claro" id="pedir" aria-labelledby="t-ped">
+  <div class="miolo">
+    <h2 class="tit sobe" id="t-ped">Como <span class="fim">pedir<i class="q"></i></span></h2>
+    <div class="sobe">
+      <ol>
+        <li><div><b>Escolha um modelo</b><p>Pelo provador ou pela lista. Anote o nome dele.</p></div></li>
+        <li><div><b>Mande os dados do seu negócio</b><p>Nome, endereço, horário, preços e fotos, pela mensagem do Instagram.</p></div></li>
+        <li><div><b>Confira antes de ir ao ar</b><p>A gente monta o site com os seus dados e manda o link para você ver e pedir ajustes.</p></div></li>
+      </ol>
+      <a class="btn" href="https://ig.me/m/sitepronto.ofc" target="_blank" rel="noopener">Chamar no Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <p class="tit grande">Site <span class="fim">Pronto<i class="q"></i></span></p>
+    <div class="linha"><span>Instagram <a href="https://www.instagram.com/sitepronto.ofc/" target="_blank" rel="noopener">@sitepronto.ofc</a></span><span>Os negócios dos modelos são fictícios. Fotos com crédito dentro de cada modelo.</span></div>
+    <p class="assinatura-sp"><a href="https://www.instagram.com/sitepronto.ofc/" target="_blank" rel="noopener">Dev by SitePronto</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var M=window.MODELOS||[],BASE='previas/v0.2/',IMG='vitrine/img/';
+  var atual=M[0],ex='',L=document.getElementById('lista'),botoes=[];
+  var grupos=[];M.forEach(function(m){if(grupos.indexOf(m.grupo)<0)grupos.push(m.grupo)});
+  document.getElementById('qtd').textContent=M.length;
+
+  // lista do provador, por segmento
+  grupos.forEach(function(g){
+    var h=document.createElement('h3');h.textContent=g;L.appendChild(h);
+    M.filter(function(m){return m.grupo===g}).forEach(function(m){
+      var b=document.createElement('button');b.type='button';b.textContent=m.nome;
+      var s=document.createElement('small');s.textContent=m.estilo.split(',')[0];b.appendChild(s);
+      b.onclick=function(){escolhe(m)};b._m=m;botoes.push(b);L.appendChild(b)});
+  });
+
+  // cartões de todos os modelos
+  var G=document.getElementById('grupos');
+  grupos.forEach(function(g){
+    var ms=M.filter(function(m){return m.grupo===g}),sec=document.createElement('div');sec.className='grupo sobe';
+    sec.innerHTML='<h3 class="frase">'+g+' <small>'+ms.length+' modelos</small></h3><div class="cards"></div>';
+    var c=sec.querySelector('.cards');
+    ms.forEach(function(m){
+      var a=document.createElement('a');a.className='card';a.href=BASE+m.arq+'.html';
+      a.innerHTML='<div class="tela"><img class="d" src="'+IMG+m.img+'-d.webp" alt="" loading="lazy" width="960" height="600"><img class="m" src="'+IMG+m.img+'-m.webp" alt="" loading="lazy" width="390" height="844"></div><div class="info"><b></b><span class="ver">Provar →</span></div><span class="est"></span>';
+      a.querySelector('b').textContent=m.nome;a.querySelector('.est').textContent=m.estilo;
+      a.setAttribute('aria-label',m.nome+', '+m.grupo+': ver no provador');
+      a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();escolhe(m);document.getElementById('provador').scrollIntoView()};
+      c.appendChild(a)});
+    G.appendChild(sec)});
+
+  // provador
+  var fpc=document.getElementById('f-pc'),fcel=document.getElementById('f-cel'),ipc=document.getElementById('i-pc'),icel=document.getElementById('i-cel');
+  function escala(){[[fpc,1280],[fcel,390]].forEach(function(p){var w=p[0].parentNode.clientWidth;if(w)p[0].style.transform='scale('+w/p[1]+')'})}
+  function grande(){return matchMedia('(min-width:901px)').matches}
+  function mostra(){
+    var u=BASE+atual.arq+'.html'+(ex?'?exemplo='+ex:'');
+    document.getElementById('p-nome').textContent=atual.nome;
+    document.getElementById('p-est').textContent=atual.grupo+' · '+atual.estilo;
+    document.getElementById('abrir').href=u;
+    // o print aparece na hora; o site de verdade carrega por cima
+    ipc.src=IMG+atual.img+'-d.webp';icel.src=IMG+atual.img+'-m.webp';
+    [ipc,icel].forEach(function(i){i.style.visibility=ex?'hidden':'visible'});
+    if(grande())fpc.src=u;else fpc.removeAttribute('src');
+    fcel.src=u;
+    botoes.forEach(function(b){b.setAttribute('aria-pressed',b._m===atual)});
+  }
+  function escolhe(m){atual=m;mostra()}
+  document.querySelectorAll('.barra button').forEach(function(b){b.onclick=function(){ex=b.dataset.ex;
+    document.querySelectorAll('.barra button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});mostra()}});
+  mostra();escala();addEventListener('resize',function(){escala();if(grande()&&!fpc.getAttribute('src'))mostra()});
+
+  // entrada das seções
+  var alvos=document.querySelectorAll('.sobe');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){alvos.forEach(function(a){a.classList.add('visto')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    [].forEach.call(e.target.children,function(f,i){f.style.transitionDelay=(i*80)+'ms'});e.target.classList.add('visto');io.unobserve(e.target)})},{rootMargin:'0px 0px -8% 0px'});
+  alvos.forEach(function(a){io.observe(a)});
+})();
+</script>
+</body>
+</html>

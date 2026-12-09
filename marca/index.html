@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Pronto: manual da marca</title>
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--papel);color:var(--tinta);font:400 18px/1.55 var(--fonte);font-stretch:95%;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.papel :focus-visible,.amarelo :focus-visible{outline-color:var(--tinta)}
+
+.campo{padding:clamp(88px,12vw,180px) clamp(16px,4vw,48px)}
+.tinta{background:var(--tinta);color:var(--papel)}
+.amarelo{background:var(--amarelo);color:var(--tinta)}
+.grafite{background:var(--grafite);color:var(--papel)}
+.in{max-width:1280px;margin:0 auto}
+
+h2{font-size:clamp(48px,7vw,104px);font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.92;text-wrap:balance;max-width:14ch}
+h3{font-size:28px;font-weight:800;font-stretch:85%;letter-spacing:-.015em;line-height:1.1}
+.lead{font-size:clamp(20px,1.8vw,24px);line-height:1.45;max-width:46ch;margin-top:32px;text-wrap:pretty}
+p{max-width:62ch;text-wrap:pretty}
+.ponto{display:inline-block;width:.18em;height:.18em;margin-left:.06em;background:var(--tinta)}
+.tinta .ponto,.grafite .ponto{background:var(--amarelo)}
+.seg{color:var(--prata)}
+.papel .seg{color:var(--cinza)}
+
+/* barra */
+nav{position:sticky;top:0;z-index:5;background:var(--tinta);color:var(--papel);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px clamp(16px,4vw,48px)}
+nav img{height:30px;width:auto}
+nav ul{list-style:none;display:flex;gap:clamp(12px,2vw,28px);font-weight:600;font-size:16px;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;display:inline-block;padding:10px 0}
+nav a:hover{color:var(--amarelo)}
+
+/* capa */
+.capa{min-height:88vh;display:flex;flex-direction:column;justify-content:space-between;gap:72px}
+.capa .logo{width:min(100%,1180px)}
+.capa .lead{color:var(--papel);max-width:40ch}
+.capa .baixo{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.capa .simb{width:132px;border-radius:50%}
+
+/* ideia */
+.ideia{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.ideia .grande{background:var(--tinta);aspect-ratio:1}
+.ideia .grande img{width:100%;height:100%}
+.ideia p+p{margin-top:20px}
+
+/* construção */
+.const{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.const svg{width:100%;height:auto;background:var(--tinta)}
+dl{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:14px 28px}
+dt{font-weight:800}
+
+/* proteção e versões */
+.prot{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,5vw,72px);margin-top:64px;align-items:start}
+.prot figure{background:var(--nevoa);padding:clamp(20px,4vw,56px)}
+.prot .area{background:var(--amarelo);position:relative;width:100%}
+.prot .area::before{content:"";position:absolute;left:4.615%;right:4.615%;top:16.216%;bottom:16.216%;background:var(--papel)}
+.prot .area img{width:100%;position:relative}
+figcaption{margin-top:16px;font-size:16px}
+.versoes{margin-top:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.versoes > div{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:12%}
+.versoes .v-tinta{background:var(--tinta)}.versoes .v-papel{background:var(--papel)}.versoes .v-amarelo{background:var(--amarelo)}
+.versoes img{max-height:100%}
+.versoes .sq img{width:46%;border-radius:0}
+.arquivos{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:600}
+.arquivos a{padding:8px 0;display:inline-block}
+
+/* usos */
+.usos{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.uso{display:flex;flex-direction:column;gap:14px}
+.uso .q{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:14%;overflow:hidden;position:relative}
+.uso p{font-size:16px;line-height:1.4}
+.uso p b{display:block;font-size:18px}
+.q.t{background:var(--tinta)}.q.p{background:var(--papel)}.q.a{background:var(--amarelo)}
+.q .faixa{background:var(--tinta);padding:10% 12%}
+.esticado{transform:scaleX(1.45)}
+.girado{transform:rotate(-12deg)}
+.contorno{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.fonte-errada{font:700 34px/1 "Times New Roman",serif;color:var(--papel)}
+.errados .uso p b{color:var(--tinta)}
+
+/* cores */
+.cores{margin-top:64px;display:grid;grid-template-columns:2fr 2fr 1.4fr;grid-auto-rows:minmax(220px,auto);gap:0}
+.cor{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:220px}
+.cor h3{font-size:32px}
+.cor .hex{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.cor p{font-size:16px;line-height:1.4}
+.neutros{display:grid;grid-template-columns:repeat(4,1fr);grid-column:1/-1}
+.neutros .cor{min-height:180px}
+.c-tinta{background:var(--tinta);color:var(--papel)}
+.c-papel{background:#FFFFFF;color:var(--tinta)}
+.c-papel-real{background:var(--papel);color:var(--tinta)}
+.c-amarelo{background:var(--amarelo);color:var(--tinta)}
+.c-grafite{background:var(--grafite);color:var(--papel)}
+.c-nevoa{background:var(--nevoa);color:var(--tinta)}
+.c-cinza{background:var(--cinza);color:var(--papel)}
+.c-prata{background:var(--prata);color:var(--tinta)}
+.prop{margin-top:56px;display:flex;height:56px}
+.prop span{display:block}
+table{margin-top:56px;border-collapse:collapse;width:100%;max-width:880px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--nevoa);font-size:17px;vertical-align:middle}
+th{font-weight:800}
+td .amostra{display:inline-block;padding:4px 12px;font-weight:700}
+.ok{font-weight:700}
+
+/* fontes */
+.esp{margin-top:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
+.esp .aa{font-size:clamp(160px,22vw,340px);font-weight:800;font-stretch:80%;letter-spacing:-.04em;line-height:.8}
+.esp .alfa{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:80%;letter-spacing:-.01em;line-height:1.15;margin-top:32px;overflow-wrap:anywhere}
+.esc{margin-top:72px;display:grid;gap:28px}
+.esc > div{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline}
+.esc .r{font-size:15px;line-height:1.35}
+
+/* aplicações */
+.apl{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:clamp(32px,5vw,80px);margin-top:64px;align-items:start}
+.apl > *{min-width:0}
+.fone{background:var(--grafite);padding:12px;border-radius:44px;max-width:400px}
+.perfil{background:#000;color:#f5f5f5;padding:20px 16px 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-stretch:100%}
+.perfil .cab{display:flex;gap:20px;align-items:center}
+.perfil .av{width:86px;height:86px;border-radius:50%;flex:none}
+.perfil .nums{display:flex;gap:18px;font-size:14px;line-height:1.2;text-align:center}
+.perfil .nums b{display:block;font-size:16px}
+.perfil .nome{margin-top:12px;font-weight:700;font-size:15px}
+.perfil .bio{font-size:14px;line-height:1.35;white-space:pre-line}
+.perfil .link{font-size:14px;color:#e0f1ff;font-weight:600}
+.perfil .dest{display:flex;gap:14px;overflow:hidden;margin:18px -16px 0;padding:0 16px 12px}
+.perfil .dest figure{flex:none;width:64px;text-align:center}
+.perfil .dest .c{width:64px;height:64px;border-radius:50%;background:var(--tinta);outline:2px solid #3a3a3a;outline-offset:2px;display:flex;align-items:center;justify-content:center}
+.perfil .dest img{width:30px}
+.perfil .dest figcaption{font-size:11.5px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -16px}
+.cel{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--grafite)}
+.cel iframe{position:absolute;top:0;border:0;width:1080px;height:1350px;transform-origin:0 0;pointer-events:none}
+.notas-apl p+p{margin-top:16px}
+.stories{margin-top:96px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.st{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--grafite)}
+.st iframe{position:absolute;left:0;top:0;border:0;width:1080px;height:1920px;transform-origin:0 0;pointer-events:none}
+.st-leg{font-size:15px;margin-top:10px}
+.lista-posts{margin-top:40px;columns:2;column-gap:48px;max-width:900px}
+.lista-posts li{break-inside:avoid;margin-bottom:10px;list-style:none}
+
+footer{padding:clamp(64px,10vw,140px) clamp(16px,4vw,48px) 40px}
+footer img{width:100%}
+footer p{margin-top:40px;font-size:15px}
+
+@media (max-width:900px){
+  .ideia,.const,.prot,.esp,.apl{grid-template-columns:1fr}
+  .versoes{grid-template-columns:1fr 1fr}
+  .usos{grid-template-columns:1fr 1fr}
+  .cores{grid-template-columns:1fr}
+  .neutros{grid-template-columns:1fr 1fr}
+  .capa .baixo{grid-template-columns:1fr}
+  .esc > div{grid-template-columns:1fr;gap:4px}
+  .lista-posts{columns:1}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Seções">
+  <a href="#topo" aria-label="Início"><img src="logo-fundo-escuro.svg" alt="Site Pronto"></a>
+  <ul>
+    <li><a href="#simbolo">Símbolo</a></li>
+    <li><a href="#usos">Usos</a></li>
+    <li><a href="#cores">Cores</a></li>
+    <li><a href="#fontes">Fontes</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+  </ul>
+</nav>
+
+<header class="campo tinta capa" id="topo">
+  <h1><img class="logo" src="logo-fundo-escuro.svg" alt="Site Pronto"></h1>
+  <div class="baixo">
+    <p class="lead">Manual da marca do perfil no Instagram. Sites prontos para lanchonete, barbearia, salão e escritório, e o webcardápio com pedido pelo WhatsApp.</p>
+    <img class="simb" src="simbolo.svg" alt="Símbolo: três cantos de QR code e um ponto amarelo">
+  </div>
+</header>
+
+<section class="campo papel" id="simbolo" aria-labelledby="h-ideia">
+  <div class="in ideia">
+    <div class="grande"><img src="simbolo.svg" alt="O símbolo em tamanho grande: três cantos de QR code e o ponto amarelo no quarto canto"></div>
+    <div>
+      <h2 id="h-ideia">O código da mesa<span class="ponto"></span></h2>
+      <p class="lead">O cliente senta, aponta o celular para o QR da mesa e o cardápio abre. O símbolo é esse código, e no lugar do quarto canto está o ponto que diz “pronto.”</p>
+      <p style="margin-top:28px">Os três cantos são os quadrados de leitura de um QR code, desenhados na mesma grade das letras do logo: traço de 3, canto de fora redondo, contraforma reta. Um QR qualquer tem três cantos iguais; o nosso fecha com o quadrado amarelo, como uma frase fecha com o ponto final. É a ponte entre a loja e a tela, o produto que a marca mais vende.</p>
+      <p>As letras do logo foram desenhadas à mão na mesma grade, então não existe fonte para trocar por engano. O ponto amarelo aparece também no fim de todo título da marca, nos posts e nos stories. É a assinatura, mais do que o logo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="campo amarelo" aria-labelledby="h-const">
+  <div class="in const">
+    <div>
+      <h2 id="h-const">Uma medida só</h2>
+      <p class="lead">O traço, o raio do canto e o miolo têm a mesma medida: 3 unidades. O símbolo e as letras do logo saem da mesma grade.</p>
+      <dl>
+        <dt>Módulo</dt><dd>3 unidades: traço do canto, raio externo e miolo (em amarelo no desenho)</dd>
+        <dt>Canto</dt><dd>15 × 15, a altura do x das letras; contraforma reta de 9 × 9 e miolo de 3 × 3</dd>
+        <dt>Vão</dt><dd>3 unidades entre os cantos</dd>
+        <dt>Ponto</dt><dd>9 × 9, três módulos, encostado no canto de baixo à direita; canto vivo, como o ponto do logo</dd>
+        <dt>Quadro</dt><dd>33 × 33 unidades, onze módulos</dd>
+        <dt>Letras</dt><dd>altura do x 15; hastes sobem e descem 5; 2 entre letras e 6 entre palavras</dd>
+      </dl>
+    </div>
+    <svg viewBox="-8 -8 49 49" role="img" aria-label="Construção do símbolo na grade de 3 unidades: cantos de 15, traço, raio e miolo de 3, vão de 3, ponto de 9, quadro de 33">
+      <g stroke="#A3A39C" stroke-opacity=".28" stroke-width=".12" ><line x1="0" y1="-1.5" x2="0" y2="34.5"/><line x1="-1.5" y1="0" x2="34.5" y2="0"/><line x1="3" y1="-1.5" x2="3" y2="34.5"/><line x1="-1.5" y1="3" x2="34.5" y2="3"/><line x1="6" y1="-1.5" x2="6" y2="34.5"/><line x1="-1.5" y1="6" x2="34.5" y2="6"/><line x1="9" y1="-1.5" x2="9" y2="34.5"/><line x1="-1.5" y1="9" x2="34.5" y2="9"/><line x1="12" y1="-1.5" x2="12" y2="34.5"/><line x1="-1.5" y1="12" x2="34.5" y2="12"/><line x1="15" y1="-1.5" x2="15" y2="34.5"/><line x1="-1.5" y1="15" x2="34.5" y2="15"/><line x1="18" y1="-1.5" x2="18" y2="34.5"/><line x1="-1.5" y1="18" x2="34.5" y2="18"/><line x1="21" y1="-1.5" x2="21" y2="34.5"/><line x1="-1.5" y1="21" x2="34.5" y2="21"/><line x1="24" y1="-1.5" x2="24" y2="34.5"/><line x1="-1.5" y1="24" x2="34.5" y2="24"/><line x1="27" y1="-1.5" x2="27" y2="34.5"/><line x1="-1.5" y1="27" x2="34.5" y2="27"/><line x1="30" y1="-1.5" x2="30" y2="34.5"/><line x1="-1.5" y1="30" x2="34.5" y2="30"/><line x1="33" y1="-1.5" x2="33" y2="34.5"/><line x1="-1.5" y1="33" x2="34.5" y2="33"/></g>
+      <use href="#qr-simb" width="33" height="33" style="--g:#F2F2EE;--p:#FFD100"/>
+      <g fill="#FFD100" fill-opacity=".55"><rect x="0" y="6" width="3" height="3"/><rect x="24" y="24" width="3" height="3" fill="#141414" fill-opacity=".35"/><rect x="15" y="0" width="3" height="3"/></g>
+      <circle cx="30" cy="3" r="3" fill="none" stroke="#FFD100" stroke-width=".3" stroke-dasharray=".7 .5"/>
+      <g fill="#A3A39C" font-family="Archivo, sans-serif" font-weight="700" font-size="2.2" text-anchor="middle">
+        <text x="-3" y="8.3">15</text><text x="16.5" y="-2">3</text>
+        <text x="28.5" y="38">9</text><text x="16.5" y="38.6">33</text>
+        <text x="7.5" y="-2">15</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="campo papel" aria-labelledby="h-prot">
+  <div class="in">
+    <h2 id="h-prot">Espaço e tamanho</h2>
+    <p class="lead">Em volta do logo fica livre, no mínimo, a largura de dois pontos. Os arquivos já vêm com essa margem.</p>
+    <div class="prot">
+      <figure>
+        <div class="area"><img src="logo.svg" alt="Logo com a área de proteção marcada em amarelo"></div>
+        <figcaption>A faixa amarela mostra a área livre: dois pontos de cada lado.</figcaption>
+      </figure>
+      <div>
+        <h3>Menor tamanho</h3>
+        <p style="margin-top:12px">Logo horizontal: 96 px de largura na tela, 25 mm no papel. Símbolo: 40 px com o fundo (o QR fica com 22 px), 12 mm no papel. Abaixo disso o miolo dos cantos se fecha e o QR vira mancha.</p>
+        <div style="display:flex;gap:28px;align-items:flex-end;margin-top:28px">
+          <img src="logo.svg" alt="Logo com 96 px" style="width:96px">
+          <img src="simbolo.svg" alt="Símbolo com 40 px" style="width:40px">
+        </div>
+        <h3 style="margin-top:48px">Área livre do símbolo</h3>
+        <p style="margin-top:12px">Em volta do QR fica livre, no mínimo, o tamanho do ponto amarelo (9 unidades) de cada lado. Os arquivos <code>simbolo*.svg</code> já vêm com mais que isso.</p>
+        <svg viewBox="-9 -9 51 51" style="width:160px;margin-top:20px" role="img" aria-label="Símbolo com a área livre marcada em amarelo: o tamanho do ponto de cada lado">
+          <rect x="-9" y="-9" width="51" height="51" fill="#FFD100"/><rect width="33" height="33" fill="#F2F2EE"/>
+          <use href="#qr-simb" width="33" height="33" style="--g:#141414;--p:#141414"/>
+        </svg>
+        <h3 style="margin-top:48px">Na foto de perfil</h3>
+        <p style="margin-top:12px">O Instagram recorta em círculo. O QR ocupa 56% do quadro, no centro; até o canto vivo do ponto amarelo sobram 10% de folga para a borda do círculo. Use o arquivo <a href="simbolo.svg">simbolo.svg</a> como está.</p>
+        <div style="display:flex;gap:20px;align-items:center;margin-top:24px">
+          <img src="simbolo.svg" alt="Símbolo recortado em círculo, 110 px" style="width:110px;border-radius:50%">
+          <img src="simbolo.svg" alt="Símbolo recortado em círculo, 56 px" style="width:56px;border-radius:50%">
+          <img src="simbolo.svg" alt="Símbolo recortado em círculo, 40 px" style="width:40px;border-radius:50%">
+        </div>
+      </div>
+    </div>
+
+    <div class="versoes" aria-label="Versões do logo">
+      <div class="v-tinta"><img src="logo-fundo-escuro.svg" alt="Logo horizontal sobre tinta"></div>
+      <div class="v-papel"><img src="logo.svg" alt="Logo horizontal sobre papel"></div>
+      <div class="v-amarelo"><img src="logo.svg" alt="Logo horizontal sobre amarelo"></div>
+      <div class="v-tinta"><img src="logo-vertical-fundo-escuro.svg" alt="Logo vertical sobre tinta" style="height:100%"></div>
+      <div class="v-papel"><img src="logo-vertical.svg" alt="Logo vertical sobre papel" style="height:100%"></div>
+      <div class="v-amarelo"><img src="logo-vertical.svg" alt="Logo vertical sobre amarelo" style="height:100%"></div>
+      <div class="v-tinta sq"><img src="simbolo.svg" alt="Símbolo sobre tinta, com o ponto amarelo"></div>
+      <div class="v-papel sq"><img src="simbolo-claro.svg" alt="Símbolo sobre papel, todo em tinta"></div>
+      <div class="v-amarelo sq"><img src="simbolo-amarelo.svg" alt="Símbolo sobre amarelo, todo em tinta"></div>
+    </div>
+    <div class="arquivos">
+      <a href="logo.svg" download>logo.svg</a>
+      <a href="logo-fundo-escuro.svg" download>logo-fundo-escuro.svg</a>
+      <a href="logo-vertical.svg" download>logo-vertical.svg</a>
+      <a href="logo-vertical-fundo-escuro.svg" download>logo-vertical-fundo-escuro.svg</a>
+      <a href="simbolo.svg" download>simbolo.svg</a>
+      <a href="simbolo-amarelo.svg" download>simbolo-amarelo.svg</a>
+      <a href="simbolo-claro.svg" download>simbolo-claro.svg</a>
+    </div>
+  </div>
+</section>
+
+<section class="campo grafite" id="usos" aria-labelledby="h-usos">
+  <div class="in">
+    <h2 id="h-usos">Assim sim</h2>
+    <p class="lead">O ponto é amarelo só sobre a tinta. Sobre papel ou amarelo, o logo inteiro vai em tinta.</p>
+    <div class="usos">
+      <div class="uso"><div class="q t"><img src="logo-fundo-escuro.svg" alt=""></div><p><b>Sobre tinta</b>A versão principal.</p></div>
+      <div class="uso"><div class="q p"><img src="logo.svg" alt=""></div><p><b>Sobre papel</b>Tudo em tinta, ponto incluído.</p></div>
+      <div class="uso"><div class="q a"><img src="logo.svg" alt=""></div><p><b>Sobre amarelo</b>Tudo em tinta.</p></div>
+      <div class="uso"><div class="q" style="background:#6d5a44"><div class="faixa"><img src="logo-fundo-escuro.svg" alt=""></div></div><p><b>Sobre foto</b>Numa faixa chapada de tinta, nunca direto na imagem.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="campo grafite errados" style="padding-top:0" aria-labelledby="h-erros">
+  <div class="in">
+    <h2 id="h-erros">Assim não</h2>
+    <div class="usos">
+      <div class="uso"><div class="q t" style="background:#C8102E"><img src="logo-fundo-escuro.svg" alt=""></div><p class="seg"><b style="color:var(--papel)">Vermelho</b>Nada de vermelho na marca: é a cor da operadora que vende um serviço com o mesmo nome.</p></div>
+      <div class="uso"><div class="q p"><svg viewBox="0 0 130 37" aria-hidden="true"><use href="#logo-errado"/></svg></div><p class="seg"><b style="color:var(--papel)">Ponto amarelo no claro</b>Contraste de 1,3:1. O ponto desaparece.</p></div>
+      <div class="uso"><div class="q t"><img class="esticado" src="logo-fundo-escuro.svg" alt=""></div><p class="seg"><b style="color:var(--papel)">Esticado</b>Nunca distorcer a proporção.</p></div>
+      <div class="uso"><div class="q t"><img class="girado" src="logo-fundo-escuro.svg" alt=""></div><p class="seg"><b style="color:var(--papel)">Girado</b>O logo fica sempre na horizontal.</p></div>
+      <div class="uso"><div class="q p"><img class="contorno" src="logo.svg" alt=""></div><p class="seg"><b style="color:var(--papel)">Com sombra ou brilho</b>Sem sombra, contorno, gradiente ou brilho.</p></div>
+      <div class="uso"><div class="q t"><span class="fonte-errada">site pronto.</span></div><p class="seg"><b style="color:var(--papel)">Digitado</b>O logo é desenho. Use sempre o arquivo SVG.</p></div>
+      <div class="uso"><div class="q t" style="background:#5d3fd3"><img src="logo-fundo-escuro.svg" alt=""></div><p class="seg"><b style="color:var(--papel)">Outra cor de fundo</b>Só tinta, papel ou amarelo.</p></div>
+      <div class="uso"><div class="q t"><img src="simbolo.svg" alt="" style="width:40%;border-radius:50%;outline:6px solid var(--amarelo);outline-offset:6px"></div><p class="seg"><b style="color:var(--papel)">Moldura no símbolo</b>O símbolo vai limpo, sem anel nem moldura.</p></div>
+      <div class="uso"><div class="q t"><svg viewBox="0 0 33 33" style="height:100%" aria-hidden="true"><g transform="rotate(90 16.5 16.5)"><use href="#qr-simb" style="--g:#F2F2EE;--p:#FFD100"/></g></svg></div><p class="seg"><b style="color:var(--papel)">Símbolo girado</b>O ponto amarelo fica sempre embaixo, à direita, onde a frase termina.</p></div>
+      <div class="uso"><div class="q t"><svg viewBox="0 0 33 33" style="height:100%" aria-hidden="true"><use href="#qr-simb" style="--g:#F2F2EE;--p:transparent"/><use href="#qr-canto" x="18" y="18" style="--g:#F2F2EE"/></svg></div><p class="seg"><b style="color:var(--papel)">Quatro cantos iguais</b>Sem o ponto no quarto canto, vira um QR qualquer.</p></div>
+      <div class="uso"><div class="q t"><svg viewBox="0 0 33 33" style="height:100%" aria-hidden="true"><use href="#qr-simb" style="--g:#F2F2EE;--p:#FFD100"/><path fill="#F2F2EE" d="M21,18h3v3h-3ZM24,18h3v3h-3ZM27,18h3v3h-3ZM30,18h3v3h-3ZM18,21h3v3h-3ZM24,21h3v3h-3ZM18,24h3v3h-3ZM21,24h3v3h-3ZM18,27h3v3h-3ZM21,27h3v3h-3Z"/></svg></div><p class="seg"><b style="color:var(--papel)">QR de verdade</b>Nada de módulos no meio nem código que funcione. O símbolo é desenho; o QR da mesa é outro arquivo.</p></div>
+      <div class="uso"><div class="q t"><svg viewBox="0 0 33 33" style="height:100%" aria-hidden="true"><use href="#qr-simb" style="--g:#F2F2EE;--p:transparent"/><circle cx="28.5" cy="28.5" r="4.5" fill="#FFD100"/></svg></div><p class="seg"><b style="color:var(--papel)">Ponto redondo</b>O ponto é quadrado e de canto vivo, como no fim dos títulos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="campo papel" id="cores" aria-labelledby="h-cores">
+  <div class="in">
+    <h2 id="h-cores">Tinta, papel e um amarelo</h2>
+    <p class="lead">O amarelo é o de placa de rua e de letreiro de lanchonete. Fica no ponto, na ação e, às vezes, num campo inteiro. Nada de vermelho, roxo ou gradiente.</p>
+    <div class="cores">
+      <div class="cor c-tinta"><h3>Tinta</h3><p>Fundo principal dos posts e texto sobre os claros.</p><span class="hex">#141414</span></div>
+      <div class="cor c-papel-real"><h3>Papel</h3><p>Fundo claro e texto sobre a tinta.</p><span class="hex">#F2F2EE</span></div>
+      <div class="cor c-amarelo"><h3>Amarelo</h3><p>O ponto, a ação e um campo por peça.</p><span class="hex">#FFD100</span></div>
+      <div class="neutros">
+        <div class="cor c-grafite"><h3>Grafite</h3><p>Degrau sobre a tinta.</p><span class="hex">#272725</span></div>
+        <div class="cor c-nevoa"><h3>Névoa</h3><p>Degrau sobre o papel.</p><span class="hex">#DEDED8</span></div>
+        <div class="cor c-cinza"><h3>Cinza</h3><p>Texto secundário, só sobre papel.</p><span class="hex">#686863</span></div>
+        <div class="cor c-prata"><h3>Prata</h3><p>Texto secundário, só sobre tinta.</p><span class="hex">#A3A39C</span></div>
+      </div>
+    </div>
+    <div class="prop" role="img" aria-label="Proporção de uso: 60% tinta, 25% papel, 10% amarelo, 5% neutros">
+      <span style="flex:60;background:var(--tinta)"></span><span style="flex:25;background:var(--nevoa)"></span><span style="flex:10;background:var(--amarelo)"></span><span style="flex:5;background:var(--prata)"></span>
+    </div>
+    <p style="margin-top:12px;font-size:16px">Proporção de uso num feed: 60 tinta, 25 papel, 10 amarelo, 5 neutros.</p>
+
+    <table>
+      <caption style="text-align:left;font-weight:800;font-size:28px;font-stretch:85%;margin-bottom:8px">Contraste conferido (WCAG 2.1)</caption>
+      <thead><tr><th>Par</th><th>Contraste</th><th>Uso permitido</th></tr></thead>
+      <tbody>
+        <tr><td><span class="amostra" style="background:var(--papel);color:var(--tinta)">Tinta sobre papel</span></td><td>16,4:1</td><td class="ok">Todo texto (AAA)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--tinta);color:var(--amarelo)">Amarelo sobre tinta</span></td><td>12,6:1</td><td class="ok">Todo texto (AAA)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--amarelo);color:var(--tinta)">Tinta sobre amarelo</span></td><td>12,6:1</td><td class="ok">Todo texto (AAA)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--grafite);color:var(--papel)">Papel sobre grafite</span></td><td>13,3:1</td><td class="ok">Todo texto (AAA)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--tinta);color:var(--prata)">Prata sobre tinta</span></td><td>7,3:1</td><td class="ok">Todo texto (AAA)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--grafite);color:var(--prata)">Prata sobre grafite</span></td><td>5,9:1</td><td class="ok">Texto (AA)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--papel);color:var(--cinza)">Cinza sobre papel</span></td><td>5,0:1</td><td class="ok">Texto (AA)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--nevoa);color:var(--cinza)">Cinza sobre névoa</span></td><td>4,2:1</td><td>Só texto grande (24 px ou mais)</td></tr>
+        <tr><td><span class="amostra" style="background:var(--papel);color:var(--amarelo)">Amarelo sobre papel</span></td><td>1,3:1</td><td>Proibido, nem no ponto</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="campo tinta" id="fontes" aria-labelledby="h-fontes">
+  <div class="in">
+    <h2 id="h-fontes">Archivo, de ponta a ponta<span class="ponto"></span></h2>
+    <p class="lead">Uma família só, do Google Fonts, com licença livre (SIL Open Font License). Ela tem eixo de largura: estreita e pesada nos títulos, quase normal no texto.</p>
+    <div class="esp">
+      <div class="aa" aria-hidden="true">Aa</div>
+      <div>
+        <p class="alfa" aria-label="Alfabeto">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 R$ ç ã é</p>
+      </div>
+    </div>
+    <div class="esc">
+      <div><p class="r seg">Título<br>800, largura 80%<br>−0,035 em, entrelinha 0,9</p><p style="font-size:clamp(44px,6vw,88px);font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.9">Cardápio no celular<span class="ponto"></span></p></div>
+      <div><p class="r seg">Frase<br>700, largura 85%</p><p style="font-size:clamp(28px,3vw,40px);font-weight:700;font-stretch:85%;letter-spacing:-.02em;line-height:1.05;max-width:24ch">Quem procura sua lanchonete no celular quer ver o preço e pedir.</p></div>
+      <div><p class="r seg">Texto<br>450, largura 95%<br>entrelinha 1,3 a 1,55</p><p style="font-size:20px;font-weight:450;font-stretch:95%;line-height:1.5;max-width:52ch">O cliente toca no link da bio e o cardápio abre no navegador, com foto, preço e o botão de pedir no WhatsApp.</p></div>
+    </div>
+    <p style="margin-top:56px" class="seg">Nos posts, nenhum texto fica abaixo de 36 px no arquivo de 1080 px, o que dá cerca de 13 px na tela do celular. Link da fonte: <a href="https://fonts.google.com/specimen/Archivo">fonts.google.com/specimen/Archivo</a>.</p>
+  </div>
+</section>
+
+<section class="campo papel" id="instagram" aria-labelledby="h-insta">
+  <div class="in">
+    <h2 id="h-insta">No Instagram</h2>
+    <p class="lead">O perfil fala com dono de lanchonete, barbearia e escritório que olha rápido, no celular. Cada post mostra um modelo de verdade ou diz uma coisa só.</p>
+    <div class="apl">
+      <div class="fone">
+        <div class="perfil" aria-label="Simulação do perfil">
+          <div class="cab">
+            <img class="av" src="simbolo.svg" alt="Foto de perfil">
+            <div class="nums"><span><b>–</b>posts</span><span><b>–</b>seguidores</span><span><b>–</b>seguindo</span></div>
+          </div>
+          <p class="nome">Site Pronto</p>
+          <p class="bio">Site e cardápio digital prontos para lanchonete, barbearia e escritório.
+Seu nome e seus preços no modelo. Pedido pelo WhatsApp.</p>
+          <p class="link">link na bio</p>
+          <div class="dest">
+            <figure><div class="c"><img src="icones/modelos.svg" alt=""></div><figcaption>Modelos</figcaption></figure>
+            <figure><div class="c"><img src="icones/lanchonete.svg" alt=""></div><figcaption>Lanchonete</figcaption></figure>
+            <figure><div class="c"><img src="icones/barbearia.svg" alt=""></div><figcaption>Barbearia</figcaption></figure>
+            <figure><div class="c"><img src="icones/escritorio.svg" alt=""></div><figcaption>Escritório</figcaption></figure>
+            <figure><div class="c"><img src="icones/cardapio.svg" alt=""></div><figcaption>Cardápio</figcaption></figure>
+            <figure><div class="c"><img src="icones/como-funciona.svg" alt=""></div><figcaption>Como funciona</figcaption></figure>
+            <figure><div class="c"><img src="icones/contato.svg" alt=""></div><figcaption>Contato</figcaption></figure>
+          </div>
+          <div class="grade" id="grade">
+            <div class="cel" data-src="posts/feed-carrossel-capa.html"></div>
+            <div class="cel" data-src="posts/feed-frase.html"></div>
+            <div class="cel" data-src="posts/feed-mostra-modelo.html"></div>
+            <div class="cel" data-src="posts/feed-antes-depois.html"></div>
+            <div class="cel" data-src="posts/feed-preco-contato.html"></div>
+            <div class="cel" data-src="posts/feed-mostra-modelo.html?nome=Parede%20Verde&grupo=Modelo%20para%20barbearia&texto=A%20tabela%20de%20pre%C3%A7os%20pintada%20na%20parede%20vira%20a%20primeira%20tela.&modelo=..%2F..%2Fprevias%2Fv0.2%2Fbarbearia%2Fdireto-1.html"></div>
+            <div class="cel" data-src="posts/feed-frase.html?frase=Cliente%20de%20barbearia%20quer%20saber%20o%20pre%C3%A7o%20antes%20de%20sentar%20na%20cadeira"></div>
+            <div class="cel" data-src="posts/feed-carrossel-capa.html?titulo=Site%20de%20escrit%C3%B3rio%20sem%20exagero&apoio=O%20que%20a%20OAB%20e%20o%20CFC%20permitem%20mostrar&modelo=..%2F..%2Fprevias%2Fv0.2%2Fescritorio%2Fpremium-2.html"></div>
+            <div class="cel" data-src="posts/feed-carrossel-pagina.html"></div>
+          </div>
+        </div>
+      </div>
+      <div class="notas-apl">
+        <h3>A grade</h3>
+        <p style="margin-top:12px">Os posts são feitos em 1080 × 1350. A grade do perfil mostra em 3:4 e corta cerca de 34 px de cada lado; nada importante fica nessa faixa (confira abrindo um post com <code>?guia=1</code>).</p>
+        <p>Ritmo: tinta, tinta, amarelo; depois papel ou amarelo para quebrar. Nunca três amarelos seguidos.</p>
+        <h3 style="margin-top:40px">Os modelos de post</h3>
+        <ul class="lista-posts">
+          <li><a href="posts/feed-carrossel-capa.html">Capa de carrossel</a></li>
+          <li><a href="posts/feed-carrossel-pagina.html">Página interna de carrossel</a></li>
+          <li><a href="posts/feed-antes-depois.html">Antes e depois</a></li>
+          <li><a href="posts/feed-mostra-modelo.html">Mostra um modelo</a></li>
+          <li><a href="posts/feed-frase.html">Frase</a></li>
+          <li><a href="posts/feed-preco-contato.html">Preço e contato</a></li>
+        </ul>
+        <p style="margin-top:24px">Stories e capas de destaque ficam em <code>posts/stories-*.html</code> e <code>posts/destaque-*.html</code>, com a mesma paleta e o mesmo ponto.</p>
+        <p>O texto de cada post fica no topo do arquivo, no bloco <code>window.POST</code>. Para gerar os PNG: <code>node marca/exportar.mjs &lt;pasta&gt;</code>.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="tinta">
+  <img src="logo-fundo-escuro.svg" alt="Site Pronto">
+  <p class="seg">Manual da marca, versão 1, dezembro de 2026. Arquivos em modelos-sites/marca. Fonte Archivo (SIL OFL).</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="qr-simb" viewBox="0 0 33 33"><path style="fill:var(--g)" fill-rule="evenodd" d="M3,0H12A3,3 0 0 1 15,3V12A3,3 0 0 1 12,15H3A3,3 0 0 1 0,12V3A3,3 0 0 1 3,0Z M3,3V12H12V3Z M6,6H9V9H6Z M21,0H30A3,3 0 0 1 33,3V12A3,3 0 0 1 30,15H21A3,3 0 0 1 18,12V3A3,3 0 0 1 21,0Z M21,3V12H30V3Z M24,6H27V9H24Z M3,18H12A3,3 0 0 1 15,21V30A3,3 0 0 1 12,33H3A3,3 0 0 1 0,30V21A3,3 0 0 1 3,18Z M3,21V30H12V21Z M6,24H9V27H6Z"/><path style="fill:var(--p)" d="M24,24H33V33H24Z"/></symbol>
+    <symbol id="qr-canto" viewBox="0 0 15 15" width="15" height="15"><path style="fill:var(--g)" fill-rule="evenodd" d="M3,0H12A3,3 0 0 1 15,3V12A3,3 0 0 1 12,15H3A3,3 0 0 1 0,12V3A3,3 0 0 1 3,0Z M3,3V12H12V3Z M6,6H9V9H6Z"/></symbol>
+    <symbol id="logo-errado" viewBox="0 0 130 37"><image href="logo.svg" width="130" height="37"/><rect x="121" y="23" width="3" height="3" fill="#FFD100"/></symbol>
+  </defs>
+</svg>
+
+<script>
+// encaixa os iframes dos posts nas células, no tamanho exato de 1080 px
+function encaixar(){
+  document.querySelectorAll('.cel, .st').forEach(function(c){
+    var f=c.querySelector('iframe');
+    if(!f){
+      f=document.createElement('iframe');
+      f.title='Prévia do post'; f.loading='lazy'; f.tabIndex=-1; f.src=c.dataset.src; c.appendChild(f);
+    }
+    var s=c.clientHeight/(c.classList.contains('st')?1920:1350);
+    f.style.transform='scale('+s+')';
+    if(c.classList.contains('cel')) f.style.left=((c.clientWidth-1080*s)/2)+'px';
+  });
+}
+encaixar(); addEventListener('resize',encaixar);
+</script>
+</body>
+</html>

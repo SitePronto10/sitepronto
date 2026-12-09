@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço C · Índice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="base.css">
+<script src="../modelos.js"></script>
+<style>
+body{background:var(--papel);color:var(--tinta)}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:20px var(--m)}
+.hero{padding:clamp(36px,6vw,80px) var(--m) clamp(32px,5vw,64px);display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.hero h1{font-size:clamp(56px,10vw,160px)}
+.hero p{max-width:24em;font-size:19px}
+.grupo{padding:0 var(--m)}
+.grupo h2{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(30px,3.4vw,48px);padding:28px 0 12px;border-bottom:3px solid var(--tinta)}
+.grupo h2 small{font-size:16px;font-weight:600;color:var(--cinza);letter-spacing:0}
+.linha{display:grid;grid-template-columns:70px 1.2fr 1.4fr 140px;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--nevoa);text-decoration:none;position:relative;transition:padding .2s ease,background-color .2s ease}
+.linha:hover{background:var(--tinta);color:var(--papel);padding-left:16px;padding-right:16px}
+.linha .n{font-weight:800;font-stretch:80%;font-size:28px;color:var(--cinza)}
+.linha:hover .n{color:var(--amarelo)}
+.linha b{font-weight:800;font-stretch:80%;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.03em;line-height:1}
+.linha .e{color:var(--cinza)}.linha:hover .e{color:var(--prata)}
+.linha .ir{justify-self:end;font-weight:700}
+.linha .mini{display:none}
+.previa{position:fixed;width:420px;pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:10;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.previa.on{opacity:1}
+.rod{padding:56px var(--m) 24px}
+@media(max-width:760px){.linha{grid-template-columns:44px 1fr;row-gap:6px}.linha .e{grid-column:2}.linha .ir{display:none}.linha .mini{display:block;grid-column:1/-1;margin-top:8px}.previa{display:none}}
+</style>
+</head>
+<body class="claro">
+<header class="topo"><a class="marca" href="#"><img src="../../marca/simbolo.svg" alt="">Site Pronto</a><a class="btn btn-tinta" href="#">Falar com a gente</a></header>
+<section class="hero"><h1 class="tit">14 modelos</h1><p>Cada um já tem cardápio ou tabela de preços, horário, mapa e botão de WhatsApp. Passe o mouse para ver; toque para abrir.</p></section>
+<main id="idx"></main>
+<img class="previa" id="previa" alt="">
+<footer class="rod"><p class="assin">Dev by SitePronto</p></footer>
+<script>
+var idx=document.getElementById('idx'),k=0,pv=document.getElementById('previa');
+['Lanchonete','Barbearia','Escritório'].forEach(function(g){var ms=MODELOS.filter(function(m){return m.grupo===g}),h='<section class="grupo"><h2 class="frase">'+g+' <small>'+ms.length+' modelos</small></h2>';
+  ms.forEach(function(m){k++;h+='<a class="linha" href="../../previas/v0.2/'+m.arq+'.html" data-img="'+m.img+'"><span class="n">'+String(k).padStart(2,'0')+'</span><b>'+m.nome+'</b><span class="e">'+m.estilo+'</span><span class="ir">Abrir →</span><img class="mini" src="../img/'+m.img+'-d.webp" alt="" loading="lazy"></a>'});
+  idx.insertAdjacentHTML('beforeend',h+'</section>')});
+document.querySelectorAll('.linha').forEach(function(a){a.onmouseenter=function(){pv.src='../img/'+a.dataset.img+'-d.webp';pv.classList.add('on')};a.onmouseleave=function(){pv.classList.remove('on')};
+  a.onmousemove=function(e){pv.style.left=Math.min(e.clientX+24,innerWidth-440)+'px';pv.style.top=Math.min(e.clientY-120,innerHeight-300)+'px'}});
+</script>
+</body>
+</html>

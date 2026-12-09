@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1920">
+<title>Stories: enquete ou caixa de pergunta</title>
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+// Depois de subir a imagem, coloque a figurinha (enquete ou caixa de pergunta) sobre o bloco escuro.
+// Outras perguntas que cabem em duas linhas: "Seu cardápio está no celular?", "Cliente marca horário por onde?"
+window.POST = {
+  pergunta: "Seu negócio tem site próprio?",
+  apoio: "Responda aqui embaixo. Leva um toque.",
+  arroba: "@sitepronto.ofc"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="post.css">
+<style>
+/* áreas seguras: 260 px no topo e 380 px embaixo ficam sob a interface do Instagram (confira com ?guia=1) */
+.topo{position:absolute;left:72px;right:72px;top:300px}
+.titulo{font-size:128px}
+.apoio{margin-top:36px;color:var(--cinza)}
+/* lugar da figurinha: a enquete branca do Instagram aparece bem sobre a tinta */
+.figurinha{position:absolute;left:72px;right:72px;top:700px;height:580px;background:var(--tinta)}
+.figurinha::after{content:"";position:absolute;right:0;bottom:0;width:48px;height:48px;background:var(--amarelo)}
+.assina{position:absolute;left:72px;top:1340px}
+</style>
+</head>
+<body class="story">
+<main id="arte" class="papel">
+  <div class="topo">
+    <h1 class="titulo" data-campo="pergunta"></h1>
+    <p class="texto apoio" data-campo="apoio"></p>
+  </div>
+  <div class="figurinha" aria-hidden="true"></div>
+  <div class="assina"><img src="../simbolo.svg" alt=""><span data-campo="arroba"></span></div>
+</main>
+<script src="post.js"></script>
+</body>
+</html>

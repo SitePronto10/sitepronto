@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, serviços, equipe e fotos.
+     Preços em número (40 = R$ 40,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Barbearia Parede Verde",
+    apelido: "Parede Verde",            // nome curto: título grande (dividido ao meio pela foto), marca do rodapé
+    tipo: "barbearia",
+    schema: "HairSalon",                // tipo do Google: HairSalon, BeautySalon, LegalService...
+    resumo: "Barbearia na Rua Tamandaré, 418, Vila Cascalho. Corte R$ 40, barba R$ 30. Agende pelo WhatsApp.",
+    endereco: "Rua Tamandaré, 418",
+    bairro: "Vila Cascalho",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000041",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0041",        // como aparece na tela
+    email: "",
+    instagram: "@paredeverde",          // deixe "" para esconder os links do Instagram
+    linkInstagram: "#",
+    linkMapa: "https://www.google.com/maps/search/?api=1&query=Rua+Tamandar%C3%A9+418",
+    pagamento: "Pix, débito, crédito e dinheiro"   // sem ponto final
+  },
+  meta: { titulo: "Parede Verde · barbearia na Vila Cascalho (prévia direto 1)" },
+  regras: { precos: true },             // false: nenhum preço aparece (ex.: advocacia)
+  tema: {
+    // nomes iguais às variáveis CSS da página (--bg, --parede...)
+    cores: {
+      bg: "#ddd6c6", surface: "#d2cab8", ink: "#2a2a26", muted: "#59574e",
+      parede: "#3f5a2a", "parede-2": "#4f6238", tinta: "#ddd6c6"   // parede = fundo verde da primeira tela e do rodapé; tinta = letra sobre ele
+    },
+    fontes: { titulo: "Barlow Condensed:700", texto: "Barlow:400;500" },   // Google Fonts: "Nome:pesos"
+    reserva: { titulo: '"Arial Narrow", sans-serif' }                     // fonte de reserva enquanto carrega
+  },
+  horarios: {
+    principal: { rotulo: "Atendimento", dias: { 1: [[9, 19]], 2: [[9, 19]], 3: [[9, 19]], 4: [[9, 19]], 5: [[9, 19]], 6: [[8, 17]] } }
+    // secundario: { rotulo: "Entrega", dias: {...}, obs: "..." }   opcional, aparece embaixo do principal
+  },
+  // textos de interface (opcionais): acao (botão), catalogo (menu e link do rodapé), equipe (menu e título), ondeQuando, pagamento...
+  rotulos: {},
+  wa: {
+    principal: "Olá, quero agendar um horário na Parede Verde. Qual horário tem livre?",
+    // quando o cliente marca itens na tabela. {servicos}, {tempo} e {valor} são preenchidos sozinhos.
+    // Sem as chaves, a lista vai depois do texto: "Olá...: corte e barba (1 h 10 min, R$ 70)"
+    montar: "Olá, quero agendar {servicos} na Parede Verde ({tempo}, {valor}). Qual horário tem livre?"
+  },
+  // parte interativa: "montar" = a tabela da parede desta página; "agendar" e "checklist" usam a versão genérica
+  viva: { tipo: "montar" },
+  // Tabela da parede: todos os itens do catálogo, em ordem. duracao em minutos.
+  // Um item chamado "X e Y" (ex.: "Corte e barba") desmarca "X" e "Y" sozinho, e vice-versa.
+  catalogo: [
+    { categoria: "Serviços", itens: [
+      { nome: "Corte", desc: "", preco: 40, duracao: 40 },
+      { nome: "Barba", desc: "", preco: 30, duracao: 30 },
+      { nome: "Corte e barba", desc: "", preco: 65, duracao: 70 },
+      { nome: "Pezinho", desc: "", preco: 15, duracao: 15 },
+      { nome: "Infantil", desc: "", preco: 35, duracao: 30 },
+      { nome: "Sobrancelha", desc: "", preco: 12, duracao: 10 }
+    ]}
+  ],
+  // dias em que cada um atende (0 = domingo); "artigo": "o" ou "a"; "registro" (CRC, OAB...) aparece junto
+  equipe: [
+    { nome: "Valdir", papel: "barbeiro", artigo: "o", dias: [2, 3, 4, 5, 6], desc: "Barba na navalha e corte social." },
+    { nome: "Rogério", papel: "barbeiro", artigo: "o", dias: [1, 2, 3, 4, 5], desc: "Degradê, risco e pezinho." },
+    { nome: "Kauã", papel: "barbeiro", artigo: "o", dias: [3, 4, 5, 6], desc: "Corte infantil e sobrancelha." }
+  ],
+  // clube ou assinatura: uma linha depois da tabela (textos.planos troca a frase inteira)
+  planos: {
+    titulo: "Clube do mês",
+    texto: "",
+    itens: [{ nome: "Clube do mês", preco: 140, desc: "Quatro cortes, sempre com o mesmo barbeiro" }]
+  },
+  links: [],                            // outros canais: [{ rotulo: "Booksy", url: "..." }]
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // capa = janelinha dentro do nome; detalhe = ao lado da história; galeria = faixa de fotos (até 2)
+  fotos: {
+    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Um_dia_em_uma_barbearia_de_outros_dias_%2813884074398%29.jpg/960px-Um_dia_em_uma_barbearia_de_outros_dias_%2813884074398%29.jpg", alt: "", credito: "“Um dia em uma barbearia de outros dias” (duas fotos), Cícero R. C. Omena, CC BY 2.0" },
+    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Conjunto_de_itens_barbearia.jpg/960px-Conjunto_de_itens_barbearia.jpg", alt: "Tesoura, navalha e pincel de barbeiro sobre fundo branco (foto de arquivo)", credito: "“Conjunto de itens barbearia”, NatPhotograph, CC BY-SA 4.0" },
+    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Um_dia_em_uma_barbearia_de_outros_dias_%2814067472581%29.jpg/1920px-Um_dia_em_uma_barbearia_de_outros_dias_%2814067472581%29.jpg", alt: "Barbeiro de costas cortando o cabelo de um cliente em barbearia de azulejo branco" },   // crédito já está na foto "capa"
+    extra1: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Conjunto_de_itens_barbearia_estojo.jpg/960px-Conjunto_de_itens_barbearia_estojo.jpg", alt: "Estojo antigo de barbeiro com tesoura e máquina manual", credito: "“Conjunto de itens barbearia estojo”, NatPhotograph, CC BY-SA 4.0" },
+    extra2: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Barbearia.JPG/960px-Barbearia.JPG", alt: "Porta estreita de barbearia em parede caiada (foto de arquivo)", legenda: "Foto de arquivo de Andrevruas", credito: "“Barbearia”, Andrevruas, CC BY 3.0" }
+  },
+  galeria: ["ambiente", "extra1"],
+  // Frases próprias desta página (todas opcionais; sem elas a página usa o resumo, o nome e os rótulos)
+  textos: {
+    apoio: "Barbearia na Vila Cascalho. Os preços são os da parede: toque no que você quer e mande pelo WhatsApp.",   // sem ele: negocio.resumo
+    referencia: "em frente à padaria",  // vem depois do endereço
+    tabelaNota: "Preços em reais. Infantil até 10 anos.",   // embaixo da tabela, antes da linha do clube
+    planos: "Clube do mês: quatro cortes por R$ 140, sempre com o mesmo barbeiro.",   // sem ele: montada a partir de planos
+    fatos: ["Três cadeiras", "Sem hora marcada até as 11h", "Pix, débito e crédito"],   // coluna curta ao lado da equipe
+    equipeTitulo: "Quem corta",         // sem ele: rotulos.equipe ou "Equipe"
+    historia: "O Valdir pintou a tabela em 2004. Quando um preço muda, ele sobe na escada e repinta o número.",
+    historia2: "Ele ainda fica na primeira cadeira, com a navalha. Ao lado cortam o Rogério e o Kauã, cada um com a sua agenda.",
+    galeriaLegenda: "Fotos de arquivo: “Um dia em uma barbearia de outros dias”, de Cícero R. C. Omena, e estojo de barbeiro, de NatPhotograph",
+    chegada: "Até as 11h é por ordem de chegada; depois, só agendado.",
+    chamada: "Escolha na parede e mande"   // título do rodapé; sem ele: negocio.nome
+  },
+  // Recursos próprios desta página (todos opcionais)
+  extra: {
+    fotoOnde: "extra2",                 // foto ao lado do endereço (nome de uma entrada de fotos)
+    mensagem: { "Infantil": "corte infantil" },   // como um item aparece no resumo e na mensagem (sem: nome em minúsculas)
+    ate: { "Rogério": 19 }              // quem sai mais cedo, em horas
+  },
+  aviso: "Exemplo fictício: barbearia, endereço, telefone e preços são de exemplo. Nenhuma foto é da barbearia: são fotos de arquivo via Wikimedia Commons, em preto e branco nesta página."
+};
+</script>
+<script src="../exemplo.js"></script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#ddd6c6;--surface:#d2cab8;--ink:#2a2a26;--muted:#59574e;
+  --parede:#3f5a2a;--parede-2:#4f6238;--tinta:#ddd6c6;
+  --s-name:clamp(2.6rem,11.2vw,10rem);
+  --s-head:clamp(1.9rem,1.1rem + 3.1vw,3.6rem);
+  --s-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --s-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --s-small:1rem;
+  --m:clamp(16px,2.4vw,32px);
+  --cond:var(--fonte-titulo,"Barlow Condensed","Arial Narrow",sans-serif);--text:var(--fonte-texto,"Barlow",system-ui,sans-serif);
+  --viva-acento:var(--tinta);--viva-sobre-acento:var(--parede);--viva-raio:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.5 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;text-wrap:balance}
+.preco{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--ink);color:var(--bg);font:700 var(--s-lead)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:active{transform:scale(.97)}
+.btn.claro{background:var(--tinta);color:var(--ink)}
+.btn.claro:hover{background:#ebe5d8}
+.btn:not(.claro):hover{background:#3d3d37}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+
+/* primeira tela: a parede pintada */
+.parede{background:var(--parede);color:var(--tinta);min-height:100svh;padding:0 var(--m) 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:start}
+.topo{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-size:var(--s-small)}
+.topo .status{font-weight:500}
+.topo nav{display:flex;gap:24px}
+.topo nav a{text-decoration:none;padding:12px 0}
+.topo nav a:hover{text-decoration:underline}
+h1{grid-column:1/-1;font-size:var(--s-name);display:flex;align-items:baseline;gap:.22em;white-space:nowrap;margin-top:clamp(8px,3vh,40px)}
+h1 .janela{display:inline-block;width:1.5em;height:.72em;overflow:hidden;align-self:baseline;transform:translateY(-.02em)}
+h1 .janela img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.info{grid-column:1/6;margin-top:clamp(24px,4vh,48px);display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.info .apoio{font-size:var(--s-lead);line-height:1.3;max-width:26ch}
+.info .onde{font-size:var(--s-body)}
+.info .onde strong{font-weight:500}
+.resumo{font-size:var(--s-body)}
+.resumo b{font-weight:500}
+.tabela{grid-column:6/13;margin-top:clamp(24px,4vh,48px);list-style:none}
+.tabela li{position:relative}
+.tabela input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.tabela label{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:16px;min-height:56px;padding:6px 12px;margin:0 -12px;font-family:var(--cond);font-weight:700;font-size:var(--s-head);line-height:1;text-transform:uppercase;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.tabela label:hover{background:var(--parede-2)}
+.tabela .t{font:500 var(--s-small)/1 var(--text);text-transform:none;white-space:nowrap}
+.tabela input:checked+label{background:var(--tinta);color:var(--parede)}
+.tabela input:focus-visible+label{outline:3px solid var(--tinta);outline-offset:2px}
+.clube{grid-column:6/13;margin-top:16px;font-size:var(--s-body);max-width:60ch}
+.escolha{grid-column:6/13;margin-top:clamp(24px,4vh,48px)}
+.escolha .tabela{margin-top:0}
+/* parte interativa genérica (viva.js) dentro da parede */
+.escolha .viva{max-width:none;gap:24px}
+.escolha .viva h3{font:700 var(--s-head)/.95 var(--cond);text-transform:uppercase}
+.escolha .viva legend{font:700 var(--s-lead)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.escolha .viva .chip{background:var(--parede-2)}
+.escolha .viva .chip:hover{background:color-mix(in srgb,var(--parede-2) 80%,var(--tinta))}
+.escolha .viva .chip:has(input:checked){background:var(--tinta);color:var(--parede)}
+.escolha .viva .conta{background:var(--parede-2)}
+.escolha .viva .conta strong{font:700 var(--s-head)/1 var(--cond)}
+.escolha .viva-btn{min-height:56px;font:700 var(--s-lead)/1 var(--cond);text-transform:uppercase}
+.equipe.sem-fatos .texto{grid-column:1/-1}
+.faixa .fotos.uma{grid-template-columns:minmax(0,1fr)}
+
+/* barra fixa do celular */
+.barra{display:none}
+
+/* quem corta */
+.equipe{padding:clamp(96px,12vw,180px) var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.equipe .fatos{grid-column:1/3;list-style:none;font-size:var(--s-small);display:grid;gap:12px;align-content:start;padding-top:8px}
+.equipe .texto{grid-column:3/13}
+.equipe h2{font-size:var(--s-head);margin-bottom:28px}
+.equipe .grande{font-size:var(--s-lead);line-height:1.3;max-width:34ch;min-height:4em}
+.equipe .corpo{margin-top:16px;max-width:60ch}
+.equipe .grande img{float:left;width:4em;height:4em;object-fit:cover;margin:.2em .5em 0 0;filter:grayscale(1) contrast(1.1)}
+.barbeiros{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;clear:both}
+.barbeiros h3{font-size:var(--s-head)}
+.barbeiros p{margin-top:8px}
+
+/* faixa de foto */
+.faixa{margin:0}
+.faixa .fotos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:8px}
+.faixa img{width:100%;height:100%;aspect-ratio:16/8;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.faixa img+img{aspect-ratio:auto}
+.faixa figcaption{padding:12px var(--m) 0;font-size:var(--s-small)}
+
+/* onde */
+.onde-sec{padding:clamp(96px,12vw,180px) var(--m) clamp(96px,10vw,140px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;align-items:start}
+.onde-sec h2{grid-column:1/-1;font-size:var(--s-head)}
+.onde-sec .frase{grid-column:1/6;font-size:clamp(1.375rem,1.1rem + 1vw,2.125rem);line-height:1.2}
+.onde-sec figure{grid-column:7/9;margin:0}
+.onde-sec figure img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.onde-sec figcaption{font-size:var(--s-small);margin-top:8px}
+.onde-sec .dados{grid-column:9/13;display:grid;gap:24px}
+.onde-sec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px}
+.onde-sec dt{font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.links a{display:inline-flex;align-items:center;min-height:48px;font-weight:500;text-underline-offset:4px}
+
+/* rodapé */
+footer{background:var(--parede);color:var(--tinta);overflow:hidden;padding:clamp(80px,10vw,140px) var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+footer h2{grid-column:1/8;font-size:var(--s-head)}
+footer .btn{margin-top:28px}
+footer .conv{grid-column:1/8}
+footer .contato{grid-column:10/13;display:grid;gap:8px;align-content:start;font-size:var(--s-body)}
+footer .contato a{text-decoration:none;min-height:32px}
+footer .contato a:hover{text-decoration:underline}
+.creditos{grid-column:1/-1;margin-top:72px;font-size:var(--s-small)}
+.creditos summary{cursor:pointer;padding:12px 0;min-height:48px}
+.creditos p{max-width:68ch;margin-top:4px}
+.marca{grid-column:1/-1;font:700 clamp(4rem,21vw,19rem)/.8 var(--cond);text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;margin-top:24px;transform:translateY(22%)}
+
+@media (max-width:900px){
+  .info{grid-column:1/-1}
+  .tabela,.clube,.escolha{grid-column:1/-1}
+  .equipe .fatos{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));order:2;margin-top:40px}
+  .equipe .texto{grid-column:1/-1}
+  .barbeiros{grid-template-columns:minmax(0,1fr)}
+  .onde-sec .frase{grid-column:1/-1}
+  .onde-sec figure{grid-column:1/6}
+  .onde-sec .dados{grid-column:6/13}
+  footer h2,footer .conv,footer .contato{grid-column:1/-1}
+  footer .contato{margin-top:40px}
+}
+@media (max-width:640px){
+  .topo nav{display:none}
+  .parede{padding-bottom:96px}
+  h1{margin-top:4px}
+  .info{margin-top:16px;gap:12px}
+  .info .apoio{font-size:var(--s-body);max-width:none}
+  .info .btn,.info .resumo{display:none}
+  .escolha{margin-top:16px}
+  .tabela label{min-height:50px;padding:6px 10px;margin:0 -10px;gap:12px}
+  .faixa .fotos{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .faixa img{aspect-ratio:4/3}
+  .onde-sec figure{grid-column:1/-1;max-width:220px}
+  .onde-sec .dados{grid-column:1/-1}
+  .barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center}
+  .barra .resumo{flex:1;min-width:0;font-size:var(--s-small);line-height:1.25}
+  .barra{transition:transform .2s ease-out}
+  .barra.some{transform:translateY(110%)}
+  .barra .btn{background:var(--tinta);color:var(--ink);min-height:56px;padding:0 18px;font-size:1.25rem;flex:none}
+  .sem-tabela .barra{display:none}
+  .sem-tabela .parede{padding-bottom:40px}
+  .sem-tabela .info .btn{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="parede" aria-labelledby="nome">
+  <header class="topo">
+    <span class="status" id="status" data-status="horarios.principal"></span>
+    <nav aria-label="Seções"><a href="#tabela" data-menu="tabela" data-rotulo="catalogo">Preços</a><a href="#equipe" data-menu="equipe" data-rotulo="equipe">Equipe</a><a href="#onde" data-rotulo="ondeMenu">Onde</a></nav>
+  </header>
+  <h1 id="nome"><span></span><span class="janela" data-se="fotos.capa"><img data-foto="capa" width="960" height="643"></span><span></span></h1>
+  <div class="info">
+    <p class="apoio" id="apoio"></p>
+    <p class="onde"><strong data-texto="negocio.endereco"></strong><span data-se="textos.referencia">, <span data-texto="textos.referencia"></span></span></p>
+    <p class="resumo" aria-live="polite"><b data-resumo></b></p>
+    <a class="btn claro" data-zap data-wa="wa.principal" data-rotulo="acao">Agendar no WhatsApp</a>
+  </div>
+  <div class="escolha" id="tabela" data-viva-secao>
+    <ul class="tabela" data-viva-nativo="montar" aria-label="Tabela de preços. Toque para escolher"></ul>
+    <div data-viva></div>
+  </div>
+  <p class="clube" id="clube"><span data-texto="textos.tabelaNota" data-com-preco></span><span id="planos" data-com-preco></span></p>
+</section>
+
+<section class="equipe" id="equipe" aria-labelledby="t-eq">
+  <ul class="fatos" data-lista="textos.fatos">
+    <template><li data-texto="."></li></template>
+  </ul>
+  <div class="texto" data-sobe>
+    <h2 id="t-eq"></h2>
+    <p class="grande" data-se="textos.historia"><img data-foto="detalhe" width="960" height="1440" loading="lazy"><span data-texto="textos.historia"></span></p>
+    <p class="corpo" data-se="textos.historia2" data-texto="textos.historia2"></p>
+    <ul class="barbeiros" id="barbeiros"></ul>
+  </div>
+</section>
+
+<figure class="faixa" id="faixa">
+  <div class="fotos"></div>
+  <figcaption data-se="textos.galeriaLegenda" data-texto="textos.galeriaLegenda"></figcaption>
+</figure>
+
+<section class="onde-sec" id="onde" aria-labelledby="t-onde">
+  <h2 id="t-onde" data-rotulo="ondeQuando">Onde e quando</h2>
+  <p class="frase" data-sobe><span><span data-texto="negocio.endereco"></span><span data-se="negocio.bairro">, <span data-texto="negocio.bairro"></span></span><span data-se="textos.referencia">, <span data-texto="textos.referencia"></span></span>.</span><span data-se="textos.chegada"> <span data-texto="textos.chegada"></span></span></p>
+  <figure id="foto-onde" hidden>
+    <img width="960" height="1280" loading="lazy">
+    <figcaption></figcaption>
+  </figure>
+  <div class="dados">
+    <dl id="horas">
+      <dt data-se="negocio.pagamento" data-com-preco data-rotulo="pagamento">Pagamento</dt><dd data-se="negocio.pagamento" data-com-preco data-texto="negocio.pagamento"></dd>
+    </dl>
+    <div class="links" id="links">
+      <a data-attr="href:negocio.linkMapa" data-se="negocio.linkMapa" data-rotulo="comoChegar">Como chegar</a>
+      <a data-tel data-rotulo="ligar">Ligar</a>
+      <a data-se="negocio.instagram" data-attr="href:negocio.linkInstagram">Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="conv">
+    <h2 id="chamada"></h2>
+    <a class="btn claro" data-zap data-wa="wa.principal" data-rotulo="acao">Agendar no WhatsApp</a>
+  </div>
+  <div class="contato">
+    <a data-tel data-texto="negocio.telefone"></a>
+    <a data-se="negocio.email" data-attr="href:negocio.email" data-texto="negocio.email" id="email"></a>
+    <a data-attr="href:negocio.linkMapa" data-texto="negocio.endereco"></a>
+    <a href="#tabela" data-menu="tabela" data-rotulo="catalogo">Tabela de preços</a>
+    <a data-se="negocio.instagram" data-attr="href:negocio.linkInstagram">Instagram</a>
+    <span data-se="negocio.registro" data-texto="negocio.registro"></span>
+  </div>
+  <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  <p class="marca" aria-hidden="true" data-texto="negocio.apelido"></p>
+</footer>
+
+<div class="barra">
+  <p class="resumo" aria-live="polite"><b data-resumo></b></p>
+  <a class="btn" data-zap data-wa="wa.principal" data-rotulo="acao">Agendar no WhatsApp</a>
+</div>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script src="../viva.js"></script>
+<script>
+// Tabela que se escolhe tocando, equipe e horários: tudo lido de SITE (esquema universal).
+(function(){
+  var S=SITE,N=S.negocio||{},T=S.textos||{},X=S.extra||{},F=S.fotos||{},W=S.wa||{},brl=MOTOR.brl,R=MOTOR.rotulo,semP=MOTOR.semPreco;
+  var V=window.VIVA||{tipo:'montar',nativo:true};
+  var AB=['dom','seg','ter','qua','qui','sex','sáb'],DIA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],ORD=[1,2,3,4,5,6,0];
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function hora(x){var h=Math.floor(x+1e-9),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'')}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
+  function tempo(t){var h=Math.floor(t/60),m=t%60;return h?h+' h'+(m?' '+m+' min':''):m+' min'}  // espaço fixo: número e unidade não se separam
+  function some(e){if(e)e.hidden=true}
+  // [2,3,4,5,6] -> "ter a sáb"
+  function diasTxt(d){var r=[];ORD.forEach(function(x,i){if(d.indexOf(x)<0)return;var g=r[r.length-1];if(g&&g.f===i-1)g.f=i;else r.push({i:i,f:i})});
+    return lista(r.map(function(g){return AB[ORD[g.i]]+(g.f>g.i?(g.f-g.i===1?' e ':' a ')+AB[ORD[g.f]]:'')}))}
+  // horários agrupados a partir do primeiro dia aberto: [["Seg a sex","9h–19h"],["Domingo","Fechado"]]
+  function grupos(dias){var o=ORD.slice(),k=o.findIndex(function(d){return dias[d]&&dias[d].length});if(k>0)o=o.slice(k).concat(o.slice(0,k));
+    var g=[];o.forEach(function(d){var t=(dias[d]||[]).map(function(f){return hora(f[0])+'–'+hora(f[1])}).join(' e ')||'Fechado',u=g[g.length-1];if(u&&u.t===t){u.f=d;u.n++}else g.push({i:d,f:d,t:t,n:1})});
+    return g.map(function(x){return [x.n===1?cap(DIA[x.i]):cap(AB[x.i])+(x.n===2?' e ':' a ')+AB[x.f],x.t]})}
+
+  // textos com reserva
+  document.getElementById('apoio').textContent=T.apoio||N.resumo||'';
+  document.getElementById('t-eq').textContent=T.equipeTitulo||R('equipe','Equipe');
+  document.getElementById('chamada').textContent=T.chamada||N.nome||'';
+  var em=document.getElementById('email');if(N.email)em.href='mailto:'+N.email;
+
+  // nome grande dividido ao meio pela janelinha de foto
+  var h1=document.getElementById('nome'),pal=(N.apelido||N.nome||'').split(' '),k=Math.max(1,Math.floor(pal.length/2));
+  h1.children[0].textContent=pal.slice(0,k).join(' ');h1.children[2].textContent=pal.slice(k).join(' ');
+  if(!h1.children[2].textContent)h1.children[2].hidden=true;
+
+  // linha do clube/planos depois da tabela
+  // (sem textos.planos: pacotes e planos viram uma frase cada, a partir dos campos universais)
+  function frase(G,tit){if(!G||!G.itens||!G.itens.length)return '';return (tit?tit+': ':'')+G.itens.map(function(p){return [p.nome,brl(p.preco,true),p.desc&&p.desc.charAt(0).toLowerCase()+p.desc.slice(1)].filter(Boolean).join(', ')}).join('; ')+'.'+(G.texto?' '+G.texto:'')}
+  var PL=S.planos||{},PK=S.pacotes||{};
+  var pl=T.planos||[frase(PK,PK.titulo||R('pacotes','')),frase(PL,PL.titulo||R('planos',''))].filter(Boolean).join(' ');
+  var spP=document.getElementById('planos');spP.textContent=pl?(T.tabelaNota?' ':'')+pl:'';
+  if(semP||(!T.tabelaNota&&!pl))some(document.getElementById('clube'));
+
+  // tabela da parede: todos os itens do catálogo (parte interativa própria, tipo "montar")
+  var sv=[];(S.catalogo||[]).forEach(function(c){(c.itens||[]).forEach(function(i){sv.push(i)})});
+  var ul=document.querySelector('.tabela'),MSG=X.mensagem||{};
+  ul.setAttribute('aria-label',R('catalogo','Tabela de preços')+'. Toque para escolher');
+  var temDur=sv.some(function(s){return s.duracao});
+  sv.forEach(function(s,i){
+    var li=el('li'),c=el('input'),l=el('label');
+    c.type='checkbox';c.id='s'+i;c.dataset.i=i;if(i===0)c.checked=true;l.htmlFor='s'+i;
+    l.appendChild(el('span','',s.nome));l.appendChild(el('span','t',s.duracao?s.duracao+' min':''));l.appendChild(el('span','preco',semP||s.preco==null?'':brl(s.preco,true).replace('R$ ','')));
+    li.appendChild(c);li.appendChild(l);ul.appendChild(li);
+  });
+  var caixas=[].slice.call(ul.querySelectorAll('input'));
+  // um item "X e Y" junta X e Y: marcar um desmarca o outro
+  var nomes=sv.map(function(s){return s.nome.toLowerCase().trim()});
+  var partes=sv.map(function(s){var p=s.nome.toLowerCase().split(/\s*,\s*|\s+e\s+/);if(p.length<2)return [];var ix=p.map(function(x){return nomes.indexOf(x.trim())});return ix.indexOf(-1)>=0?[]:ix});
+  function zap(msg){document.querySelectorAll('[data-zap]').forEach(function(a){a.href=MOTOR.wa(msg)})}
+  function conta(){
+    var n=[],v=0,t=0;
+    caixas.forEach(function(c){if(c.checked){var s=sv[c.dataset.i];n.push(MSG[s.nome]||s.nome.toLowerCase());v+=s.preco||0;t+=s.duracao||0}});
+    var q=[t?tempo(t):'',!semP&&v?brl(v,true).replace(' ',' '):''].filter(Boolean).join(', ');
+    var txt=n.length?cap(lista(n))+(q?': '+q:''):'Toque na tabela para escolher';
+    document.querySelectorAll('[data-resumo]').forEach(function(e){e.textContent=txt});
+    var base=W.montar||W.principal||'',msg;
+    if(!n.length)msg=W.principal||base;
+    else if(/\{servicos\}/.test(base))msg=base.replace('{servicos}',lista(n)).replace('{tempo}',tempo(t).replace(/ /g,' ')).replace('{valor}',brl(v,true));
+    else msg=base+': '+lista(n)+(q?' ('+q.replace(/ /g,' ')+')':'');
+    zap(msg);
+  }
+  if(V.nativo&&sv.length){
+    caixas.forEach(function(c){c.addEventListener('change',function(){
+      var i=+c.dataset.i;
+      if(c.checked){partes[i].forEach(function(j){caixas[j].checked=false});partes.forEach(function(p,j){if(p.indexOf(i)>=0)caixas[j].checked=false})}
+      conta();
+    })});
+    conta();
+  }else{
+    // sem a tabela: o resumo e a barra do celular somem (o botão do topo volta) e os botões mandam a mensagem principal
+    document.body.classList.add('sem-tabela');
+    document.querySelectorAll('.resumo').forEach(some);
+    if(V.nativo){some(ul);some(document.getElementById('tabela'))}
+  }
+  var secao=document.getElementById('tabela');
+  if(secao.hidden||(V.nativo&&!sv.length))document.querySelectorAll('[data-menu="tabela"]').forEach(some);
+
+  // equipe: especialidade (ou papel), registro e dias
+  var eq=document.getElementById('barbeiros'),ATE=X.ate||{},pessoas=(S.equipe||[]).filter(function(p){return p&&p.nome});
+  pessoas.forEach(function(p){
+    var li=el('li');li.appendChild(el('h3','',p.nome));
+    var d=p.desc||(p.papel?cap(p.papel)+'.':'');
+    li.appendChild(el('p','',[d,p.registro?p.registro+'.':'',p.dias&&p.dias.length?cap(diasTxt(p.dias))+(ATE[p.nome]?', até '+hora(ATE[p.nome]):'')+'.':''].filter(Boolean).join(' ')));
+    eq.appendChild(li);
+  });
+  if(!pessoas.length)some(eq);
+  var secEq=document.getElementById('equipe');
+  if(!(T.fatos&&T.fatos.length)){secEq.classList.add('sem-fatos');some(secEq.querySelector('.fatos'))}
+  if(!pessoas.length&&!T.historia&&!T.historia2){some(secEq);document.querySelectorAll('[data-menu="equipe"]').forEach(some)}
+
+  // faixa de fotos: galeria sem as fotos que já aparecem em outro lugar, até 2
+  var usadas=['capa',X.fotoOnde];if(T.historia)usadas.push('detalhe');
+  var fx=(S.galeria||[]).filter(function(g){return F[g]&&F[g].src&&usadas.indexOf(g)<0}).slice(0,2);
+  var caixaF=document.querySelector('#faixa .fotos');
+  fx.forEach(function(g){var im=el('img');im.width=1920;im.height=1285;im.loading='lazy';im.src=F[g].src;im.alt=F[g].alt||'';caixaF.appendChild(im)});
+  if(fx.length===1)caixaF.classList.add('uma');
+  if(!fx.length)some(document.getElementById('faixa'));
+
+  // foto ao lado do endereço: extra.fotoOnde ou a próxima foto da galeria que ainda não apareceu
+  var resto=(S.galeria||[]).filter(function(g){return F[g]&&F[g].src&&usadas.indexOf(g)<0&&fx.indexOf(g)<0});
+  var fo=F[X.fotoOnde||resto[0]];
+  if(fo&&fo.src){var fig=document.getElementById('foto-onde'),im2=fig.querySelector('img');im2.src=fo.src;im2.alt=fo.alt||'';
+    var cap2=fig.querySelector('figcaption');if(fo.legenda)cap2.textContent=fo.legenda;else some(cap2);fig.hidden=false}
+
+  // horários (principal e, se houver, o secundário)
+  var dl=document.getElementById('horas'),pg=dl.firstElementChild,H=S.horarios||{};
+  function linhas(h){grupos((h&&(h.dias||h))||{}).forEach(function(g){dl.insertBefore(el('dt','',g[0]),pg);dl.insertBefore(el('dd','',g[1]),pg)})}
+  linhas(H.principal);
+  if(H.secundario&&H.secundario.dias){var t2=el('dt','',H.secundario.rotulo||'');t2.style.cssText='grid-column:1/-1;margin-top:12px';dl.insertBefore(t2,pg);linhas(H.secundario);
+    if(H.secundario.obs){var o=el('dd','',H.secundario.obs);o.style.gridColumn='1/-1';dl.insertBefore(o,pg)}}
+
+  // outros canais (iFood, Booksy...)
+  var lk=document.getElementById('links');
+  (S.links||[]).forEach(function(l){if(!l||!l.url)return;var a=el('a','',l.rotulo||l.url);a.href=l.url;lk.appendChild(a)});
+
+  // nome longo: diminui a letra só quando passa mais de 15% da largura (o corte leve do original fica)
+  function cabe(els,tol){function f(){els.forEach(function(e){e.style.fontSize='';var sw=e.scrollWidth,cw=e.clientWidth;if(cw&&sw>cw*(1+tol))e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*cw/sw)+'px'})}
+    f();if(document.fonts)document.fonts.ready.then(f);addEventListener('resize',f)}
+  cabe([h1,document.querySelector('.marca')],.15);
+
+  var barra=document.querySelector(".barra");
+  if("IntersectionObserver" in window){new IntersectionObserver(function(e){barra.classList.toggle("some",e[0].isIntersecting)}).observe(document.querySelector("footer"))}
+})();
+</script>
+</body>
+</html>

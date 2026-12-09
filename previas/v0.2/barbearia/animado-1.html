@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia</title>
+<meta name="description" content="">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, serviços, equipe e fotos.
+     Preços em número (45 = R$ 45,00). Duração em minutos. Horários em
+     horas decimais (19.5 = 19h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Fio Reto Barbearia",
+    apelido: "Fio Reto",                // nome curto: aparece no topo da página
+    tipo: "barbearia",
+    schema: "HairSalon",                // tipo do Google: HairSalon, BeautySalon...
+    resumo: "Barbearia de bairro na Vila Serena. Hora marcada, tesoura, máquina e a nuca acabada na navalha.",
+    endereco: "Rua Laranjeiras do Norte, 88",
+    bairro: "Vila Serena",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000041",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0041",        // como aparece na tela
+    instagram: "@fioreto.barbearia",
+    linkInstagram: "#",
+    linkMapa: "https://www.google.com/maps/search/?api=1&query=Rua%20Laranjeiras%20do%20Norte%2088",
+    pagamento: "Pix, débito e crédito"
+  },
+  meta: { titulo: "Fio Reto · barbearia na Vila Serena (prévia animado 1)" },
+  tema: {
+    cores: {
+      bg: "#e7e8e3", surface: "#dcded8", ink: "#121313", muted: "#4a4d4b",
+      accent: "#1e6a4e", "accent-hover": "#175a41", "accent-ink": "#ffffff",
+      preto: "#121313", "preto-ink": "#e7e8e3", aco: "#9ea6a3", "aco-ink": "#121313"
+    },
+    fontes: { texto: "Schibsted Grotesk:400;600;800" }
+  },
+  horarios: {
+    principal: { rotulo: "Barbearia", dias: { 2: [[9, 20]], 3: [[9, 20]], 4: [[9, 20]], 5: [[9, 20]], 6: [[8, 17]] } }
+  },
+  wa: {
+    agendar: "Olá, quero agendar um corte na Fio Reto. Qual horário tem livre?",
+    clube: "Olá, quero entrar no Clube do mês da Fio Reto.",
+    // mensagem do "Escolha a nuca": {servico} e {profissional} são preenchidos pela página
+    nuca: "Olá, quero agendar {servico} com {profissional}. Qual horário tem livre?"
+  },
+  textos: {
+    // título grande do topo, uma linha por item. {0} = preço do serviço 0, {1} = do serviço 1...
+    titulo: ["Corte {0}", "barba {1}"],
+    blocoFoto: "de cadeira por corte, com lavagem",   // ao lado da duração do serviço 0, sobre a foto do topo
+    avulso: "Paga no dia, no Pix ou no cartão. O tempo de cada serviço já fica reservado na agenda.",
+    nucaTitulo: "Escolha a nuca",
+    nucaTexto: "O nome da casa vem do acabamento: a nuca sai reta, sem fio sobrando. Se preferir outro, escolha aqui e a mensagem já vai pronta.",
+    nucaEquipe: "Barbeiro e barba",                   // título da coluna com a equipe e o adicional
+    casaTitulo: "Três cadeiras, três agendas",
+    casaTexto: "O Edson abriu a casa em 2011 com uma regra: quem marca às 15h senta às 15h. Cada barbeiro tem a sua cadeira e a sua agenda, e ninguém atende dois ao mesmo tempo.",
+    contatoFrase: "Marque pelo WhatsApp e chegue na hora: a cadeira fica separada para você.",
+    contatoNota: "Respondemos em até 1 h no horário de atendimento."
+  },
+  // duracao em minutos. soma: true = adicional somado a outro serviço (aparece com "+")
+  servicos: [
+    { nome: "Corte", desc: "tesoura ou máquina, lavagem inclusa", preco: 45, duracao: 40 },
+    { nome: "Barba na navalha", desc: "toalha quente e loção", preco: 35, duracao: 30 },
+    { nome: "Corte e barba", desc: "", preco: 75, duracao: 70 },
+    { nome: "Pezinho", desc: "entre um corte e outro", preco: 15, duracao: 15 },
+    { nome: "Corte infantil", desc: "até 12 anos", preco: 35, duracao: 30 },
+    { nome: "Sobrancelha", desc: "", preco: 15, duracao: 10 },
+    { nome: "Degradê na nuca", desc: "somado ao corte", preco: 10, duracao: 10, soma: true }
+  ],
+  // dias: 0 = domingo ... 6 = sábado. horas (opcional) aparece no lugar dos dias.
+  // artigo: "o" ou "a", para as frases ("com o Edson", "com a Marta")
+  equipe: [
+    { nome: "Edson", artigo: "o", papel: "barbeiro", dias: [2, 3, 4, 5, 6], desc: "navalha, barba e corte social" },
+    { nome: "Rafa", artigo: "o", papel: "barbeiro", dias: [2, 3, 4, 5], desc: "degradê, desenho e corte infantil" },
+    { nome: "Lino", artigo: "o", papel: "barbeiro", dias: [2, 3, 4, 5, 6], horas: "14h–20h", desc: "fim de tarde, para quem sai do trabalho" }
+  ],
+  clube: {                              // opcional: apague para esconder o bloco do clube
+    titulo: "Clube do mês",
+    texto: "Para quem corta toda semana ou a cada quinze dias.",
+    planos: [
+      { nome: "Clube do mês", preco: 139, desc: "Quatro cortes no mês com o mesmo barbeiro, marcados quando você quiser. Barba e sobrancelha saem com 20% a menos. Sem fidelidade: cancela pelo WhatsApp." }
+    ]
+  },
+  galeria: ["oficio1", "oficio2", "oficio3", "oficio4"],   // fotos da parede "Ofício", na ordem
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  fotos: {
+    capa: { src: "https://upload.wikimedia.org/wikipedia/commons/9/99/Kubis_barbershop_sykeston_north_dakota.jpg", alt: "Fachada de uma barbearia antiga de cidade pequena (foto de arquivo)", credito: "“Kubis barbershop, Sykeston, North Dakota”, loyaldefender2004, CC BY 2.0" },
+    larga: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Phoenix_Old_Spaghetti_Factory_restaurant_barber_chairs.JPG/1920px-Phoenix_Old_Spaghetti_Factory_restaurant_barber_chairs.JPG", alt: "Cadeiras de barbeiro antigas em fila (foto de arquivo)", legenda: "Foto de arquivo do ofício. Na casa, a cadeira do Edson fica na janela e a do Lino perto do lavatório.", credito: "“Phoenix Old Spaghetti Factory restaurant barber chairs”, Tomwsulcer, CC0" },
+    oficio1: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvc2sxOTUtaW1hZ2Uta3d5bnFqaDMuanBn.jpg", alt: "Barbearia antiga por dentro (foto de arquivo)", credito: "“Old barber shop”, domínio público CC0 (via Rawpixel)" },
+    oficio2: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Straight_Razor_%28white_background%2C_cropped%29.jpg/960px-Straight_Razor_%28white_background%2C_cropped%29.jpg", alt: "Navalha aberta (foto de arquivo)", credito: "“Straight Razor (white background, cropped)”, Horst.Burkhardt e Waldir, CC BY-SA 3.0" },
+    oficio3: { src: "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2xyL3NtaXRoc25zYWFtMTk3NzYxLWltYWdlLmpwZw.jpg", alt: "Duas cadeiras de barbeiro antigas (foto de arquivo)", credito: "“Barber Chairs” (Smithsonian), domínio público CC0 (via Rawpixel)" },
+    oficio4: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Vilna_Pool_Hall_and_Barbershop.jpg/1920px-Vilna_Pool_Hall_and_Barbershop.jpg", alt: "Fachada de barbearia de cidade pequena (foto de arquivo)", credito: "“Vilna Pool Hall and Barbershop”, Shannonnon, CC BY-SA 3.0" },
+    contato: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAxNzc4NjQwMC1pbWFnZS5qcGc.jpg", alt: "Cadeira de barbeiro antiga (foto de arquivo)", credito: "“Old dice table barber chair” (Library of Congress), domínio público CC0 (via Rawpixel)" }
+  },
+  aviso: "Exemplo fictício: nomes, endereço e telefone são de exemplo. As fotos são de arquivo, não são do lugar.",
+  extra: {
+    desenho: "nuca",                    // "nuca" = desenho da cabeça que muda com o acabamento; "nenhum" = sem desenho
+    desde: "2011",                      // opcional: "Desde" nos fatos da casa
+    carro: "Vaga na rua, sem zona azul",// opcional: "Carro" nos fatos da casa
+    // "Escolha a nuca" (opcional: apague para esconder a seção). base = posição do serviço em servicos.
+    // forma: qual desenho cada acabamento mostra ("reto", "redondo" ou "degrade").
+    nuca: {
+      base: 0,
+      acabamentos: [
+        { nome: "Fio reto", resumo: "nuca reta", preco: 0, duracao: 0, forma: "reto" },
+        { nome: "Arredondado", resumo: "nuca arredondada", preco: 0, duracao: 0, forma: "redondo" },
+        { nome: "Degradê", resumo: "degradê na nuca", preco: 10, duracao: 10, forma: "degrade" }
+      ],
+      // marcador extra na coluna da equipe. resumo: na conta; msg: na mensagem do WhatsApp
+      adicional: { nome: "Com barba", resumo: "barba", msg: "barba na navalha", preco: 30, duracao: 30 }
+    },
+    // parede "Ofício": palavra + legenda, ou "foto" (pega a próxima foto da galeria).
+    // Na palavra: {0} = preço do serviço 0; {dur0} = duração do serviço 0; {equipe} = tamanho da equipe; {fecha} = último horário
+    parede: [
+      "foto",
+      { palavra: "{0}", legenda: "o corte" },
+      { palavra: "{dur0}", legenda: "por corte" },
+      { palavra: "Reta", legenda: "a nuca" },
+      { palavra: "Navalha", legenda: "na barba" },
+      "foto",
+      { palavra: "{equipe}", legenda: "cadeiras" },
+      "foto",
+      { palavra: "{fecha}", legenda: "último horário" },
+      { palavra: "Pix", legenda: "e cartão" },
+      "foto"
+    ]
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#e7e8e3;--surface:#dcded8;--ink:#121313;--muted:#4a4d4b;
+  --accent:#1e6a4e;--accent-hover:#175a41;--accent-ink:#ffffff;
+  --preto:#121313;--preto-ink:#e7e8e3;--aco:#9ea6a3;--aco-ink:#121313;
+  --step-small:clamp(.9375rem,.875rem + .3vw,1rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.25rem,1.3rem + 3.6vw,4.5rem);
+  --step-display:clamp(3.4rem,9.8vw,9.4rem);
+  --m:clamp(20px,2.2vw,32px);--eixo:40%;
+  --font:var(--fonte-texto,"Schibsted Grotesk",system-ui,sans-serif);
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in-out:cubic-bezier(.76,0,.24,1);--ease-soft:cubic-bezier(.33,1,.68,1);
+  --t-press:140ms;--t-hover:180ms;--t-ui:240ms;--t-reveal:800ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.5 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2{font-weight:800;letter-spacing:-.05em;line-height:.88;text-wrap:balance}
+p{text-wrap:pretty}
+.preco,.num{font-variant-numeric:tabular-nums}
+.foto{filter:grayscale(1) contrast(1.05)}
+
+/* botão: retângulo chapado, cantos retos */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:transform var(--t-press) var(--ease-out),background-color var(--t-hover) ease}
+.btn:active{transform:scale(.97)}
+.lk{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em;text-decoration-thickness:.08em;transition:text-decoration-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-hover)}.lk:hover{text-decoration-color:currentColor}}
+
+/* ===== assinatura: a lâmina passa e deixa o fio reto ===== */
+.corte{position:relative;width:fit-content;max-width:100%}
+.corte .txt{display:block}
+.corte .lamina{position:absolute;inset:-.04em 0 -.04em 0;pointer-events:none;opacity:0}
+.corte .lamina::after{content:"";position:absolute;top:0;bottom:0;right:-3px;width:6px;background:currentColor}
+/* movimento reduzido: só opacidade (o conteúdo aparece, nada se desloca) */
+.js .hero .corte .txt{opacity:0;animation:aparece 700ms ease forwards;animation-delay:calc(var(--i,0) * 160ms + 200ms)}
+.io [data-g] .corte .txt{opacity:0;transition:opacity 600ms ease}
+.io .in .corte .txt{opacity:1}
+.io [data-r]{opacity:0;transition:opacity 700ms ease;transition-delay:calc(var(--i,0) * 75ms + 120ms)}
+.io .in [data-r]{opacity:1}
+.js .hero [data-h]{opacity:0;animation:aparece 700ms ease forwards;animation-delay:calc(var(--i,0) * 80ms + 250ms)}
+@keyframes aparece{to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  /* hero: a lâmina passa em cada linha no carregamento */
+  .js .hero .corte .txt{opacity:1;clip-path:inset(-.1em 100% -.1em 0);animation:abre 1000ms var(--ease-in-out) forwards;animation-delay:calc(var(--i,0) * 160ms + 200ms)}
+  .js .hero .corte .lamina{transform:translateX(-100%);animation:passa 1000ms var(--ease-in-out) forwards,some 260ms ease forwards;animation-delay:calc(var(--i,0) * 160ms + 200ms),calc(var(--i,0) * 160ms + 1200ms)}
+  /* seções: a lâmina passa quando o título entra na tela */
+  .io [data-g] .corte .txt{opacity:1;clip-path:inset(-.1em 100% -.1em 0);transition:clip-path 900ms var(--ease-in-out)}
+  .io [data-g] .corte .lamina{transform:translateX(-100%);transition:transform 900ms var(--ease-in-out),opacity 200ms ease}
+  .io .in .corte .txt{clip-path:inset(-.1em 0 -.1em 0)}
+  .io .in .corte .lamina{transform:none;opacity:1;animation:some 260ms ease 950ms forwards}
+  .io [data-r]{transform:translateY(24px);transition:opacity 700ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:calc(var(--i,0) * 75ms + 120ms)}
+  .io .in [data-r]{transform:none}
+  .js .hero [data-h]{transform:translateY(18px);animation:sobe 700ms var(--ease-out) forwards;animation-delay:calc(var(--i,0) * 80ms + 300ms)}
+}
+@keyframes abre{to{clip-path:inset(-.1em 0 -.1em 0)}}
+@keyframes passa{0%{transform:translateX(-100%);opacity:1}100%{transform:none;opacity:1}}
+@keyframes some{to{opacity:0}}
+@keyframes sobe{to{opacity:1;transform:none}}
+
+/* o fio no eixo: desce com a rolagem */
+.fio{position:absolute;left:calc(var(--eixo) - 40px);top:0;bottom:180px;width:6px;background:currentColor;transform-origin:top;pointer-events:none}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .fio{animation:desce linear both;animation-timeline:view();animation-range:entry 10% cover 60%}
+  }
+}
+@keyframes desce{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* ===== hero ===== */
+.hero{min-height:100svh;display:grid;grid-template-columns:var(--eixo) minmax(0,1fr);overflow:hidden}
+.h-esq{padding:28px var(--m) 40px;display:flex;flex-direction:column;gap:20px}
+.marca{font-weight:800;font-size:var(--step-lead);letter-spacing:-.04em;text-decoration:none;width:fit-content}
+.h-esq .apoio{margin-top:auto;font-size:var(--step-lead);line-height:1.35;max-width:24ch}
+.status{font-weight:600;display:flex;align-items:center;gap:10px}
+.status::before{content:"";width:12px;height:12px;background:var(--muted);flex:none}
+.status.aberto::before{background:var(--accent)}
+.h-esq .btn{width:fit-content}
+.h-esq .mais{margin-bottom:auto;font-size:var(--step-small)}
+.h-dir{display:flex;flex-direction:column;padding-right:var(--m);min-width:0}
+.nav{display:flex;gap:28px;padding:30px 0 0;font-weight:600;font-size:var(--step-small)}
+.nav a{text-decoration:none;padding:6px 0}
+.hero h1{font-size:var(--step-display);margin-top:clamp(40px,9vh,110px)}
+.hero h1 .corte{display:block}
+.h-foto{position:relative;margin-top:auto;height:32svh;min-height:200px}
+.h-foto .moldura{position:absolute;inset:0;overflow:hidden}
+.h-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.bloco{position:absolute;z-index:2;left:0;top:-56px;width:260px;background:var(--aco);color:var(--aco-ink);padding:18px 20px}
+.bloco b{display:block;font-size:var(--step-head);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.bloco span{display:block;margin-top:8px;font-size:var(--step-small);font-weight:600}
+/* foto do topo */
+.js .h-foto .moldura{opacity:0;animation:aparece 900ms ease 400ms forwards}
+@media (prefers-reduced-motion:no-preference){
+  .js .h-foto .moldura{opacity:1;clip-path:inset(100% 0 0 0);animation:ergue 1200ms var(--ease-in-out) 500ms forwards}
+  .js .h-foto img{transform:scale(1.12);animation:assenta 1800ms var(--ease-soft) 500ms forwards}
+}
+@keyframes ergue{to{clip-path:inset(0)}}
+@keyframes assenta{to{transform:scale(1)}}
+
+/* ===== preços: dois campos ===== */
+.planos{display:grid;grid-template-columns:5fr 7fr}
+.planos:has(>.clube[hidden]){grid-template-columns:1fr}
+.campo{min-height:90svh;padding:40px var(--m) 48px;display:flex;flex-direction:column;gap:24px}
+.campo h2{font-size:var(--step-head)}
+.campo .quem{font-size:var(--step-lead);line-height:1.3;max-width:26ch}
+.clube{background:var(--preto);color:var(--preto-ink)}
+.clube .quem{max-width:24ch}
+.avulso{background:var(--aco);color:var(--aco-ink)}
+.base{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.valor{display:flex;align-items:baseline;gap:12px}
+.valor .num{font-size:var(--step-display);font-weight:800;letter-spacing:-.05em;line-height:.85}
+.valor .per{font-weight:600}
+.incl{max-width:34ch}
+.tabela{width:100%;border-collapse:collapse;font-size:var(--step-lead);line-height:1.2;margin-top:8px}
+.tabela th{text-align:left;font-weight:600;padding:12px 0}
+.tabela td{padding:12px 0 12px 16px;text-align:right;white-space:nowrap}
+.tabela td.dur{font-weight:400}
+.tabela td.preco{font-weight:800;width:5.5ch}
+.tabela small{display:block;font-size:var(--step-small);font-weight:400;margin-top:2px}
+
+/* ===== a coisa viva: a nuca ===== */
+.nuca{position:relative;padding:180px var(--m);display:grid;grid-template-columns:var(--eixo) minmax(0,1fr);row-gap:32px}
+.desenho{grid-row:1/span 3;padding-right:80px;align-self:start;position:sticky;top:12vh}
+.desenho svg{width:100%;max-width:360px;height:auto;display:block}
+.desenho .cabelo{opacity:0;transform:scaleY(.82);transform-origin:50% 0;transform-box:fill-box;transition:opacity 300ms ease,transform 600ms var(--ease-out)}
+.desenho .cabelo.on{opacity:1;transform:none}
+.nuca.sem-desenho>:not(.fio){grid-column:2}
+.nuca h2{font-size:var(--step-head)}
+.nuca .lead{font-size:var(--step-lead);line-height:1.35;max-width:36ch}
+.monta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+fieldset{border:0;min-width:0}
+legend{font-weight:600;margin-bottom:12px}
+.opc{display:grid;gap:8px}
+.opc label{position:relative;display:block;cursor:pointer}
+.opc input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opc span{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:10px 16px;background:var(--surface);transition:background-color var(--t-hover) ease,color var(--t-hover) ease,transform var(--t-press) var(--ease-out)}
+.opc span em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opc label:active span{transform:scale(.98)}
+.opc input:checked+span{background:var(--ink);color:var(--bg)}
+.opc input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.opc input:not(:checked)+span:hover{background:var(--aco)}}
+.resumo{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;background:var(--surface);padding:24px}
+.resumo .total{font-size:var(--step-head);font-weight:800;letter-spacing:-.05em;line-height:1;overflow:hidden}
+.resumo .total span{display:inline-block}
+.resumo .total span.troca{animation:troca 420ms var(--ease-out)}
+@keyframes troca{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.resumo p{flex:1 1 220px}
+
+/* ===== equipe e casa: foto larga, bloco de cor, fatos ===== */
+.casa{position:relative;padding:0 var(--m) 180px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.casa h2{grid-column:1/-1;font-size:var(--step-head)}
+.casa .lead{grid-column:1/7;font-size:var(--step-lead);line-height:1.35;margin-top:8px}
+.time{grid-column:8/13;list-style:none;display:grid;gap:14px;align-self:end}
+.time li{display:grid;grid-template-columns:5.5ch minmax(0,1fr);gap:16px;align-items:baseline}
+.time b{font-weight:800;font-size:var(--step-lead);letter-spacing:-.03em}
+.larga{grid-column:1/9;position:relative;margin-top:56px;aspect-ratio:16/10;overflow:hidden}
+.larga img{width:100%;height:100%;object-fit:cover}
+.larga p{position:absolute;top:0;right:0;width:320px;background:var(--bg);padding:20px;font-size:var(--step-small)}
+.tile{grid-column:9/13;margin-top:56px;align-self:start;background:var(--aco);aspect-ratio:4/3;display:grid;place-items:center;padding:24px}
+.tile svg{width:100%;height:100%}
+.fatos{grid-column:9/13;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;font-size:var(--step-small);align-self:start}
+.fatos dt{font-weight:400}
+.fatos dd{font-weight:600}
+
+.io .larga,.io .tile{opacity:0;transition:opacity 900ms ease 200ms}
+.io .in .larga,.io .in .tile{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .io .tile{transition:opacity 900ms ease 500ms}
+  .io .larga{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path 1100ms var(--ease-in-out) 200ms}
+  .io .larga img{transform:scale(1.1);transition:transform 1500ms var(--ease-soft) 200ms}
+  .io .in .larga{clip-path:inset(0)}
+  .io .in .larga img{transform:none}
+  .io .tile .ponto{transform:scale(.6);transform-origin:center;transform-box:fill-box;transition:transform 500ms var(--ease-out) 900ms}
+  .io .in .tile .ponto{transform:none}
+}
+
+/* ===== ofício: parede de palavras ===== */
+.oficio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px}
+.cel{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;text-align:center}
+.cel .pal{font-size:var(--step-head);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.cel .leg{position:absolute;left:0;right:0;bottom:18px;font-size:var(--step-small);font-weight:600}
+.cel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c1{background:var(--preto);color:var(--preto-ink)}
+.c2{background:var(--aco);color:var(--aco-ink)}
+.c3{background:var(--surface);color:var(--ink)}
+.oficio h2.pal{font-size:var(--step-head)}
+
+.io .oficio .cel{opacity:0;transition:opacity 600ms ease;transition-delay:calc(var(--i,0) * 60ms)}
+.io .oficio.in .cel{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .io .oficio .cel{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:calc(var(--i,0) * 60ms)}
+  .io .oficio .cel.foto-c{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1000ms var(--ease-in-out);transition-delay:calc(var(--i,0) * 60ms)}
+  .io .oficio.in .cel{opacity:1;transform:none}
+  .io .oficio.in .cel.foto-c{clip-path:inset(0)}
+}
+@media (hover:hover) and (pointer:fine){
+  .cel img{transition:transform 600ms var(--ease-soft)}
+  .cel:hover img{transform:scale(1.04)}
+}
+
+/* ===== contato ===== */
+.contato{position:relative;padding:180px var(--m) 140px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.contato .frase{grid-column:1/6;font-size:clamp(1.5rem,1rem + 1.4vw,2.25rem);line-height:1.15;font-weight:600;letter-spacing:-.03em}
+.contato figure{grid-column:8/10;width:160px;aspect-ratio:1;overflow:hidden}
+.contato figure img{width:100%;height:100%;object-fit:cover}
+.contato .links{grid-column:10/13;display:grid;gap:12px}
+.contato .links .q{font-weight:600}
+.contato .links .nota{color:var(--muted);font-size:var(--step-small)}
+
+/* ===== rodapé ===== */
+footer{background:var(--preto);color:var(--preto-ink);min-height:90svh;padding:40px var(--m) 28px;display:flex;flex-direction:column}
+.rod-topo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;font-size:var(--step-small)}
+.rod-topo .nome{font-weight:800}
+.rod-topo>div{grid-column:span 3}
+.rod-topo .topo-link{grid-column:12/13;justify-self:end}
+.fone{margin-top:auto;display:block;font-size:clamp(2.6rem,9vw,9rem);font-weight:800;letter-spacing:-.05em;line-height:.9;text-decoration:none;white-space:nowrap}
+
+.io footer .fone{opacity:0;transition:opacity 700ms ease}
+.io footer.in .fone{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .io footer .fone{opacity:0;transform:translateY(30%);transition:opacity 700ms var(--ease-out),transform 900ms var(--ease-out)}
+  .io footer.in .fone{opacity:1;transform:none}
+}
+@media (hover:hover) and (pointer:fine){.fone{transition:opacity var(--t-hover) ease}.fone:hover{opacity:.82}}
+.meta{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:32px;font-size:var(--step-small);align-items:start}
+.meta .dir{justify-self:end}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:60ch;margin-top:8px}
+
+/* ===== celular ===== */
+@media (max-width:860px){
+  :root{--eixo:0px}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .h-esq{display:contents}
+  .marca{grid-row:1;padding:20px var(--m) 0}
+  .h-dir{display:contents}
+  .hero h1{grid-row:2;padding:0 var(--m)}
+  .nav{display:none}
+  .hero h1{font-size:15vw;margin-top:28px}
+  .h-esq .apoio{grid-row:3;margin:20px var(--m) 0;font-size:1.125rem;max-width:40ch}
+  .casa .lead{max-width:40ch}
+  .resumo{margin-top:24px}
+  .status{grid-row:4;margin:14px var(--m) 0}
+  .h-esq .btn{grid-row:5;margin:16px var(--m) 0;width:auto}
+  .h-esq .mais{display:none}
+  .h-foto{grid-row:7;margin-top:112px;height:auto;aspect-ratio:4/3}
+  .bloco{width:60%;top:-48px;left:var(--m)}
+  .planos{grid-template-columns:1fr}
+  .campo{min-height:70svh}
+  .clube{order:2}
+  .nuca{grid-template-columns:1fr;padding:120px var(--m)}
+  .desenho{grid-row:auto;position:static;padding:0;max-width:240px}
+  .nuca.sem-desenho>:not(.fio){grid-column:1}
+  .monta{grid-template-columns:1fr}
+  .resumo{grid-column:1}
+  .fio{display:none}
+  .casa{grid-template-columns:1fr;padding-bottom:120px}
+  .casa>*{grid-column:1!important}
+  .larga{aspect-ratio:4/3}
+  .larga p{position:static;width:auto;max-width:60ch;padding:16px 0 0;background:none}
+  .tile{aspect-ratio:3/2;margin-top:24px}
+  .oficio{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+  .contato{grid-template-columns:96px minmax(0,1fr);padding:120px var(--m)}
+  .contato .frase{grid-column:1/-1;font-size:1.5rem}
+  .contato figure{grid-column:1;width:96px}
+  .contato .links{grid-column:2}
+  .rod-topo{grid-template-columns:1fr}
+  .rod-topo>div,.rod-topo .topo-link{grid-column:1;justify-self:start}
+  .fone{font-size:12vw;margin-top:80px}
+  .meta{grid-template-columns:1fr}
+  .meta .dir{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero" id="topo">
+  <div class="h-esq">
+    <a class="marca" href="#topo" data-texto="negocio.apelido"></a>
+    <p class="apoio" data-h style="--i:0" data-texto="negocio.resumo"></p>
+    <p class="status" id="status" data-h style="--i:1"></p>
+    <a class="btn" id="agendar-topo" data-h style="--i:2" data-wa="wa.agendar">Agendar corte</a>
+    <a class="mais lk" data-h style="--i:3" href="#precos">Ver todos os preços</a>
+  </div>
+  <div class="h-dir">
+    <nav class="nav" aria-label="Seções">
+      <a class="lk" href="#precos">Preços</a><a class="lk" href="#nuca" data-se="extra.nuca">Acabamento</a><a class="lk" href="#casa">Equipe</a><a class="lk" href="#contato">Endereço</a>
+    </nav>
+    <h1 id="titulo"></h1>
+    <div class="h-foto" data-se="fotos.capa">
+      <p class="bloco" id="bloco"><b id="bloco-min"></b><span data-texto="textos.blocoFoto"></span></p>
+      <div class="moldura"><img class="foto" data-foto="capa" width="1536" height="1024" fetchpriority="high"></div>
+    </div>
+  </div>
+</header>
+
+<section class="planos" id="precos" aria-label="Preços">
+  <div class="campo avulso" data-g>
+    <h2 class="corte"><span class="txt">Avulso</span><i class="lamina" aria-hidden="true"></i></h2>
+    <p class="quem" data-r style="--i:1" data-texto="textos.avulso"></p>
+    <table class="tabela" data-r style="--i:2">
+      <caption style="position:absolute;left:-9999px">Serviços, duração e preço</caption>
+      <tbody id="servicos"></tbody>
+    </table>
+  </div>
+  <div class="campo clube" data-g data-se="clube">
+    <h2 class="corte"><span class="txt" data-texto="clube.titulo"></span><i class="lamina" aria-hidden="true"></i></h2>
+    <p class="quem" data-r style="--i:1" data-texto="clube.texto"></p>
+    <p class="incl" data-r style="--i:2" data-texto="clube.planos.0.desc"></p>
+    <div class="base" data-r style="--i:3">
+      <p class="valor"><span class="num" data-preco-curto="clube.planos.0.preco"></span><span class="per">por mês</span></p>
+      <a class="btn" data-wa="wa.clube">Entrar no clube</a>
+    </div>
+  </div>
+</section>
+
+<section class="nuca" id="nuca" aria-labelledby="t-nuca" data-se="extra.nuca">
+  <div class="fio" aria-hidden="true"></div>
+  <div class="desenho" id="desenho" aria-hidden="true">
+    <svg viewBox="0 0 200 250" role="img">
+      <defs><clipPath id="cab"><ellipse cx="100" cy="98" rx="70" ry="84"/><path d="M68 150 H132 L142 250 H58 Z"/></clipPath></defs>
+      <rect width="200" height="250" fill="var(--surface)"/>
+      <ellipse cx="100" cy="98" rx="70" ry="84" fill="var(--aco)"/>
+      <path d="M68 150 H132 L142 250 H58 Z" fill="var(--aco)"/>
+      <g clip-path="url(#cab)">
+        <path class="cabelo on" data-acab="reto" d="M0 0 H200 V176 H0 Z" fill="var(--ink)"/>
+        <path class="cabelo" data-acab="redondo" d="M0 0 H200 V150 Q150 186 100 186 Q50 186 0 150 Z" fill="var(--ink)"/>
+        <g class="cabelo" data-acab="degrade" fill="var(--ink)"><rect width="200" height="140"/><rect y="140" width="200" height="12" opacity=".72"/><rect y="152" width="200" height="12" opacity=".45"/><rect y="164" width="200" height="12" opacity=".2"/></g>
+      </g>
+      <ellipse cx="29" cy="104" rx="9" ry="18" fill="var(--aco)"/><ellipse cx="171" cy="104" rx="9" ry="18" fill="var(--aco)"/>
+    </svg>
+  </div>
+  <div data-g>
+    <h2 class="corte" id="t-nuca"><span class="txt" data-texto="textos.nucaTitulo"></span><i class="lamina" aria-hidden="true"></i></h2>
+  </div>
+  <p class="lead" data-g><span data-r style="--i:0;display:block" data-texto="textos.nucaTexto"></span></p>
+  <form class="monta" id="monta" data-g onsubmit="return false">
+    <fieldset data-r style="--i:0">
+      <legend>Acabamento</legend>
+      <div class="opc" id="acabs"></div>
+    </fieldset>
+    <fieldset data-r style="--i:1">
+      <legend data-texto="textos.nucaEquipe"></legend>
+      <div class="opc" id="barbs"></div>
+    </fieldset>
+    <div class="resumo" aria-live="polite" data-r style="--i:2">
+      <p class="total"><span id="total"></span></p>
+      <p id="desc"></p>
+      <a class="btn" id="enviar" data-wa="wa.agendar">Mandar no WhatsApp</a>
+    </div>
+  </form>
+</section>
+
+<section class="casa" id="casa" aria-labelledby="t-casa" data-g>
+  <h2 class="corte" id="t-casa"><span class="txt" data-texto="textos.casaTitulo"></span><i class="lamina" aria-hidden="true"></i></h2>
+  <p class="lead" data-r style="--i:1" data-texto="textos.casaTexto"></p>
+  <ul class="time" id="time" data-r style="--i:2"></ul>
+  <figure class="larga" data-se="fotos.larga">
+    <img class="foto" data-foto="larga" width="1920" height="1440" loading="lazy">
+    <p data-se="fotos.larga.legenda" data-texto="fotos.larga.legenda"></p>
+  </figure>
+  <div class="tile" aria-hidden="true">
+    <svg viewBox="0 0 240 180"><path d="M20 30 H150 L170 70 H220 V160 H20 Z" fill="var(--surface)"/><path d="M20 96 H220 V112 H20 Z" fill="var(--bg)"/><circle class="ponto" cx="118" cy="82" r="9" fill="var(--ink)"/></svg>
+  </div>
+  <dl class="fatos" data-r style="--i:3">
+    <div><dt>Endereço</dt><dd data-texto="negocio.endereco"></dd></div>
+    <div data-se="extra.desde"><dt>Desde</dt><dd data-texto="extra.desde"></dd></div>
+    <div><dt>Pagamento</dt><dd data-texto="negocio.pagamento"></dd></div>
+    <div data-se="extra.carro"><dt>Carro</dt><dd data-texto="extra.carro"></dd></div>
+  </dl>
+</section>
+
+<section class="oficio" id="oficio" aria-labelledby="t-of" data-g>
+  <div class="cel c1" style="--i:0"><h2 class="pal" id="t-of">Ofício</h2><span class="leg">fotos de arquivo</span></div>
+</section>
+
+<section class="contato" id="contato" aria-label="Contato" data-g>
+  <p class="frase" data-r style="--i:0" data-texto="textos.contatoFrase"></p>
+  <figure data-r style="--i:1" data-se="fotos.contato"><img class="foto" data-foto="contato" width="1024" height="780" loading="lazy"></figure>
+  <div class="links" data-r style="--i:2">
+    <p class="q"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></p>
+    <a class="lk" data-wa="wa.agendar">Mandar mensagem</a>
+    <a class="lk" data-attr="href:negocio.linkMapa">Como chegar</a>
+    <p class="nota" data-se="textos.contatoNota" data-texto="textos.contatoNota"></p>
+  </div>
+</section>
+</main>
+
+<footer data-g>
+  <div class="rod-topo">
+    <div><span class="nome" data-texto="negocio.nome"></span><br><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></div>
+    <div id="rod-horario"></div>
+    <div><span data-texto="negocio.pagamento"></span><span data-se="negocio.instagram"><br><a class="lk" data-attr="href:negocio.linkInstagram">Instagram <span data-texto="negocio.instagram"></span></a></span></div>
+    <a class="topo-link lk" href="#topo">Voltar ao topo</a>
+  </div>
+  <a class="fone" data-wa="wa.agendar" data-texto="negocio.telefone"></a>
+  <div class="meta">
+    <a class="lk" href="#precos">Preços</a>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+    <span class="dir"><span data-texto="negocio.bairro"></span>, <span id="ano"></span></span>
+  </div>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+(function(){
+  var S=SITE,X=S.extra||{},T=S.textos||{},SV=S.servicos||[],EQ=S.equipe||[],brl=MOTOR.brl;
+  var H=(S.horarios&&S.horarios.principal&&S.horarios.principal.dias)||{};
+  var AB=['dom','seg','ter','qua','qui','sex','sáb'],ORDEM=[1,2,3,4,5,6,0];
+  function $(id){return document.getElementById(id);}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
+  function hh(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'');}
+  function junta(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:(a[0]||'');}
+  // dias [2,3,4,5,6] -> "ter a sáb"
+  function diasCurto(ds){
+    var v=ORDEM.filter(function(d){return (ds||[]).indexOf(d)>-1;}),runs=[];
+    v.forEach(function(d){var r=runs[runs.length-1];if(r&&ORDEM.indexOf(d)-ORDEM.indexOf(r[r.length-1])===1)r.push(d);else runs.push([d]);});
+    return junta(runs.map(function(r){return r.length===1?AB[r[0]]:AB[r[0]]+(r.length===2?' e ':' a ')+AB[r[r.length-1]];}));
+  }
+  // grupos de dias seguidos com o mesmo horário (segunda primeiro) e a lista dos dias fechados
+  function grupos(dias){
+    var g=[];
+    ORDEM.forEach(function(d){var t=(dias[d]||[]).map(function(f){return hh(f[0])+'–'+hh(f[1]);}).join(' e ');var u=g[g.length-1];if(t&&u&&u.t===t&&u.fim===ORDEM[ORDEM.indexOf(d)-1])u.fim=d;else if(t)g.push({ini:d,fim:d,t:t});});
+    g.forEach(function(x){var a=ORDEM.indexOf(x.ini),b=ORDEM.indexOf(x.fim);x.nome=AB[x.ini]+(b>a?(b-a===1?' e ':' a ')+AB[x.fim]:'');});
+    var fech=[0,1,2,3,4,5,6].filter(function(d){return !(dias[d]&&dias[d].length);}).map(function(d){return AB[d];});
+    return {abertos:g,fechados:fech};
+  }
+  function fecha(){var m=0;Object.keys(H).forEach(function(k){(H[k]||[]).forEach(function(f){if(f[1]>m)m=f[1];});});return m?hh(m):'';}
+  // {0} = preço do serviço 0 (sem quebra), {dur0} = duração, {equipe} = tamanho da equipe, {fecha} = último horário
+  function tpl(s){
+    return String(s).replace(/\{(\w+)\}/g,function(_,k){
+      var m;
+      if(/^\d+$/.test(k))return SV[+k]?brl(SV[+k].preco,true).replace(/ /g,' '):'';
+      if((m=/^dur(\d+)$/.exec(k)))return SV[+m[1]]?SV[+m[1]].duracao+' min':'';
+      if(k==='equipe')return String(EQ.length);
+      if(k==='fecha')return fecha();
+      return '';
+    });
+  }
+  function prof(e){return e?(e.artigo||'o')+' '+e.nome:'';}
+
+  // status "aberto agora"
+  var st=$('status');
+  if(window.statusAberto){var s=statusAberto(H);st.textContent=s.texto;st.classList.toggle('aberto',s.aberto);}
+
+  // título do topo: uma linha com a lâmina para cada item de textos.titulo
+  (T.titulo||[]).forEach(function(t,i){
+    var c=el('span','corte');c.style.setProperty('--i',i);
+    var l=el('i','lamina');l.setAttribute('aria-hidden','true');
+    c.appendChild(el('span','txt',tpl(t)));c.appendChild(l);$('titulo').appendChild(c);
+  });
+  if(SV[0])$('bloco-min').textContent=SV[0].duracao+' min';else $('bloco').hidden=true;
+
+  // tabela de serviços
+  SV.forEach(function(s){
+    var tr=el('tr'),th=el('th',null,s.nome);th.scope='row';
+    if(s.desc)th.appendChild(el('small',null,s.desc));
+    tr.appendChild(th);
+    tr.appendChild(el('td','dur',(s.soma?'+':'')+s.duracao+' min'));
+    tr.appendChild(el('td','preco',(s.soma?'+':'')+brl(s.preco,true)));
+    $('servicos').appendChild(tr);
+  });
+
+  // equipe e horários no texto
+  EQ.forEach(function(e){var li=el('li');li.appendChild(el('b',null,e.nome));li.appendChild(el('span',null,e.desc+'. '+cap(e.horas||diasCurto(e.dias))));$('time').appendChild(li);});
+  var G=grupos(H),rh=$('rod-horario');
+  G.abertos.forEach(function(g,i){
+    if(i)rh.appendChild(el('br'));
+    rh.appendChild(document.createTextNode(cap(g.nome)+', '+g.t+(i===G.abertos.length-1&&G.fechados.length?'. '+cap(junta(G.fechados))+', fechado':'')));
+  });
+  $('ano').textContent=new Date().getFullYear();
+
+  // parede "Ofício": palavras e fotos da galeria
+  var par=$('oficio'),gal=(S.galeria||[]).slice(),cores=['c2','c3','c3','c1','c2','c3','c1'],nc=0,ni=1;
+  (X.parede||[]).forEach(function(c){
+    var d;
+    if(c==='foto'){
+      var f=(S.fotos||{})[gal.shift()];if(!f||!f.src)return;
+      d=el('div','cel foto-c');var im=el('img','foto');im.src=f.src;im.alt=f.alt||'';im.loading='lazy';d.appendChild(im);
+    }else{
+      d=el('div','cel '+cores[nc++%cores.length]);d.appendChild(el('span','pal',tpl(c.palavra)));d.appendChild(el('span','leg',c.legenda||''));
+    }
+    d.style.setProperty('--i',ni++);par.appendChild(d);
+  });
+  if(ni===1)par.hidden=true;
+
+  // entradas: grupos [data-g] ganham .in uma vez
+  var gs=document.querySelectorAll('[data-g]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px',threshold:.08});
+    gs.forEach(function(g){io.observe(g);});
+    document.documentElement.classList.add('io');
+  }
+
+  // a coisa viva: acabamento, profissional e adicional
+  var N=X.nuca;
+  if(!N||!N.acabamentos||!N.acabamentos.length)return;
+  if(X.desenho!=='nuca'){$('desenho').hidden=true;$('nuca').classList.add('sem-desenho');}
+  var f=$('monta'),tot=$('total'),desc=$('desc'),env=$('enviar'),base=SV[N.base||0]||{nome:'',preco:0,duracao:0},AD=N.adicional;
+  function opcao(caixa,tipo,nome,valor,texto,em,marcado){
+    var l=el('label'),i=el('input'),sp=el('span',null,texto+' ');
+    i.type=tipo;i.name=nome;i.value=valor;i.checked=!!marcado;
+    sp.appendChild(el('em',null,em));l.appendChild(i);l.appendChild(sp);$(caixa).appendChild(l);
+  }
+  function mais(p,d){return '+'+brl(p,true)+(d?' · +'+d+' min':'');}
+  N.acabamentos.forEach(function(a,i){opcao('acabs','radio','acab',i,a.nome,a.preco?mais(a.preco,a.duracao):'no preço',i===0);});
+  EQ.forEach(function(e,i){opcao('barbs','radio','barb',i,e.nome,e.horas||diasCurto(e.dias),i===0);});
+  if(AD)opcao('barbs','checkbox','barba','1',AD.nome,mais(AD.preco,AD.duracao),false);
+  function conta(){
+    var a=N.acabamentos[+f.querySelector('[name=acab]:checked').value];
+    var bi=f.querySelector('[name=barb]:checked'),p=prof(bi?EQ[+bi.value]:null);
+    var bc=f.querySelector('[name=barba]'),br=!!(bc&&bc.checked);
+    var v=base.preco+(a.preco||0)+(br?AD.preco||0:0),t=base.duracao+(a.duracao||0)+(br?AD.duracao||0:0);
+    var h=Math.floor(t/60),m=t%60,tt=h?h+' h'+(m?' '+m:''):m+' min';
+    var novo=brl(v,true);
+    if(tot.textContent!==novo){tot.textContent=novo;tot.classList.remove('troca');void tot.offsetWidth;tot.classList.add('troca');}
+    desc.textContent=tt+' de cadeira. '+base.nome+' com '+a.resumo+(br?' e '+AD.resumo:'')+(p?', com '+p:'');
+    var msg=(S.wa.nuca||S.wa.agendar).replace('{servico}',base.nome.toLowerCase()+' com '+a.resumo+(br?' e '+AD.msg:'')).replace('{profissional}',p);
+    env.href=MOTOR.wa(msg);
+    document.querySelectorAll('.cabelo').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-acab')===a.forma);});
+  }
+  f.addEventListener('change',conta);conta();
+})();
+</script>
+</body>
+</html>

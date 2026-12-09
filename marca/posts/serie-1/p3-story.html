@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1920">
+<title>Série 1, post 3: chamada (stories)</title>
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+// A figurinha de link (WhatsApp ou link da bio) vai sobre o retângulo marcado embaixo.
+window.POST = {
+  frase: "Seu cliente procura você no celular",
+  pergunta: "O que ele encontra?",
+  chamada: "Escolha um modelo e a gente monta.",
+  acao: "Orçamento no WhatsApp",
+  busca: "seu negócio",
+  sem_resultado: "Nenhum resultado."
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../post.css">
+<link rel="stylesheet" href="serie.css">
+<style>
+/* áreas seguras: 260 px no topo e 380 px embaixo ficam sob a interface do Instagram (confira com ?guia=1) */
+.frase{position:absolute;left:72px;right:72px;top:300px;font-size:104px;text-wrap:balance}
+.bloco{position:absolute;left:72px;top:600px;width:520px}
+.pergunta{color:var(--amarelo);font-size:132px;text-wrap:wrap}
+.cta{margin-top:56px;max-width:460px;text-wrap:balance}
+
+.fone{position:absolute;left:620px;top:600px;width:388px;height:760px;padding:16px}
+.busca{height:100%;background:var(--nevoa);padding:40px 20px}
+.campo{display:flex;align-items:center;gap:16px;height:96px;padding:0 20px;background:var(--papel);border:4px solid var(--tinta);color:var(--tinta);font-size:36px;font-weight:600;font-stretch:95%}
+.campo svg{width:36px;height:36px;flex:none}
+.cursor{width:4px;height:44px;background:var(--tinta);margin-left:-10px}
+.nada{margin-top:56px;color:var(--cinza);font-size:34px;font-weight:600;line-height:1.25}
+
+/* chamada e o lugar da figurinha de link */
+.acao{position:absolute;left:72px;top:1384px;font-size:48px;font-weight:800;font-stretch:85%;color:var(--papel);display:flex;align-items:center;gap:20px}
+.acao::after{content:"";width:28px;height:36px;background:var(--amarelo);clip-path:polygon(30% 0,70% 0,70% 60%,100% 60%,50% 100%,0 60%,30% 60%)}
+.figurinha{position:absolute;left:72px;right:72px;top:1452px;height:76px;border:4px dashed var(--grafite)}
+</style>
+</head>
+<body class="story">
+<main id="arte">
+  <h1 class="frase com-ponto" data-campo="frase"></h1>
+  <div class="bloco">
+  <p class="titulo pergunta" data-campo="pergunta"></p>
+  <p class="texto cta" data-campo="chamada"></p>
+  </div>
+
+  <div class="fone" aria-hidden="true">
+    <div class="busca">
+      <div class="campo">
+        <svg viewBox="0 0 30 30"><circle cx="12" cy="12" r="9" fill="none" stroke="#141414" stroke-width="4"/><path d="M18.5,18.5L28,28" stroke="#141414" stroke-width="4"/></svg>
+        <span data-campo="busca"></span><span class="cursor"></span>
+      </div>
+      <p class="nada" data-campo="sem_resultado"></p>
+    </div>
+  </div>
+
+  <p class="acao" data-campo="acao"></p>
+  <div class="figurinha" aria-hidden="true"></div>
+</main>
+<script src="../post.js"></script>
+<script src="serie.js"></script>
+</body>
+</html>

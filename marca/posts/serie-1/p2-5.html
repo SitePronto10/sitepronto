@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1350">
+<title>Série 1, post 2, tela 5: a mensagem que chega na loja</title>
+<!-- A conversa é desenhada aqui no estilo da marca (sem a interface nem o logo do WhatsApp).
+     O texto da mensagem é o que o motor do webcardápio gera para o pedido das telas 3 e 4
+     (prints/mensagem.txt; veja o topo de p2.css). *texto* sai em negrito, como no WhatsApp. -->
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+window.POST = {
+  posicao: [5, 5],
+  titulo: "Chega pronto no seu WhatsApp",
+  mensagem: "Olá! Quero fazer um pedido na *Chapa Norte*\n\n*1x Bauru da casa*  R$ 26,00\n   Pão: Francês\n*1x Batata frita*  R$ 22,00\n   Tamanho: Média, 300 g\n*1x Suco de laranja*  R$ 11,00\n   Açúcar: Sem açúcar\n\nSubtotal: R$ 59,00\nTaxa de entrega (Centro): R$ 6,00\n*Total: R$ 65,00*\n\n*Entrega*\nEndereço: Rua das Acácias, 120, Centro\nNome: Marina\nPagamento: Pix",
+  chamada: "Esse modelo pode\nser o seu",
+  orcamento: "Orçamento no WhatsApp, link na bio"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../post.css">
+<link rel="stylesheet" href="serie.css">
+<link rel="stylesheet" href="p2.css">
+<style>
+.balao{position:absolute;left:72px;top:416px;padding:36px 48px 40px;background:var(--papel);color:var(--tinta);font-size:35px;line-height:1.2;font-weight:450;font-stretch:95%;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.balao b{font-weight:750}
+.balao .vazia{display:block;height:14px}
+/* a ponta do balão é o quadrado da marca */
+.balao::before{content:"";position:absolute;left:-24px;top:0;width:24px;height:24px;background:var(--papel)}
+.campo{position:absolute;left:0;right:0;bottom:0;height:222px;background:var(--amarelo);color:var(--tinta);display:flex;align-items:center;justify-content:space-between;gap:40px;padding:0 72px}
+.campo .ponto{background:var(--tinta)!important}
+.campo .titulo{position:static;flex:none;font-size:88px;line-height:.95;white-space:pre-line}
+.campo .orc{font-size:38px;line-height:1.15;font-weight:700;font-stretch:88%;max-width:330px;text-align:right}
+</style>
+</head>
+<body class="feed">
+<main id="arte">
+  <div class="topo-pos" data-posicao aria-hidden="true"></div>
+  <h1 class="titulo com-ponto" data-campo="titulo"></h1>
+  <div class="balao" id="balao"></div>
+  <div class="campo"><p class="titulo com-ponto" data-campo="chamada"></p><p class="orc" data-campo="orcamento"></p></div>
+  <div class="emenda esq" style="top:700px"></div>
+</main>
+<script>
+/* monta a mensagem: *negrito* vira <b>, linha vazia vira um respiro curto */
+(function () {
+  var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  document.getElementById('balao').innerHTML = POST.mensagem.split('\n').map(function (l) {
+    return l.trim() ? esc(l).replace(/\*([^*]+)\*/g, '<b>$1</b>') : '<span class="vazia"></span>';
+  }).join('\n').replace(/\n<span/g, '<span').replace(/<\/span>\n/g, '</span>');
+})();
+</script>
+<script src="../post.js"></script>
+<script src="serie.js"></script>
+</body>
+</html>

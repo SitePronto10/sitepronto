@@ -1,0 +1,22 @@
+/* Base comum dos esboços da vitrine: tokens da marca Site Pronto (marca/tokens.css). */
+:root{
+  --tinta:#141414;--papel:#F2F2EE;--amarelo:#FFD100;--grafite:#272725;--nevoa:#DEDED8;--cinza:#686863;--prata:#A3A39C;
+  --fonte:"Archivo","Arial Narrow",Arial,sans-serif;--m:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:450 17px/1.5 var(--fonte);font-stretch:95%;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.tit{font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.9}
+.tit::after,.ponto::after{content:"";display:inline-block;width:.18em;height:.18em;margin-left:.06em;background:var(--amarelo)}
+.claro .tit::after,.claro .ponto::after{background:var(--tinta)}
+.frase{font-weight:700;font-stretch:85%;letter-spacing:-.025em;line-height:1.02}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:50px;padding:0 24px;font:700 15px/1 var(--fonte);text-decoration:none;border-radius:0;cursor:pointer;border:0;
+  transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-am{background:var(--amarelo);color:var(--tinta)}
+.btn-tinta{background:var(--tinta);color:var(--papel)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:85%;font-size:20px;letter-spacing:-.02em}
+.marca img{width:30px;height:30px}
+.assin{font-size:12px;opacity:.75}

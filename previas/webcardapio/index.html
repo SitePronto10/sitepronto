@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcardápio: prévias</title>
+<style>
+  :root { --fundo:#f4f1ea; --tinta:#1b1a17; --apagado:#6b675e; --linha:#d9d3c5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:clamp(32px,6vw,56px); line-height:1.05; margin:0 0 12px; letter-spacing:-.02em; }
+  p.intro { color:var(--apagado); max-width:60ch; margin:0 0 40px; }
+  ol { list-style:none; padding:0; margin:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  li { border:1px solid var(--linha); border-radius:12px; padding:20px; background:#fffdf8; }
+  li b { display:block; font-size:22px; }
+  li span { display:block; color:var(--apagado); margin:4px 0 16px; min-height:3em; }
+  a { color:var(--tinta); }
+  .links a { display:inline-block; margin:0 12px 8px 0; font-weight:600; }
+  footer { margin-top:40px; color:var(--apagado); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Webcardápio</h1>
+  <p class="intro">Dois caminhos de visual. Cada um tem os dois produtos: só o cardápio, e o cardápio com pedido (pelo WhatsApp ou direto). Abra no celular ou com a janela estreita.</p>
+  <ol>
+    <li><b>C · Vitrine</b><span>A foto vende. Ritmo de revista.</span>
+      <div class="links"><a href="c.html?modo=cardapio">Só cardápio</a><a href="c.html?modo=pedido">Com pedido</a><a href="c.html?modo=pedido&amp;mesa=7">Mesa 7</a></div></li>
+    <li><b>D · App enxuto</b><span>Parece app nativo: abas, painel que sobe, carrinho flutuante.</span>
+      <div class="links"><a href="d.html?modo=cardapio">Só cardápio</a><a href="d.html?modo=pedido">Com pedido</a><a href="d.html?modo=pedido&amp;mesa=7">Mesa 7</a></div></li>
+  </ol>
+  <footer>Negócios fictícios, telefones com DDD 00. O "envio direto" é simulado: no produto real ele precisa de um painel com servidor. <a href="../v0.2/">Voltar aos sites completos</a></footer>
+</main>
+</body>
+</html>

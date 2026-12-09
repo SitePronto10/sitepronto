@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, serviços, equipe, clube e fotos.
+     Preços em número (50 = R$ 50,00). Horários em horas decimais
+     (18.5 = 18h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Barbearia Carimbo",
+    apelido: "Carimbo",                 // nome curto: topo do rodapé
+    tipo: "barbearia",
+    schema: "HairSalon",                // tipo do Google: HairSalon, BeautySalon...
+    resumo: "Barbearia na Vila Prelo com clube mensal: horário fixo toda semana e um contador no celular que mostra quantos cortes faltam.",
+    endereco: "Rua das Gráficas, 51",
+    bairro: "Vila Prelo",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000063",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0063",        // como aparece na tela
+    instagram: "",
+    linkInstagram: "#",                 // deixe "" para esconder o link do Instagram
+    linkMapa: "https://www.google.com/maps/search/?api=1&query=Rua+das+Gr%C3%A1ficas+51",
+    pagamento: "Pix, cartão de débito e crédito, dinheiro. No clube, o pagamento é um Pix por mês."
+  },
+  meta: {
+    titulo: "Barbearia Carimbo · clube de cortes na Vila Prelo (prévia)",
+    descricao: "Barbearia na Vila Prelo com clube mensal: quatro cortes por R$ 159, horário fixo e contador de cortes. Corte avulso R$ 50."
+  },
+  tema: {
+    cores: {
+      bg: "#191919", surface: "#242424", ink: "#ffffff", muted: "#c9c9c9",
+      accent: "#0c7866", "accent-hover": "#0a6455", "accent-ink": "#ffffff",
+      // os quatro campos de cor da página
+      vermelho: "#d71e1e", azul: "#1e4bd7", verde: "#0c7866", amarelo: "#ffe927", preto: "#111111",
+      // tons do campo azul (abas e faixas de serviço) e do verde (linhas do endereço)
+      "azul-aba": "#2f5ce0", "azul-aba-2": "#3d68e6", "azul-faixa": "#2a55db", "azul-faixa-2": "#1a43c4",
+      "azul-texto": "#c3d0f7", "azul-texto-2": "#dbe3fb", "verde-2": "#0d806d"
+    },
+    fontes: { titulo: "Libre Franklin:700", texto: "Source Serif 4:400;600" },
+    reserva: { texto: "Georgia, serif" },   // fonte de apoio enquanto a principal carrega
+    opsz: { texto: "8..60" }               // faixa do tamanho óptico, só se a fonte tiver esse eixo; senão, apague
+  },
+  horarios: {
+    principal: { rotulo: "Horários", dias: { 1: [[9, 19]], 2: [[9, 19]], 3: [[9, 19]], 4: [[9, 19]], 5: [[9, 19]], 6: [[9, 19]] } }
+  },
+  wa: {
+    agendar: "Olá, quero agendar um corte na Carimbo.",
+    avulso: "Olá, quero agendar um horário avulso na Carimbo.",
+    // assinatura do clube: {plano}, {valor}, {quem}, {quando}, {hora} e {data} são preenchidos sozinhos
+    clube: "Olá, quero assinar o Clube Carimbo, plano {plano} ({valor} por mês), com {quem}, {quando} às {hora}. Primeiro horário em {data}. Tem vaga?"
+  },
+  textos: {
+    heroLinhas: ["Barbearia", "Carimbo"],   // o título grande, uma linha por item (a segunda sai em preto)
+    botaoAgendar: "Agendar corte",
+    profissional: "Barbeiro",               // rótulo da escolha no clube
+    clubeHistoria: "Até 2022 o clube era um cartão de papel carimbado no balcão. Hoje o carimbo é digital e o cartão abaixo é o que você vê no celular. Monte o seu.",
+    servicosTitulo: ["Avulso,", "preço fechado"],
+    comoTitulo: "Como o clube funciona",
+    comoPassos: ["Primeiro, você escolhe o plano.", "Depois, fixa o dia e a hora.", "Cada corte vira um carimbo.", "No fim, renova ou pausa."],
+    equipeTitulo: "Três cadeiras",
+    equipeTexto: "Cada barbeiro tem a sua agenda do clube. Quem entra fica sempre com o mesmo, no mesmo horário.",
+    equipeNota: "As fotos são de arquivo, do ofício. Os barbeiros da Carimbo não aparecem aqui.",
+    equipeLink: "Escolher barbeiro no clube",
+    rodapeTipo: "barbearia com clube mensal"
+  },
+  // Serviços: preço em reais e duração em minutos. "grupo" vira uma aba.
+  // O primeiro serviço é o preço grande da primeira tela.
+  servicos: [
+    { grupo: "Cabelo", nome: "Corte", desc: "Máquina e tesoura, lavagem e finalização", preco: 50, duracao: 40 },
+    { grupo: "Cabelo", nome: "Corte infantil", desc: "Até 12 anos", preco: 40, duracao: 30 },
+    { grupo: "Cabelo", nome: "Pezinho", desc: "Contorno e nuca, sem lavar", preco: 20, duracao: 15 },
+    { grupo: "Barba", nome: "Barba", desc: "Toalha quente, navalha e balm", preco: 40, duracao: 30 },
+    { grupo: "Barba", nome: "Barba no contorno", desc: "Só o desenho, sem tirar comprimento", preco: 25, duracao: 20 },
+    { grupo: "Combos", nome: "Corte e barba", desc: "Mesma cadeira, um horário só", preco: 85, duracao: 70 },
+    { grupo: "Combos", nome: "Corte, barba e sobrancelha", desc: "O serviço inteiro", preco: 95, duracao: 80 },
+    { grupo: "Detalhes", nome: "Sobrancelha", desc: "Na navalha ou na pinça", preco: 15, duracao: 10 },
+    { grupo: "Detalhes", nome: "Lavagem e finalização", desc: "Sem corte", preco: 20, duracao: 15 }
+  ],
+  // Equipe: dias = dias em que atende (0 = domingo). "artigo" (o/a) entra em "com a Lívia".
+  // desc = especialidade curta; foto = chave de SITE.fotos (foto do ofício, sem rosto inventado).
+  equipe: [
+    { nome: "Nando", artigo: "o", papel: "Barbeiro", dias: [1, 2, 3, 4, 5], desc: "Máquina e degradê", foto: "maquina" },
+    { nome: "Lívia", artigo: "a", papel: "Barbeira", dias: [2, 3, 4, 5, 6], desc: "Tesoura e cabelo comprido", foto: "tesoura" },
+    { nome: "Beto", artigo: "o", papel: "Barbeiro", dias: [1, 2, 3, 4, 5, 6], desc: "Barba na navalha e corte infantil", foto: "pentes" }
+  ],
+  // Clube (o coração desta página). Em cada plano: vezes = atendimentos no ciclo de 4 semanas,
+  // semanas = intervalo entre eles (1 = toda semana, 2 = a cada 15 dias), avulso = quanto sairia sem o clube.
+  clube: {
+    titulo: "Clube Carimbo",
+    texto: "Horário fixo com o mesmo barbeiro, toda semana. Avulso, os mesmos quatro cortes saem R$ 200.",
+    planos: [
+      { nome: "Dois cortes", desc: "A cada 15 dias", preco: 89, vezes: 2, semanas: 2, avulso: 100 },
+      { nome: "Quatro cortes", desc: "Toda semana", preco: 159, vezes: 4, semanas: 1, avulso: 200 },
+      { nome: "Quatro cortes e quatro barbas", desc: "Toda semana, corte e barba juntos", preco: 259, vezes: 4, semanas: 1, avulso: 340 }
+    ]
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos.
+  fotos: {
+    maquina: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Unbranded_hair_clippers_-_Andy_Mabbett_-_01.JPG/960px-Unbranded_hair_clippers_-_Andy_Mabbett_-_01.JPG", alt: "Máquina de cortar cabelo, foto de arquivo", credito: "“Unbranded hair clippers”, Andy Mabbett, CC BY-SA 4.0 (via Wikimedia Commons)" },
+    tesoura: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Tools_of_the_Trade.jpg/960px-Tools_of_the_Trade.jpg", alt: "Tesoura, pente e pincel sobre toalha, foto de arquivo", credito: "“Tools of the Trade”, Pete, CC BY 2.0 (via Wikimedia Commons)" },
+    pentes: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Combs_-_Macedonian_barber_craft.jpg/960px-Combs_-_Macedonian_barber_craft.jpg", alt: "Pentes de chifre sobre uma bancada, foto de arquivo", credito: "“Combs, Macedonian barber craft”, Orce Wiki, CC BY-SA 4.0 (via Wikimedia Commons)" },
+    arquivo: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/DFC_2472_A_cozy_well-worn_neighborhood_barbershop_open_late_with_a_barber_at_work_among_mismatched_chairs_mirrors_and_hanging_portraits.jpg/1920px-DFC_2472_A_cozy_well-worn_neighborhood_barbershop_open_late_with_a_barber_at_work_among_mismatched_chairs_mirrors_and_hanging_portraits.jpg", alt: "Barbearia de bairro aberta à noite, com cadeiras diferentes, espelhos e retratos na parede", legenda: "Uma barbearia de bairro aberta à noite, em outro país. Foto de arquivo, não é a Carimbo.", credito: "“DFC 2472 A cozy well-worn neighborhood barbershop open late”, PattayaPatrol, CC BY-SA 4.0 (via Wikimedia Commons)" },
+    contato: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/African_Barber_-_Cape_Town_-_2012_-_Photo_10.jpg/500px-African_Barber_-_Cape_Town_-_2012_-_Photo_10.jpg", alt: "Barbeiros trabalhando, foto de arquivo em preto e branco", credito: "“African Barber, Cape Town, 2012, Photo 10”, Pierre F. Lombard, CC BY-SA 4.0 (via Wikimedia Commons)" }
+  },
+  aviso: "Exemplo fictício: nome, endereço, telefone e preços são de exemplo. O cartão do clube e as vagas desta prévia são simulados a partir da data do aparelho. Fotos de arquivo, nenhuma é da barbearia.",
+  extra: {
+    planoDestaque: 1,                   // posição do plano em destaque (0 = primeiro): título, primeira tela e "como funciona"
+    // horário fixo que já vem escolhido no simulador do clube (profissional = posição na equipe)
+    clubePadrao: { dia: 4, hora: 18, profissional: 1 },
+    clubeHoras: [9, 10, 11, 12, 14, 15, 16, 17, 18],  // horas oferecidas para o horário fixo
+    unidade: { um: "corte", varios: "cortes", feminino: false }   // como o cartão chama cada atendimento (feminino: true para "escova", "unha"...)
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#191919;--surface:#242424;--ink:#ffffff;--muted:#c9c9c9;
+  --accent:#0c7866;--accent-hover:#0a6455;--accent-ink:#ffffff;
+  --vermelho:#d71e1e;--azul:#1e4bd7;--verde:#0c7866;--amarelo:#ffe927;--preto:#111111;--azul-aba:#2f5ce0;--azul-aba-2:#3d68e6;--azul-faixa:#2a55db;--azul-faixa-2:#1a43c4;--azul-texto:#c3d0f7;--azul-texto-2:#dbe3fb;--verde-2:#0d806d;
+  --step-small:1rem;
+  --step-body:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --step-lead:clamp(1.25rem,1.05rem + .8vw,1.75rem);
+  --step-head:clamp(2.25rem,1rem + 4.6vw,6rem);
+  --step-display:clamp(3.4rem,14.4vw,13rem);
+  --m:clamp(16px,3vw,44px);--gap:24px;
+  --f-titulo:var(--fonte-titulo,"Libre Franklin",system-ui,sans-serif);
+  --f-texto:var(--fonte-texto,"Source Serif 4",Georgia,serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.55 var(--f-texto);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:700;letter-spacing:-.035em;line-height:.92;text-wrap:balance}
+p{text-wrap:pretty}
+.tab,.preco{font-variant-numeric:tabular-nums}
+.grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-inline:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:0;background:var(--preto);color:#fff;font:700 var(--step-body)/1 var(--f-titulo);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#000}.btn:active{transform:scale(.97)}
+.btn.verde{background:var(--accent)}.btn.verde:hover{background:var(--accent-hover)}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+.capitulo{min-height:90svh;padding-block:clamp(56px,7vw,110px)}
+
+/* abertura: campo vermelho */
+.abre{background:var(--vermelho);color:#fff;min-height:100svh;display:flex;flex-direction:column;padding:clamp(16px,2.2vw,28px) var(--m) clamp(24px,3vw,40px)}
+.abre-topo{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:var(--step-small)}
+.abre-topo .marca{font:700 var(--step-body)/1 var(--f-titulo);letter-spacing:-.02em;text-decoration:none}
+.abre-topo a{text-decoration:none;padding:10px 0}
+.abre-topo a:hover{text-decoration:underline}
+.abre h1{font-size:var(--step-display);text-transform:uppercase;line-height:.84;letter-spacing:-.04em;margin-top:clamp(48px,12vh,140px)}
+.abre h1 span{display:block}
+.abre h1 span+span{color:var(--preto)}
+.abre-pe{margin-top:auto;padding-top:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end}
+.abre-preco{grid-column:1/6}
+.abre-preco strong{display:block;font:700 var(--step-head)/.95 var(--f-titulo);letter-spacing:-.035em}
+.abre-preco span{display:block;margin-top:10px}
+.abre-texto{grid-column:7/13;display:grid;gap:18px;justify-items:start}
+.abre-texto p{max-width:44ch}
+.abre-texto .acoes{display:flex;align-items:center;gap:24px;flex-wrap:wrap;max-width:none}
+.abre-texto .acoes .link{padding:10px 0}
+.status{display:flex;align-items:center;gap:10px;font-size:var(--step-small)}
+.status b{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.6;flex:none}
+.status.aberto b{opacity:1;background:var(--amarelo)}
+
+/* clube: frase com o preço + simulador */
+.clube{background:var(--bg)}
+.clube h2{grid-column:1/-1;font-size:clamp(2.4rem,1rem + 6.4vw,8.25rem);line-height:.95;max-width:15ch}
+.clube h2 .bloco{background:var(--accent);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.clube .apoio{grid-column:1/7;margin-top:40px;font-size:var(--step-lead);line-height:1.4;max-width:34ch}
+.clube .apoio-b{grid-column:8/13;margin-top:40px;align-self:end;max-width:40ch}
+.monta{grid-column:1/6;margin-top:72px;display:grid;gap:32px;align-content:start}
+.monta fieldset{border:0}
+.monta legend{font:700 var(--step-lead)/1.1 var(--f-titulo);letter-spacing:-.02em;margin-bottom:14px}
+.planos{display:grid;gap:8px}
+.plano{position:relative;display:block;cursor:pointer}
+.plano input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.plano span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 18px;background:var(--surface);transition:background-color .15s ease-out}
+.plano span small{grid-column:1;font-size:var(--step-small);color:var(--muted)}
+.plano span b{font-weight:600}
+.plano span em{font-style:normal;grid-row:1/3;grid-column:2;align-self:center;font:700 var(--step-lead)/1 var(--f-titulo)}
+.plano:hover span{background:#2e2e2e}
+.plano input:checked+span{background:var(--ink);color:var(--preto)}
+.plano input:checked+span small{color:#3d3d3d}
+.plano input:focus-visible+span{outline:3px solid var(--amarelo);outline-offset:3px}
+.escolhas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.escolhas label{display:grid;gap:6px;font-size:var(--step-small);color:var(--muted);min-width:0}
+.escolhas select{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:0;background:var(--surface);color:var(--ink);font:400 var(--step-body)/1 var(--f-texto);cursor:pointer}
+.escolhas select:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.monta .btn{justify-self:start}
+.cartao-col{grid-column:7/13;margin-top:72px;min-width:0}
+
+/* o cartão do clube (fragmento do app) */
+[data-ui].cartao{background:#f2f2f2;color:#111;border-radius:10px;padding:24px;font-family:var(--f-texto);font-size:16px;max-width:520px}
+[data-ui] .ca-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+[data-ui] .ca-topo strong{font:700 20px/1.1 var(--f-titulo);letter-spacing:-.02em}
+[data-ui] .ca-topo span{font-variant-numeric:tabular-nums;color:#3d3d3d}
+[data-ui] .selos{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
+[data-ui] .selo{width:52px;height:52px;border-radius:50%;border:2px dashed #9a978e;display:grid;place-items:center;font:700 13px/1 var(--f-titulo);color:#6b685f}
+[data-ui] .selo.feito{border:3px solid var(--vermelho);color:var(--vermelho);transform:rotate(-12deg)}
+[data-ui] .ca-conta{color:#3d3d3d;font-size:15px}
+[data-ui] .ca-prox{margin-top:20px;background:#111;color:#fff;border-radius:6px;padding:16px}
+[data-ui] .ca-prox small{display:block;color:#c9c9c9;font-size:14px}
+[data-ui] .ca-prox b{display:block;font:700 22px/1.15 var(--f-titulo);letter-spacing:-.02em;margin-top:4px}
+[data-ui] .ca-lista{list-style:none;margin-top:14px}
+[data-ui] .ca-lista li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #dcd9d0;font-variant-numeric:tabular-nums}
+[data-ui] .ca-lista li span{color:#3d3d3d}
+[data-ui] .ca-rodape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #dcd9d0;font-size:15px}
+[data-ui] .ca-rodape b{color:var(--verde)}
+
+/* serviços: abas e faixas (campo azul) */
+.servicos{background:var(--azul);color:#fff}
+.serv-topo{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.serv-topo h2{font-size:var(--step-head)}
+.serv-topo h2 span{display:block;color:var(--azul-texto)}
+.abas{grid-column:1/3;margin-top:56px;display:grid;gap:6px;align-content:start;list-style:none}
+.abas button{width:100%;min-height:64px;padding:10px 16px;border:0;background:var(--azul-aba);color:#fff;text-align:left;font:700 var(--step-body)/1.1 var(--f-titulo);cursor:pointer;transition:background-color .15s ease-out}
+.abas button small{display:block;font:400 var(--step-small)/1.3 var(--f-texto);margin-top:2px}
+.abas button:hover{background:var(--azul-aba-2)}
+.abas button[aria-selected=true]{background:var(--preto)}
+.faixas{grid-column:3/13;margin-top:56px;min-width:0}
+.painel{display:grid;gap:4px}
+.js .painel[hidden]{display:none}
+.painel+.painel{margin-top:24px}
+.js .painel+.painel{margin-top:0}
+.faixa{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:center;min-height:76px;padding:12px 20px;background:var(--azul-faixa)}
+.faixa:nth-child(even){background:var(--azul-faixa-2)}
+.faixa .dur{font:700 var(--step-lead)/1 var(--f-titulo);font-variant-numeric:tabular-nums}
+.faixa b{display:block;font-weight:600}
+.faixa small{display:block;font-size:var(--step-small);color:var(--azul-texto-2)}
+.faixa .preco{font:700 var(--step-lead)/1 var(--f-titulo);text-align:right;white-space:nowrap}
+.painel h3{position:absolute;left:-9999px}
+.js .painel h3{position:absolute}
+
+/* como funciona: um cartão, quatro campos */
+.quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.campo{min-height:84svh;padding:28px clamp(16px,1.8vw,28px);position:relative;display:flex;flex-direction:column;min-width:0}
+.campo:nth-child(1){background:var(--amarelo);color:var(--preto)}
+.campo:nth-child(2){background:var(--verde);color:#fff}
+.campo:nth-child(3){background:var(--vermelho);color:#fff}
+.campo:nth-child(4){background:var(--surface);color:#fff}
+.campo h2{order:-2;font-size:var(--step-lead);text-transform:none;letter-spacing:-.02em;line-height:1.05}
+.campo .mini{margin-top:auto;margin-bottom:auto;align-self:center;transition:transform .15s ease-out}
+.campo:hover .mini{transform:translateY(-6px)}
+.campo p{order:-1;margin-top:20px;font:700 clamp(1.25rem,.9rem + 1vw,1.875rem)/1.1 var(--f-titulo);letter-spacing:-.02em;max-width:14ch}
+[data-ui].mini{width:min(260px,100%);background:#f2f2f2;color:#111;border-radius:8px;padding:16px;font-family:var(--f-texto);font-size:14px}
+[data-ui] .mi-t{display:flex;justify-content:space-between;gap:8px;font:700 15px/1.2 var(--f-titulo)}
+[data-ui] .mi-t span{font-variant-numeric:tabular-nums}
+[data-ui] .mi-s{display:flex;gap:6px;margin:12px 0}
+[data-ui] .mi-s b{width:30px;height:30px;border-radius:50%;border:2px dashed #9a978e}
+[data-ui] .mi-s b.f{border:2px solid var(--vermelho);transform:rotate(-12deg);background:#f6d4d4}
+[data-ui] .mi-l{color:#3d3d3d;font-size:13px;line-height:1.4}
+[data-ui] .mi-l b{color:#111;font-weight:600}
+
+/* equipe em peças de cor */
+.equipe{background:var(--azul);color:#fff}
+.equipe h2{grid-column:1/-1;font-size:var(--step-head)}
+.equipe .intro{grid-column:1/7;margin-top:20px;max-width:44ch}
+.pessoas{grid-column:1/-1;margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pessoa figure{aspect-ratio:4/5;background:var(--tint);overflow:hidden}
+.pessoa img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.pessoa h3{font-size:var(--step-lead);margin-top:12px;letter-spacing:-.02em}
+.pessoa p{font-size:var(--step-small);margin-top:4px;max-width:30ch}
+.pessoa .prox{color:var(--azul-texto-2)}
+.pessoa.texto{background:var(--preto);padding:20px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:auto}
+.pessoa.texto p{font-size:var(--step-body);max-width:none}
+
+/* foto de arquivo */
+.arquivo{background:var(--bg);min-height:0}
+.arquivo figure{grid-column:2/12}
+.arquivo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.arquivo figcaption{margin-top:16px;font-size:var(--step-small);color:var(--muted);max-width:60ch}
+
+/* endereço em linhas grandes */
+.contato{background:var(--verde);color:#fff;padding:0}
+.linhas{list-style:none}
+.linhas li{min-height:150px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--m) 24px;font:700 var(--step-head)/1 var(--f-titulo);letter-spacing:-.035em}
+.linhas li:nth-child(odd){background:var(--verde-2)}
+.linhas a{text-decoration:none}
+.linhas a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.linhas img{width:clamp(72px,9vw,128px);height:clamp(72px,9vw,128px);border-radius:50%;object-fit:cover;flex:none;margin-bottom:6px}
+.linhas .ola{background:var(--preto)!important}
+.redondo{display:inline-grid;place-items:center;width:.9em;height:.9em;border-radius:50%;background:var(--amarelo);color:var(--preto);transition:transform .2s ease-out;flex:none}
+.linhas a:hover .redondo{transform:translateX(8px)}
+.linhas .ola a{display:inline-flex;align-items:center;gap:24px}
+.pag{padding:28px var(--m) 32px;font-size:var(--step-body)}
+.link{text-decoration:underline;text-underline-offset:4px}
+
+/* rodapé: o telefone como título */
+footer{background:var(--amarelo);color:var(--preto);min-height:90svh;padding:40px var(--m) 28px;display:flex;flex-direction:column}
+.rod-topo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);font-size:var(--step-small)}
+.rod-topo p{grid-column:span 3}
+.rod-topo a.topo{grid-column:11/13;justify-self:end;padding:6px 0}
+.rod-fone{margin-top:auto;font:700 clamp(2.5rem,8.6vw,9rem)/.95 var(--f-titulo);letter-spacing:-.04em;text-decoration:none;display:inline-block;padding-top:80px;white-space:nowrap}
+.rod-fone:hover{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+.rod-meta{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);font-size:var(--step-small);align-items:start}
+.rod-meta>:nth-child(3){text-align:right}
+.creditos summary{cursor:pointer;padding:6px 0}
+.creditos p{margin-top:6px;max-width:56ch}
+
+@media (max-width:1100px){
+  .quatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .campo{min-height:64svh}
+  .pessoas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .monta,.cartao-col{grid-column:1/-1}
+  .cartao-col{margin-top:48px}
+}
+@media (max-width:760px){
+  .abre h1{margin-top:16vh}
+  .abre-preco,.abre-texto{grid-column:1/-1}
+  .abre-pe{gap:20px;padding-top:32px}
+  .abre-texto .btn{width:100%}
+  .abre-texto .acoes{gap:8px 24px}
+  .clube .apoio,.clube .apoio-b{grid-column:1/-1}
+  .clube .apoio-b{margin-top:16px}
+  .equipe .intro{grid-column:1/-1}
+  .monta{margin-top:48px}
+  .escolhas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .escolhas label:last-child{grid-column:1/-1}
+  .monta .btn{justify-self:stretch}
+  [data-ui].cartao{padding:18px}
+  .abas{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
+  .faixas{grid-column:1/-1;margin-top:12px}
+  .faixa{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 16px}
+  .faixa .dur{grid-column:1;font-size:var(--step-body)}
+  .faixa>div{grid-column:1}
+  .faixa .preco{grid-column:2;grid-row:1/3}
+  .serv-topo .btn{width:100%}
+  .quatro{grid-template-columns:minmax(0,1fr)}
+  .campo{min-height:0;padding:24px 20px 40px}
+  .campo .mini{align-self:flex-start;margin:28px 0 0}
+  .campo p{order:-1;margin-top:12px;font-size:var(--step-lead)}
+  .campo h2{order:-2}
+  .pessoas{gap:8px}
+  .pessoa h3{font-size:var(--step-body)}
+  .arquivo figure{grid-column:1/-1}
+  .linhas li{min-height:84px;padding-bottom:14px;font-size:clamp(1.6rem,8vw,2.6rem)}
+  .linhas img{display:none}
+  .linhas .ola{background:var(--preto)!important}
+  .rod-topo p{grid-column:1/-1}
+  .rod-topo a.topo{grid-column:1/-1;justify-self:start}
+  .rod-fone{font-size:10vw;max-width:100%}
+  .rod-meta{grid-template-columns:minmax(0,1fr)}
+  .rod-meta>:nth-child(3){text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="abre" aria-labelledby="t-hero">
+  <h1 id="t-hero" data-lista="textos.heroLinhas"><template><span data-texto="."></span></template></h1>
+  <div class="abre-pe">
+    <p class="abre-preco"><strong class="preco" id="preco-topo"></strong><span id="preco-clube"></span></p>
+    <div class="abre-texto">
+      <p data-texto="negocio.resumo"></p>
+      <p class="acoes"><a class="btn" id="agendar" data-wa="wa.agendar" data-texto="textos.botaoAgendar"></a><a class="link" href="#clube" data-se="clube.planos">Ver o clube</a></p>
+      <p class="status" id="status"><b></b><span></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="clube capitulo grade" id="clube" aria-labelledby="t-clube" data-se="clube.planos">
+  <h2 id="t-clube"><bdi id="clube-nome"></bdi>, <span class="bloco preco" id="clube-preco"></span> no mês</h2>
+  <p class="apoio" data-texto="clube.texto"></p>
+  <p class="apoio-b" data-texto="textos.clubeHistoria"></p>
+
+  <form class="monta" id="monta" method="get">
+    <fieldset>
+      <legend>Plano</legend>
+      <div class="planos" id="planos"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Seu horário fixo</legend>
+      <div class="escolhas">
+        <label>Dia<select id="m-dia" name="dia"></select></label>
+        <label>Hora<select id="m-hora" name="hora"></select></label>
+        <label><bdi data-texto="textos.profissional"></bdi><select id="m-barb" name="barbeiro"></select></label>
+      </div>
+    </fieldset>
+    <a class="btn verde" id="assinar" data-wa="wa.clube">Assinar pelo WhatsApp</a>
+  </form>
+
+  <div class="cartao-col">
+    <div class="cartao" data-ui aria-live="polite">
+      <div class="ca-topo"><strong id="c-plano"></strong><span id="c-valor"></span></div>
+      <div class="selos" id="c-selos"></div>
+      <p class="ca-conta" id="c-conta"></p>
+      <div class="ca-prox"><small>Próximo horário</small><b id="c-prox"></b></div>
+      <ul class="ca-lista" id="c-lista"></ul>
+      <div class="ca-rodape"><span id="c-renova"></span><span>Economia <b id="c-eco"></b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos capitulo grade" id="servicos" aria-labelledby="t-serv">
+  <div class="serv-topo">
+    <h2 id="t-serv"><span data-texto="textos.servicosTitulo.0"></span><bdi data-texto="textos.servicosTitulo.1"></bdi></h2>
+    <a class="btn" data-wa="wa.avulso">Agendar avulso</a>
+  </div>
+  <div class="abas" role="tablist" aria-label="Tipos de serviço" id="abas"></div>
+  <div class="faixas" id="faixas"></div>
+</section>
+
+<section class="quatro" aria-labelledby="t-como" data-se="clube.planos">
+  <div class="campo">
+    <h2 id="t-como" data-texto="textos.comoTitulo"></h2>
+    <div class="mini" data-ui><div class="mi-t"><bdi class="mi-nome"></bdi><span class="mi-valor"></span></div><div class="mi-s"></div><p class="mi-l">Sem horário ainda</p></div>
+    <p data-texto="textos.comoPassos.0"></p>
+  </div>
+  <div class="campo">
+    <div class="mini" data-ui><div class="mi-t"><bdi class="mi-nome"></bdi><span class="mi-valor"></span></div><div class="mi-s"></div><p class="mi-l"><b id="mi-quando"></b><br><bdi id="mi-quem"></bdi></p></div>
+    <p data-texto="textos.comoPassos.1"></p>
+  </div>
+  <div class="campo">
+    <div class="mini" data-ui><div class="mi-t"><bdi class="mi-nome"></bdi><span class="mi-conta"></span></div><div class="mi-s"></div><p class="mi-l">Próximo: <b id="mi-prox"></b></p></div>
+    <p data-texto="textos.comoPassos.2"></p>
+  </div>
+  <div class="campo">
+    <div class="mini" data-ui><div class="mi-t">Ciclo fechado<span class="mi-conta"></span></div><div class="mi-s"></div><p class="mi-l">Renovado no Pix, <b class="mi-valor"></b><br>Economia de <bdi id="mi-eco"></bdi></p></div>
+    <p data-texto="textos.comoPassos.3"></p>
+  </div>
+</section>
+
+<section class="equipe capitulo grade" aria-labelledby="t-equipe" data-se="equipe">
+  <h2 id="t-equipe" data-texto="textos.equipeTitulo"></h2>
+  <p class="intro" data-texto="textos.equipeTexto"></p>
+  <div class="pessoas" id="pessoas" data-lista="equipe">
+    <article class="pessoa texto" data-fixo><p data-texto="textos.equipeNota"></p><a class="link" href="#clube" style="color:#fff" data-se="clube.planos" data-texto="textos.equipeLink"></a></article>
+    <template><article class="pessoa"><figure><img data-foto=".foto" width="960" height="640" loading="lazy"></figure><h3 data-texto=".nome"></h3><p class="esp"></p><p class="prox">Vaga no clube: consulte</p></article></template>
+  </div>
+</section>
+
+<section class="arquivo capitulo grade" aria-label="Foto de arquivo" data-se="fotos.arquivo">
+  <figure data-sobe>
+    <img data-foto="fotos.arquivo" width="1920" height="1280" loading="lazy">
+    <figcaption data-texto="fotos.arquivo.legenda"></figcaption>
+  </figure>
+</section>
+
+<section class="contato" aria-label="Endereço e contato">
+  <ul class="linhas">
+    <li><span data-texto="negocio.nome"></span><img data-foto="fotos.contato" width="500" height="333" loading="lazy"></li>
+    <li><a data-attr="href:negocio.linkMapa" data-texto="negocio.endereco"></a></li>
+    <li><span data-texto="negocio.bairro"></span></li>
+    <li><span class="tab hor-curto"></span></li>
+    <li><a class="tab" data-tel data-texto="negocio.telefone"></a></li>
+    <li class="ola"><a data-wa="wa.agendar" id="ola">Agendar<span class="redondo" aria-hidden="true"><svg width="40%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+  </ul>
+  <p class="pag" data-texto="negocio.pagamento"></p>
+</section>
+</main>
+
+<footer>
+  <div class="rod-topo">
+    <p><strong data-texto="negocio.apelido"></strong>, <bdi data-texto="textos.rodapeTipo"></bdi></p>
+    <p><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></p>
+    <p class="hor-curto"></p>
+    <a class="topo" href="#t-hero">Voltar ao topo</a>
+  </div>
+  <a class="rod-fone tab" data-wa="" data-texto="negocio.telefone"></a>
+  <div class="rod-meta">
+    <span><a href="#clube" data-se="clube.planos">Clube</a><bdi data-se="clube.planos">, </bdi><a href="#servicos">Serviços</a><bdi data-se="negocio.linkInstagram">, </bdi><a data-se="negocio.linkInstagram" data-attr="href:negocio.linkInstagram">Instagram</a></span>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+    <span id="rod-ano"></span>
+  </div>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+// Clube (cartão de carimbos), abas de serviços, equipe e vagas: tudo lido de SITE.
+(function(){
+  var S=SITE,X=S.extra||{},EQ=S.equipe||[],SV=S.servicos||[],brl=MOTOR.brl,wa=MOTOR.wa;
+  var HOR=((S.horarios||{}).principal||{}).dias||{};
+  var C=S.clube||{},PLANOS=C.planos||[],U=X.unidade||{um:'',varios:''};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
+  var DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],DC=['dom','seg','ter','qua','qui','sex','sáb'];
+  var ORD=['Primeiro','Segundo','Terceiro','Quarto','Quinto','Sexto','Sétimo','Oitavo'],ORDF=['Primeira','Segunda','Terceira','Quarta','Quinta','Sexta','Sétima','Oitava'];
+  function nb(s){return String(s).replace(/R\$ /g,'R$ ')}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function min1(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+  function hd(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'')}
+  function dm(d){return d.getDate()+'/'+(d.getMonth()+1)}
+  function hash(n){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);return (n^(n>>>16))>>>0}
+  function quem(b){return (b.artigo?b.artigo+' ':'')+b.nome}
+  function opt(v,t,sel){var o=document.createElement('option');o.value=v;o.textContent=t;if(sel)o.selected=true;return o}
+  // dias seguidos viram "Seg a sex"; os soltos ficam separados por vírgula
+  function grupos(lista,chave){var ordem=[1,2,3,4,5,6,0],g=[];
+    ordem.forEach(function(d){var t=chave(d);if(t==null)return;var u=g[g.length-1];
+      if(u&&u.t===t&&ordem.indexOf(d)===ordem.indexOf(u.fim)+1)u.fim=d;else g.push({ini:d,fim:d,t:t})});
+    return g.map(function(x){var n=cap(DC[x.ini]);if(x.fim!==x.ini)n+=(ordem.indexOf(x.fim)-ordem.indexOf(x.ini)===1?' e ':' a ')+DC[x.fim];return {n:n,t:x.t}})}
+  function horCurto(){return grupos(null,function(d){var p=HOR[d];return p&&p.length?p.map(function(f){return hd(f[0])+'–'+hd(f[1])}).join(' e '):null}).map(function(x){return x.n+', '+x.t}).join('; ')}
+  function diasCurto(ds){return grupos(null,function(d){return ds.indexOf(d)>=0?'':null}).map(function(x){return x.n}).join(', ')}
+
+  // fonte com eixo de tamanho óptico (o motor pede só o peso)
+  var op=(S.tema||{}).opsz||{},fo=(S.tema||{}).fontes||{},lk=document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+  if(lk)Object.keys(op).forEach(function(k){if(!fo[k])return;var p=fo[k].split(':'),de='family='+p[0].replace(/ /g,'+')+':wght@'+p[1];
+    lk.href=lk.href.replace(de,'family='+p[0].replace(/ /g,'+')+':opsz,wght@'+p[1].split(';').map(function(w){return op[k]+','+w}).join(';'))});
+
+  var agora=new Date();
+  var st=window.statusAberto?statusAberto(HOR,agora):{aberto:false,texto:horCurto()};
+  var stEl=document.getElementById('status');stEl.querySelector('span').textContent=st.texto;if(st.aberto)stEl.classList.add('aberto');
+  document.querySelectorAll('.hor-curto').forEach(function(el){el.textContent=horCurto()});
+  document.getElementById('rod-ano').textContent=(S.negocio.bairro?S.negocio.bairro+', ':'')+agora.getFullYear();
+
+  // primeira tela: preço do primeiro serviço e do plano em destaque
+  var s0=SV[0],PD=PLANOS[X.planoDestaque]||PLANOS[0];
+  document.getElementById('preco-topo').textContent=s0?nb(s0.nome+' '+brl(s0.preco,true)):'';
+  document.getElementById('preco-clube').textContent=PD?nb('No clube, '+min1(PD.nome)+' por '+brl(PD.preco,true)+' ao mês'):'';
+
+  // clube: simulador e cartão
+  if(PD){
+    document.getElementById('clube-nome').textContent=PD.nome;
+    document.getElementById('clube-preco').textContent=nb(brl(PD.preco,true));
+    var ap=document.querySelector('.clube .apoio');ap.textContent=nb(ap.textContent);
+    var pl=document.getElementById('planos');
+    PLANOS.forEach(function(p,i){var l=document.createElement('label');l.className='plano';
+      l.innerHTML='<input type="radio" name="plano" value="'+i+'"'+(p===PD?' checked':'')+'><span><b></b><small></small><em class="preco"></em></span>';
+      l.querySelector('b').textContent=p.nome;l.querySelector('small').textContent=p.desc||'';l.querySelector('em').textContent=nb(brl(p.preco,true));pl.appendChild(l)});
+    var P0=X.clubePadrao||{},abertos=[1,2,3,4,5,6,0].filter(function(d){return HOR[d]&&HOR[d].length});
+    var sd=document.getElementById('m-dia'),sh=document.getElementById('m-hora'),sb=document.getElementById('m-barb');
+    abertos.forEach(function(d){sd.appendChild(opt(d,cap(DIAS[d]),d===P0.dia))});
+    (X.clubeHoras||[]).forEach(function(h){sh.appendChild(opt(h,hd(h),h===P0.hora))});
+    EQ.forEach(function(b,i){sb.appendChild(opt(i,b.nome,i===P0.profissional))});
+  }
+  var f=document.getElementById('monta');
+  function proxima(dia,hora){
+    var d=new Date(agora);d.setHours(Math.floor(hora),Math.round((hora%1)*60),0,0);
+    var add=(dia-d.getDay()+7)%7;
+    d.setDate(d.getDate()+add);
+    if(d<=new Date(agora.getTime()+2*3600e3))d.setDate(d.getDate()+7);
+    return d;
+  }
+  function conta(){
+    var ck=f.querySelector('[name=plano]:checked');if(!ck||!EQ.length)return;
+    var p=PLANOS[+ck.value],vezes=p.vezes||1,sem=p.semanas||1;
+    var dia=+document.getElementById('m-dia').value,hora=+document.getElementById('m-hora').value,b=EQ[+document.getElementById('m-barb').value];
+    var aviso='';
+    if(b.dias&&b.dias.indexOf(dia)<0){aviso=' ('+b.nome+' não atende '+DIAS[dia]+')'}
+    var d0=proxima(dia,hora),datas=[];
+    for(var i=0;i<vezes;i++){var d=new Date(d0);d.setDate(d0.getDate()+i*7*sem);datas.push(d)}
+    var renova=new Date(d0);renova.setDate(d0.getDate()+28);
+    document.getElementById('c-plano').textContent=C.titulo+', '+min1(p.nome);
+    document.getElementById('c-valor').textContent=brl(p.preco,true)+' por mês';
+    document.getElementById('c-selos').innerHTML=datas.map(function(d){return '<span class="selo">'+dm(d)+'</span>'}).join('');
+    document.getElementById('c-conta').textContent='0 de '+vezes+' '+U.varios+(U.feminino?' usadas':' usados')+' neste ciclo';
+    document.getElementById('c-prox').textContent=cap(DIAS[dia])+', '+dm(d0)+' às '+hd(hora)+' com '+quem(b)+aviso;
+    document.getElementById('c-lista').innerHTML=datas.map(function(d,i){return '<li>'+((U.feminino?ORDF:ORD)[i]||(i+1)+(U.feminino?'ª':'º'))+' '+esc(U.um)+'<span>'+DIAS[d.getDay()]+', '+dm(d)+', '+hd(hora)+'</span></li>'}).join('');
+    document.getElementById('c-renova').textContent='Renova em '+dm(renova)+', no Pix';
+    document.getElementById('c-eco').textContent=p.avulso?brl(p.avulso-p.preco,true)+' por mês':'–';
+    var masc=dia===6||dia===0;
+    var quando=sem===2?'a cada 15 dias, '+(masc?'no ':'na ')+DIAS[dia]:(masc?'todo ':'toda ')+DIAS[dia];
+    var msg=(S.wa.clube||'').replace('{plano}',min1(p.nome)).replace('{valor}',brl(p.preco,true)).replace('{quem}',quem(b)).replace('{quando}',quando).replace('{hora}',hd(hora)).replace('{data}',dm(d0));
+    document.getElementById('assinar').href=wa(msg);
+  }
+  f.addEventListener('change',conta);conta();
+
+  // como funciona: os quatro cartõezinhos seguem o plano em destaque e o horário padrão
+  if(PD){
+    var v=PD.vezes||1,P0b=X.clubePadrao||{},bP=EQ[P0b.profissional]||EQ[0],dP=P0b.dia;
+    var mascP=dP===6||dP===0,metade=Math.floor(v/2);
+    document.querySelectorAll('.quatro .mi-nome').forEach(function(e){e.textContent=PD.nome});
+    document.querySelectorAll('.quatro .mi-valor').forEach(function(e){e.textContent=brl(PD.preco,true)});
+    var mcs=document.querySelectorAll('.quatro .mi-conta');mcs[0].textContent=metade+' de '+v;mcs[1].textContent=v+' de '+v;
+    document.querySelectorAll('.quatro .mi-s').forEach(function(e,k){var n=k===2?metade:k===3?v:0,h='';for(var i=0;i<v;i++)h+='<b'+(i<n?' class="f"':'')+'></b>';e.innerHTML=h});
+    if(dP!=null&&P0b.hora!=null){
+      document.getElementById('mi-quando').textContent=(mascP?'Todo ':'Toda ')+DIAS[dP]+', '+hd(P0b.hora);
+      document.getElementById('mi-prox').textContent=DIAS[dP]+', '+hd(P0b.hora);
+    }
+    document.getElementById('mi-quem').textContent=bP?'com '+quem(bP):'';
+    document.getElementById('mi-eco').textContent=PD.avulso?brl(PD.avulso-PD.preco,true):'–';
+  }
+
+  // equipe: cor de fundo da foto, especialidade + dias, e vagas no clube (simulado, muda por semana)
+  var tints=['var(--vermelho)','var(--amarelo)','var(--verde)'];
+  var semana=Math.floor(agora.getTime()/6048e5);
+  document.querySelectorAll('#pessoas .pessoa:not(.texto)').forEach(function(a,b){
+    var B=EQ[b];a.querySelector('figure').style.setProperty('--tint',tints[b%3]);
+    a.querySelector('.esp').textContent=[B.desc,B.dias&&B.dias.length?diasCurto(B.dias):''].filter(Boolean).join('. ')+'.';
+    var vg=hash(semana*13+b*7)%4,pr=a.querySelector('.prox');
+    if(PLANOS.length)pr.textContent=vg?vg+(vg>1?' vagas':' vaga')+' no clube esta semana':'Clube lotado, só avulso';else pr.remove();
+  });
+
+  // abas de serviços: uma por grupo
+  var abasEl=document.getElementById('abas'),fxs=document.getElementById('faixas'),gs=[],gi={};
+  SV.forEach(function(s){var g=s.grupo||'Serviços';if(!(g in gi)){gi[g]=gs.length;gs.push({t:g,it:[]})}gs[gi[g]].it.push(s)});
+  gs.forEach(function(g,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='aba-'+i;b.setAttribute('aria-controls','p-'+i);
+    b.textContent=g.t;var sm=document.createElement('small');sm.textContent=g.it.length+(g.it.length>1?' serviços':' serviço');b.appendChild(sm);abasEl.appendChild(b);
+    var p=document.createElement('div');p.className='painel';p.id='p-'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','aba-'+i);
+    var h=document.createElement('h3');h.textContent=g.t;p.appendChild(h);
+    g.it.forEach(function(s){var fx=document.createElement('div');fx.className='faixa';
+      fx.innerHTML='<span class="dur"></span><div><b></b><small></small></div><span class="preco"></span>';
+      fx.querySelector('.dur').textContent=s.duracao?s.duracao+' min':'';fx.querySelector('b').textContent=s.nome;fx.querySelector('small').textContent=s.desc||'';fx.querySelector('.preco').textContent=nb(brl(s.preco,true));p.appendChild(fx)});
+    fxs.appendChild(p);
+  });
+  var abas=[].slice.call(abasEl.querySelectorAll('[role=tab]')),paineis=abas.map(function(a){return document.getElementById(a.getAttribute('aria-controls'))});
+  function abre(i,foco){abas.forEach(function(a,k){a.setAttribute('aria-selected',k===i);a.tabIndex=k===i?0:-1;paineis[k].hidden=k!==i});if(foco)abas[i].focus()}
+  abas.forEach(function(a,i){a.addEventListener('click',function(){abre(i)});a.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();abre((i+1)%abas.length,true)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();abre((i+abas.length-1)%abas.length,true)}})});
+  if(abas.length)abre(0);
+})();
+</script>
+</body>
+</html>

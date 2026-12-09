@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1350">
+<title>Série 1, post 2, tela 4: pedido montado</title>
+<!-- Prints e exportação: veja o topo de p2.css. Chamadas: bottom = 1350 - y do alvo; width = x do alvo - 72. -->
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+window.POST = {
+  posicao: [4, 5],
+  titulo: "Entrega, total e pagamento",
+  texto: "O cliente escolhe o bairro, a taxa entra na conta e ele marca Pix, cartão ou dinheiro.",
+  c1: "A taxa do bairro já vem somada",
+  c2: "O total aparece antes do envio",
+  print: "file:///C:/Users/Micro/AppData/Local/Temp/claude/s/597970895266/scratchpad/posts-serie1/prints/pedido-rot-tipo.png"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../post.css">
+<link rel="stylesheet" href="serie.css">
+<link rel="stylesheet" href="p2.css">
+</head>
+<body class="feed">
+<main id="arte">
+  <div class="topo-pos" data-posicao aria-hidden="true"></div>
+  <h1 class="titulo com-ponto" data-campo="titulo"></h1>
+  <p class="texto" data-campo="texto"></p>
+  <div class="fone"><div class="tela" data-print="print" data-vazio="Print do webcardápio"></div></div>
+  <p class="chamada" style="bottom:466px;width:540px"><span data-campo="c1"></span></p>
+  <p class="chamada" style="bottom:90px;width:540px"><span data-campo="c2"></span></p>
+  <div class="emenda esq" style="top:300px"></div>
+  <div class="emenda dir" style="top:700px"></div>
+</main>
+<script src="../post.js"></script>
+<script src="serie.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Série 1 (apresentação, webcardápio D, chamada). Carrega depois de ../post.css. */
+.topo-pos{position:absolute;left:72px;top:72px;display:flex;gap:12px}
+.topo-pos span{width:28px;height:28px;background:var(--grafite)}
+.topo-pos span.atual{background:var(--amarelo)}
+.papel .topo-pos span{background:var(--nevoa)}
+.papel .topo-pos span.atual{background:var(--tinta)}
+
+/* emenda: o ponto da marca cortado ao meio entre duas telas do carrossel (mesma altura nas duas) */
+.emenda{position:absolute;width:120px;height:120px;background:var(--amarelo)}
+.papel .emenda,.amarelo .emenda{background:var(--tinta)}
+.emenda.dir{right:-60px}
+.emenda.esq{left:-60px}
+
+/* ícones desenhados na mesma grade dos ícones da marca (30 x 30, cantos de 3) */
+.ico{display:block;flex:none}
+.ico path{fill:var(--amarelo)}
+.papel .ico path,.amarelo .ico path{fill:var(--tinta)}
+
+/* chamadas apontando para a tela do celular: texto em cima, fio até a borda da tela */
+.chamada{position:absolute;left:72px;width:520px;font-size:40px;line-height:1.12;font-weight:700;font-stretch:88%;letter-spacing:-.01em;padding-bottom:16px;border-bottom:4px solid var(--tinta)}
+.chamada::after{content:"";position:absolute;right:-10px;bottom:-12px;width:20px;height:20px;background:var(--tinta)}
+.chamada span{display:block;max-width:420px}
+
+/* Archivo condensada com tracking negativo cola as palavras: abre um pouco o espaço entre elas */
+.titulo,.lista li,.passos span{word-spacing:.08em}

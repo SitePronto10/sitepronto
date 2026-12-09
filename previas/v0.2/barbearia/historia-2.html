@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, serviços, equipe, história e fotos.
+     Preços em número (40 = R$ 40,00). Horários em horas decimais
+     (18.5 = 18h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Barbearia Correia & Filho",
+    apelido: "Correia & Filho",         // nome curto: topo, título grande e mensagens
+    tipo: "barbearia",
+    schema: "HairSalon",                // tipo do Google: HairSalon, BeautySalon...
+    resumo: "Barbearia na Rua dos Tropeiros, 88, no Jardim Paraúna. Cada corte anotado no livro da casa desde 1963.",
+    endereco: "Rua dos Tropeiros, 88",
+    bairro: "Jardim Paraúna",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000042",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0042",        // como aparece na tela
+    instagram: "@correiaefilho",        // deixe "" para esconder
+    linkInstagram: "#",
+    linkMapa: "#",
+    pagamento: "Pix, cartão de débito e crédito, ou dinheiro"
+  },
+  meta: {
+    titulo: "Barbearia Correia & Filho · desde 1963 (prévia)",
+    descricao: "Barbearia na Rua dos Tropeiros, 88, Jardim Paraúna. Cada corte anotado no livro da casa desde 1963. Corte a R$ 40. Agende pelo WhatsApp."
+  },
+  tema: {
+    // "field" é o fundo verde-petróleo; bg/surface/paper-2/paper-3 são os papéis (e os livros da primeira tela) por cima dele
+    cores: {
+      bg: "#f7f9f8", surface: "#ebf0ee", ink: "#06525c", muted: "#2f737d", accent: "#06525c", "accent-ink": "#f7f9f8",
+      field: "#06525c", "field-ink": "#f7f9f8", "field-2": "#0b6670", "paper-2": "#d6e3e0", "paper-3": "#f0f4f3"
+    },
+    fontes: { titulo: "Bebas Neue:400", texto: "Crimson Pro:400;600" },
+    reserva: { titulo: "Impact, sans-serif", texto: "Georgia, serif" }  // fontes usadas enquanto as do Google carregam
+  },
+  horarios: {
+    principal: { rotulo: "Barbearia", dias: { 1: [[8.5, 18.5]], 2: [[8.5, 18.5]], 3: [[8.5, 18.5]], 4: [[8.5, 18.5]], 5: [[8.5, 18.5]], 6: [[8, 14]] } }
+  },
+  wa: {
+    pedido: "Olá, quero agendar um corte na Correia & Filho. Qual horário tem livre?",   // botão da primeira tela
+    // formulário "Anote o seu horário": {nome}, {servico} e {quando} são preenchidos pela página
+    agendar: "Olá, {nome}Quero agendar {servico} na Correia & Filho{quando}. Tem horário?"
+  },
+  // Serviços: o primeiro aparece na primeira tela. duracao em minutos.
+  // categoria: a tabela abre um bloco novo cada vez que a categoria muda.
+  servicos: [
+    { nome: "Corte", desc: "Tesoura ou máquina, com lavagem", preco: 40, duracao: 35, categoria: "Cabelo" },
+    { nome: "Corte infantil", desc: "Até 12 anos", preco: 35, duracao: 30, categoria: "Cabelo" },
+    { nome: "Pezinho", desc: "Nuca e costeleta, entre um corte e outro", preco: 15, duracao: 15, categoria: "Cabelo" },
+    { nome: "Barba na navalha", desc: "Toalha quente e navalha", preco: 30, duracao: 30, categoria: "Barba e rosto" },
+    { nome: "Sobrancelha", desc: "Na navalha", preco: 12, duracao: 10, categoria: "Barba e rosto" },
+    { nome: "Corte e barba", desc: "Os dois na mesma cadeira", preco: 65, duracao: 60, categoria: "Barba e rosto" }
+  ],
+  // Plano mensal (opcional): bloco próprio na tabela, com o título abaixo. planos: [] esconde.
+  // inclui: o que aparece na coluna "Tempo" e no formulário.
+  clube: {
+    titulo: "Mensal", texto: "",
+    planos: [ { nome: "Caderneta do mês", preco: 140, desc: "Quatro cortes no mês, anotados na sua página do livro", inclui: "4 cortes" } ]
+  },
+  equipe: [
+    { nome: "Antônio Correia", papel: "barbeiro e dono", dias: [1, 2, 3, 4, 5], desc: "Corte social e barba na navalha. Segunda a sexta." },
+    { nome: "Lucas Ferreira", papel: "barbeiro", dias: [2, 3, 4, 5, 6], desc: "Degradê, corte na máquina e barba. Terça a sábado." },
+    { nome: "Bruna Matos", papel: "barbeira", dias: [1, 2, 3, 4, 5, 6], desc: "Corte infantil, sobrancelha e pezinho. Segunda a sábado." }
+  ],
+  // Galeria (opcional): nomes de fotos de "fotos". Cada foto ganha uma etiqueta com legenda, local e licença. [] esconde.
+  galeria: ["hotel", "singapura", "amsterda", "constantinopla", "navalha", "caneca", "cadeira", "museu"],
+  textos: {
+    // abas dos livros da primeira tela (levam à história, aos preços e à equipe)
+    abaHistoria: "Livro 1, história",
+    abaPrecos: "Livro 4, preços",
+    abaEquipe: "Livro 6, equipe",
+    corteDetalhe: "{duracao} minutos, com lavagem.",   // embaixo do preço do primeiro serviço
+    historiaTitulo: "Livro de ocorrências",
+    historiaIntro: "Seu Joaquim anotava mais do que cortes. Estas são as linhas que contam a casa, copiadas dos sete livros que ficam na prateleira de cima.",
+    precosTitulo: "Tabela da casa",
+    precosNota: "Preço e tempo de cada serviço. Pix, débito, crédito e dinheiro.",
+    galeriaTitulo: "Do arquivo do ofício",
+    galeriaTexto: "Fotos de arquivo de barbearias e ruas antigas, para mostrar o mundo em que a casa nasceu. Nenhuma é da Correia & Filho.",
+    agendarTitulo: "Anote o seu horário",
+    agendarTexto: "Preencha como se fosse a próxima linha do livro. A mensagem vai pronta para o WhatsApp, e a gente confirma o horário por lá.",
+    agendarNome: "Como anotamos no livro",        // dica dentro do campo do nome
+    agendarLinha: "Livro 7, próxima linha",
+    versoTitulo: "Até a próxima linha",
+    comoChegar: "A porta de vidro fica entre a padaria e a loja de ferragens. Estacionamento na rua, sem zona azul aos sábados.",
+    desde: "barbearia desde 1963"                  // no pé da página, depois do nome curto
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // local e licenca: só a etiqueta da galeria usa. Entradas que são só um nome apontam para outra foto.
+  fotos: {
+    deseronto: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Interior_view_of_Edward_Cole%27s_barber_shop_on_the_south_side_of_Main_Street%2C_Deseronto%2C_Ontario._There_is_a_glass-topped_wooden_cabinet_on_the_right_hand_side_of_the_shop%2C_holding_pipes_and_cigars%2C_%2821423524579%29.jpg/960px-thumbnail.jpg", alt: "Foto de arquivo: interior de barbearia antiga com balcão de vidro", legenda: "Foto de arquivo: barbearia em Deseronto, Canadá. Não é a Correia & Filho.", credito: "“Interior view of Edward Cole's barber shop”, Deseronto Archives, domínio público" },
+    semnome: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Unidentified_barber_shop_interior_with_barbers%2C_customers%2C_and_a_shoe_shine_man._-_DPLA_-_680c680f28680888e03d121a7ec0ae21.jpg/960px-Unidentified_barber_shop_interior_with_barbers%2C_customers%2C_and_a_shoe_shine_man._-_DPLA_-_680c680f28680888e03d121a7ec0ae21.jpg", alt: "Foto de arquivo: salão de barbearia antiga com barbeiros, clientes e um engraxate", legenda: "Foto de arquivo: barbearia não identificada, EUA, início do século XX.", credito: "“Unidentified barber shop interior with barbers, customers, and a shoe shine man”, autor desconhecido, domínio público" },
+    hotel: { src: "https://upload.wikimedia.org/wikipedia/commons/9/95/Stag_Hotel_Barber_Shop_-_DPLA_-_7d65b03356586893421d77df4eee3d8f.jpg", alt: "Foto de arquivo: barbearia de hotel com barbeiros e clientes", legenda: "Barbearia de hotel", local: "EUA", licenca: "domínio público", credito: "“Stag Hotel Barber Shop”, autor desconhecido, domínio público" },
+    singapura: { src: "https://upload.wikimedia.org/wikipedia/commons/a/aa/A_barber_shop_in_Singapore%2C_1940_%2827303621921%29.jpg", alt: "Foto de arquivo: barbearia aberta para a rua em Singapura", legenda: "Barbearia de rua", local: "Singapura, 1940", licenca: "ANMM", credito: "“A barber shop in Singapore, 1940”, Australian National Maritime Museum, domínio público" },
+    amsterda: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Barbershop_early_20th_century_%28Amsterdam%29.jpg/960px-Barbershop_early_20th_century_%28Amsterdam%29.jpg", alt: "Foto de arquivo: barbearia do início do século XX com cadeira e espelhos", legenda: "Salão do início do século XX", local: "Amsterdã", licenca: "domínio público", credito: "“Barbershop early 20th century (Amsterdam)”, Mork, domínio público" },
+    constantinopla: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Barbers_near_Seraskerat%2C_Constantinople%2C_Turkey%2C_ca._1895.jpg/960px-Barbers_near_Seraskerat%2C_Constantinople%2C_Turkey%2C_ca._1895.jpg", alt: "Foto de arquivo: barbeiros atendendo ao ar livre numa rua de Constantinopla", legenda: "Barbeiros na rua", local: "Constantinopla, c. 1895", licenca: "domínio público", credito: "“Barbers near Seraskerat, Constantinople, ca. 1895”, autor desconhecido, domínio público" },
+    navalha: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Razor_and_strop.JPG/960px-Razor_and_strop.JPG", alt: "Foto de arquivo: navalha aberta sobre uma tira de couro para afiar", legenda: "Navalha e couro de afiar", local: "o ofício", licenca: "Dr.K., CC BY-SA", credito: "“Razor and strop”, Dr.K., CC BY-SA 3.0" },
+    caneca: { src: "https://images.metmuseum.org/CRDImages/ad/original/132025.jpg", alt: "Foto de museu: caneca de barbear de estanho", legenda: "Caneca de barbear", local: "The Met", licenca: "CC0", credito: "“Shaving Mug”, George Richardson, The Metropolitan Museum of Art, CC0" },
+    cadeira: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Barber_Chair_%28Weatherly_Building%29.jpg/960px-Barber_Chair_%28Weatherly_Building%29.jpg", alt: "Foto de arquivo: cadeira de barbeiro antiga, cromada e estofada", legenda: "Cadeira antiga", local: "EUA", licenca: "Visitor7, CC BY-SA", credito: "“Barber Chair (Weatherly Building)”, Visitor7, CC BY-SA 3.0" },
+    museu: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Black_Diamond_Historical_Museum_-_barbershop_01.jpg/960px-Black_Diamond_Historical_Museum_-_barbershop_01.jpg", alt: "Foto de museu: barbearia montada em museu histórico, com cadeira e espelho", legenda: "Barbearia de museu", local: "Black Diamond, EUA", licenca: "J. Mabel, CC BY-SA", credito: "“Black Diamond Historical Museum, barbershop”, Joe Mabel, CC BY-SA 4.0" },
+    selo: "caneca"                      // foto pequena do "selo" no cartão-postal do rodapé
+  },
+  aviso: "Exemplo fictício: a barbearia, as pessoas, a rua e o bairro são fictícios. As fotos são de arquivo e de museu, via Wikimedia Commons e The Met, mostram o ofício e a cidade e não esta barbearia.",
+  extra: {
+    // História da casa, como linhas do livro de ocorrências. ano é texto livre ("02/03/1963", "1968").
+    // titulo é opcional (sai em negrito antes do texto). As fotos das linhas que têm foto ficam ao lado da tabela.
+    historia: [
+      { ano: "02/03/1963", titulo: "", texto: "Joaquim Correia abre a barbearia na garagem alugada do nº 88, com uma cadeira. Primeiro corte anotado às 8h40.", foto: "deseronto" },
+      { ano: "1968", titulo: "", texto: "Segunda cadeira, comprada usada de um salão que fechava no centro da cidade.", foto: "semnome" },
+      { ano: "1975", titulo: "", texto: "O filho Antônio, com 17 anos, começa a cortar aos sábados. A placa ganha o “& Filho”." },
+      { ano: "1989", titulo: "", texto: "Começa o livro 4. A rua é asfaltada e a casa ganha a porta de vidro que está lá até hoje." },
+      { ano: "1996", titulo: "", texto: "Seu Joaquim se aposenta. Antônio fica com a chave e com a mania do pai de anotar tudo." },
+      { ano: "2014", titulo: "", texto: "Lucas Ferreira entra como aprendiz. Corta o primeiro cliente sozinho em 2016." },
+      { ano: "2019", titulo: "", texto: "Começa o livro 7, o atual. A agenda vai para o WhatsApp, mas o caderno continua no balcão." },
+      { ano: "2022", titulo: "", texto: "Chega a Bruna Matos, para corte infantil e sobrancelha." }
+    ],
+    // Preços que aparecem ao lado do primeiro serviço na primeira tela: rótulo curto + nome do serviço da lista.
+    outrosPrecos: [ { rotulo: "Barba", servico: "Barba na navalha" }, { rotulo: "corte e barba", servico: "Corte e barba" } ],
+    // Carta do dono (opcional; null esconde)
+    carta: {
+      texto: [
+        "Meu pai tinha uma regra: corte que não está no livro não aconteceu. Ele escrevia a data, o nome, o serviço e o valor, com a mesma caneta azul, até o dia em que parou de cortar.",
+        "Eu peguei a tesoura com dezessete anos e o caderno com trinta e oito. Hoje o horário chega pelo WhatsApp, mas a linha continua sendo escrita no livro 7, em cima do balcão.",
+        "Se você corta aqui há tempo, pode pedir para ver a sua página. Tem cliente que aparece no livro 2."
+      ],
+      nome: "Antônio Correia",
+      papel: "barbeiro desde 1975, dono desde 1996"
+    }
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --bg:#f7f9f8;--surface:#ebf0ee;--ink:#06525c;--muted:#2f737d;--accent:#06525c;--accent-ink:#f7f9f8;
+  --field:#06525c;--field-ink:#f7f9f8;--field-2:#0b6670;--paper-2:#d6e3e0;--paper-3:#f0f4f3;
+  --step-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --step-body:clamp(1.125rem,1.06rem + .25vw,1.25rem);
+  --step-lead:clamp(1.375rem,1.2rem + .7vw,1.75rem);
+  --step-head:clamp(2.75rem,1.6rem + 4.6vw,5.5rem);
+  --step-huge:clamp(4.25rem,1rem + 11.5vw,11rem);
+  --m:clamp(20px,3vw,40px);
+  --display:var(--fonte-titulo,"Bebas Neue",Impact,sans-serif);--text:var(--fonte-texto,"Crimson Pro",Georgia,serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--field);color:var(--ink);font:400 var(--step-body)/1.45 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:.88;text-transform:uppercase;text-wrap:balance}
+p{text-wrap:pretty}
+.tab,.preco{font-variant-numeric:tabular-nums lining-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--text);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease-out,background-color .15s ease-out}
+.btn:hover{background:#0a6873}.btn:active{transform:scale(.97)}
+.btn.claro{background:var(--bg);color:var(--ink)}.btn.claro:hover{background:#fff}
+.js [data-sobe]>*{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js [data-sobe].visto>*{opacity:1;transform:none}
+/* dentes: meia-lua recortada na borda do papel */
+.dentes{display:flex;justify-content:space-between;height:12px;overflow:hidden}
+.dentes i{flex:0 0 24px;height:24px;border-radius:50%;background:var(--field);margin-top:-12px}
+.dentes.baixo i{margin-top:0}
+
+/* primeira tela: os livros da casa */
+.hero{min-height:100svh;display:flex;flex-direction:column;color:var(--field-ink);overflow:hidden}
+.topo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--m);font-size:var(--step-small)}
+.topo .marca{grid-column:2;font-family:var(--display);font-size:var(--step-lead);letter-spacing:.02em}
+.topo a{justify-self:end;padding:10px 0;text-decoration:none}.topo a:hover{text-decoration:underline}
+.titulo{text-align:center;padding:clamp(28px,6vh,72px) var(--m) 0}
+.titulo h1{font-size:var(--step-huge)}
+.titulo p{max-width:46ch;margin:18px auto 0;font-size:var(--step-lead);line-height:1.3}
+.livros{position:relative;flex:1;min-height:500px;margin-top:clamp(32px,6vh,64px)}
+.livro{position:absolute;left:7%;right:7%;top:calc(var(--i) * 64px);bottom:0;background:var(--cor);color:var(--ink);text-decoration:none;transition:transform .25s ease-out}
+a.livro:hover{transform:translateY(-10px)}
+.livro .aba{position:absolute;bottom:100%;left:var(--x);height:42px;min-width:120px;padding:10px 34px 0;background:var(--cor);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%);font:600 var(--step-body)/1.2 var(--text);white-space:nowrap}
+.livro.frente{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding:40px clamp(24px,4vw,56px)}
+.livro.frente .preco{font-family:var(--display);font-size:var(--step-head);line-height:.9}
+.livro.frente .det{margin-top:10px;max-width:34ch}
+.status{font-size:var(--step-body);margin-top:6px}
+.livro.frente .acao{display:grid;gap:12px;justify-items:start}
+
+/* folha de preços */
+.folha{background:var(--bg);color:var(--ink);max-width:760px;margin:0 auto}
+.folha .miolo{padding:56px clamp(20px,5vw,64px) 48px}
+.precos{padding:180px var(--m) 0}
+.precos h2,.ocorr h2{font-size:var(--step-head);text-align:center}
+.folha .nota{text-align:center;margin:14px auto 0;max-width:40ch}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+caption{text-align:left;font:600 var(--step-lead)/1.2 var(--text);padding:40px 0 8px}
+th,td{padding:12px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--paper-2)}
+th{font-weight:400;color:var(--muted);font-size:var(--step-small)}
+td.n,th.n{text-align:right;white-space:nowrap;padding-left:16px}
+td small{display:block;color:var(--muted);font-size:var(--step-small)}
+.folha .horas{text-align:center;margin-top:40px}
+
+/* livro de ocorrências */
+.ocorr{padding:180px var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.ocorr .folha{grid-column:1/9;max-width:none;margin:0}
+.ocorr .lado{grid-column:9/13;display:grid;gap:40px;position:sticky;top:40px}
+.ocorr .lado figure{background:var(--bg);padding:10px 10px 12px}
+.ocorr .lado img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.ocorr .lado figcaption,.tile figcaption{font-size:var(--step-small);color:var(--muted);margin-top:8px;line-height:1.35}
+.ocorr td:first-child{width:8.5ch;font-weight:600;padding-right:16px;white-space:nowrap}
+.ocorr .intro{max-width:52ch;margin:16px auto 0;text-align:center}
+
+/* carta */
+.carta{padding:180px var(--m) 0}
+.carta .folha{max-width:640px}
+.carta .miolo{padding:56px clamp(20px,5vw,60px)}
+.carta p+p{margin-top:1em}
+.carta .ass{margin-top:28px;font-weight:600;font-size:var(--step-lead)}
+.carta .ass span{display:block;font-weight:400;font-size:var(--step-small);color:var(--muted)}
+.equipe{list-style:none;margin-top:36px;display:grid;gap:14px}
+.equipe b{font-weight:600}
+.canhoto{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:22px clamp(20px,5vw,60px);background:var(--bg);border-top:5px dotted var(--field)}
+
+/* galeria: fotos com etiqueta */
+.galeria{background:var(--bg);margin-top:180px;padding:140px var(--m) 160px}
+.galeria h2{font-size:var(--step-head)}
+.galeria .intro{margin-top:14px;max-width:52ch}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 12px;margin-top:48px}
+.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.tile .etq{background:var(--e);color:var(--et);padding:12px;min-height:92px;display:grid;align-content:space-between;gap:6px;font-size:var(--step-small);line-height:1.3}
+.tile .etq b{font-weight:600}
+.tile .etq span{display:flex;justify-content:space-between;gap:8px}
+
+/* cupom: anote seu horário */
+.cupom{padding:160px var(--m) 0}
+.cupom .cartao{max-width:1100px;margin:0 auto;background:var(--bg);display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);position:relative}
+.cupom .cartao::before,.cupom .cartao::after{content:"";position:absolute;left:calc(46% - 14px);width:28px;height:28px;border-radius:50%;background:var(--field)}
+.cupom .cartao::before{top:-14px}.cupom .cartao::after{bottom:-14px}
+.cupom .esq{padding:48px clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.cupom h2{font-size:var(--step-head)}
+.cupom .dir{padding:48px clamp(20px,4vw,48px);border-left:5px dotted var(--field)}
+.campos{display:grid;gap:14px}
+.campos label{display:block;font-size:var(--step-small);margin-bottom:6px}
+.campos input,.campos select{width:100%;min-height:52px;padding:0 14px;font:400 var(--step-body)/1 var(--text);color:var(--ink);background:var(--surface);border:0;border-radius:0;appearance:none}
+.campos select{background-image:none}
+.linha{margin-top:24px;background:var(--surface);padding:16px}
+.linha table td{border-bottom:0;padding:4px 0}
+.linha .rot{font-size:var(--step-small);color:var(--muted);margin-bottom:4px}
+.cupom .btn{width:100%;margin-top:18px}
+
+/* verso */
+.verso{padding:180px var(--m) 32px}
+.verso .postal{max-width:1100px;margin:0 auto;background:var(--bg)}
+.verso .corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:48px clamp(20px,4vw,56px) 24px}
+.verso h2{font-size:var(--step-head)}
+.verso .msg p{margin-top:14px;max-width:40ch}
+.verso .end{position:relative;display:grid;gap:12px;align-content:start;padding-top:8px}
+.verso .selo{justify-self:end;width:96px;background:var(--bg);padding:6px;outline:2px dashed var(--muted);outline-offset:-2px}
+.verso .selo img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:grayscale(1)}
+.verso .end a{text-underline-offset:3px}
+.creditos{font-size:var(--step-small);color:var(--muted);padding:0 clamp(20px,4vw,56px) 28px}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:8px}
+.imprenta{text-align:center;font-size:var(--step-small);color:var(--field-ink);margin-top:28px}
+
+@media (max-width:900px){
+  .ocorr{grid-template-columns:minmax(0,1fr)}
+  .ocorr .folha,.ocorr .lado{grid-column:1}
+  .ocorr .lado{position:relative;top:0;grid-template-columns:1fr 1fr;gap:12px}
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}
+  .cupom .cartao{grid-template-columns:minmax(0,1fr)}
+  .cupom .cartao::before,.cupom .cartao::after{display:none}
+  .cupom .dir{border-left:0;border-top:5px dotted var(--field)}
+  .verso .corpo{grid-template-columns:minmax(0,1fr)}
+  .verso .selo{width:72px}
+}
+@media (max-width:640px){
+  .titulo h1{font-size:17vw}
+  .livros{min-height:470px}
+  .livro{left:0;right:0;top:calc(var(--i) * 50px)}
+  .livro .aba{height:34px;min-width:72px;padding:8px 18px 0;font-size:var(--step-small)}
+  .livro.frente{grid-template-columns:minmax(0,1fr);padding:28px 20px;align-items:start;align-content:start}
+  .livro.frente .btn{width:100%}
+  .livro.frente .acao{justify-items:stretch}
+  .precos,.ocorr,.carta{padding-top:120px}
+  .galeria{margin-top:120px;padding:96px var(--m) 112px}
+  .cupom{padding-top:120px}
+  .cupom .cartao::before,.cupom .cartao::after{display:none}
+  .verso{padding-top:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="topo"><span class="marca" data-texto="negocio.apelido"></span><a href="#agendar">Agendar</a></div>
+  <div class="titulo">
+    <h1 data-texto="negocio.apelido"></h1>
+    <p data-texto="negocio.resumo"></p>
+  </div>
+  <div class="livros">
+    <a class="livro" href="#historia" style="--i:0;--cor:var(--paper-2);--x:6%" data-se="extra.historia"><span class="aba" data-texto="textos.abaHistoria"></span></a>
+    <a class="livro" href="#precos" style="--i:1;--cor:var(--surface);--x:30%"><span class="aba" data-texto="textos.abaPrecos"></span></a>
+    <a class="livro" href="#equipe" style="--i:2;--cor:var(--paper-3);--x:54%" data-se="equipe"><span class="aba" data-texto="textos.abaEquipe"></span></a>
+    <div class="livro frente" style="--i:3;--cor:var(--bg);--x:76%">
+      <span class="aba" aria-hidden="true"></span>
+      <div data-se="servicos.0"><p class="preco"><span data-texto="servicos.0.nome"></span> <span data-preco-curto="servicos.0.preco"></span></p><p class="det" id="det"></p></div>
+      <div class="acao">
+        <a class="btn" data-wa="wa.pedido">Agendar no WhatsApp</a>
+        <p class="status" id="status" data-status="horarios.principal"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="ocorr" id="historia" aria-labelledby="t-hist" data-se="extra.historia">
+  <div class="folha">
+    <div class="miolo">
+      <h2 id="t-hist" data-texto="textos.historiaTitulo"></h2>
+      <p class="intro" data-texto="textos.historiaIntro"></p>
+      <table data-sobe>
+        <thead><tr><th scope="col">Data</th><th scope="col">Anotação</th></tr></thead>
+        <tbody data-lista="extra.historia">
+          <template><tr><td data-texto=".ano"></td><td><span data-se=".titulo"><b data-texto=".titulo"></b> </span><span data-texto=".texto"></span></td></tr></template>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="lado" id="lado" data-lista="extra.historia">
+    <template><figure data-se=".foto"><img data-foto=".foto" width="960" height="628" loading="lazy"><figcaption></figcaption></figure></template>
+  </div>
+</section>
+
+<section class="precos" id="precos" aria-labelledby="t-precos">
+  <div class="folha">
+    <div class="dentes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="miolo" data-sobe>
+      <h2 id="t-precos" data-texto="textos.precosTitulo"></h2>
+      <p class="nota" data-texto="textos.precosNota"></p>
+      <p class="horas" id="horas"></p>
+    </div>
+    <div class="dentes baixo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <template id="tpl-tabela"><table><caption></caption><thead><tr><th scope="col">Serviço</th><th class="n" scope="col">Tempo</th><th class="n" scope="col">Valor</th></tr></thead><tbody></tbody></table></template>
+  <template id="tpl-linha"><tr><td><span class="nome"></span><small></small></td><td class="n"></td><td class="n"></td></tr></template>
+</section>
+
+<section class="carta" id="equipe" aria-label="Carta do dono e equipe">
+  <div class="folha">
+    <div class="miolo" id="carta" data-sobe data-lista="extra.carta.texto">
+      <template><p data-texto="."></p></template>
+      <p class="ass" data-fixo data-se="extra.carta"><bdi data-texto="extra.carta.nome"></bdi><span data-texto="extra.carta.papel"></span></p>
+      <ul class="equipe" data-fixo data-se="equipe" data-lista="equipe">
+        <template><li><b><bdi data-texto=".nome"></bdi>.</b> <span data-texto=".desc"></span></li></template>
+      </ul>
+    </div>
+    <div class="canhoto"><span><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></span><a data-tel data-texto="negocio.telefone"></a></div>
+  </div>
+</section>
+
+<section class="galeria" aria-labelledby="t-gal" data-se="galeria">
+  <h2 id="t-gal" data-texto="textos.galeriaTitulo"></h2>
+  <p class="intro" data-texto="textos.galeriaTexto"></p>
+  <div class="grade" data-sobe data-lista="galeria">
+    <template><figure class="tile"><img data-foto="." width="960" height="720" loading="lazy"><figcaption class="etq"><b></b><span><span></span><span></span></span></figcaption></figure></template>
+  </div>
+</section>
+
+<section class="cupom" id="agendar" aria-labelledby="t-ag">
+  <form class="cartao" id="form" method="get" target="_blank">
+    <div class="esq">
+      <h2 id="t-ag" data-texto="textos.agendarTitulo"></h2>
+      <p data-texto="textos.agendarTexto"></p>
+    </div>
+    <div class="dir">
+      <div class="campos">
+        <div><label for="f-nome">Seu nome</label><input id="f-nome" type="text" autocomplete="given-name" data-attr="placeholder:textos.agendarNome"></div>
+        <div><label for="f-serv">Serviço</label><select id="f-serv"></select></div>
+        <div><label for="f-dia">Dia</label><select id="f-dia"><option>a combinar pelo WhatsApp</option></select></div>
+        <div><label for="f-per">Período</label><select id="f-per"><option>manhã</option><option>tarde</option></select></div>
+      </div>
+      <div class="linha" aria-live="polite">
+        <p class="rot" data-texto="textos.agendarLinha"></p>
+        <table class="tab"><tbody><tr><td id="l-data">—</td><td id="l-nome">—</td><td id="l-serv"></td><td class="n" id="l-valor"></td></tr></tbody></table>
+      </div>
+      <input type="hidden" name="text" id="f-text" value="">
+      <button class="btn" type="submit" id="enviar">Mandar no WhatsApp</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="verso">
+  <div class="postal">
+    <div class="dentes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="corpo">
+      <div class="msg">
+        <h2 data-texto="textos.versoTitulo"></h2>
+        <p data-texto="textos.comoChegar"></p>
+        <p>Pagamento em <span data-texto="negocio.pagamento"></span>.</p>
+      </div>
+      <div class="end">
+        <figure class="selo" data-se="fotos.selo"><img data-foto="fotos.selo" width="1755" height="2028" loading="lazy"></figure>
+        <a data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></a>
+        <a data-tel data-texto="negocio.telefone"></a>
+        <span id="horas-curto"></span>
+        <a data-attr="href:negocio.linkMapa">Como chegar</a>
+        <a data-attr="href:negocio.linkInstagram" data-se="negocio.instagram">Instagram <span data-texto="negocio.instagram"></span></a>
+      </div>
+    </div>
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+  <p class="imprenta"><span data-texto="negocio.apelido"></span><span data-se="textos.desde">, <span data-texto="textos.desde"></span></span></p>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+(function(){
+  var S=SITE,E=S.extra||{},brl=MOTOR.brl,NB=' ';
+  function foto(k){var f=(S.fotos||{})[k];return typeof f==='string'?S.fotos[f]:f;}
+  function h(x){var a=Math.floor(x),m=Math.round((x-a)*60);return a+'h'+(m?String(m).padStart(2,'0'):'');}
+  // horários só dos dias abertos, começando no primeiro dia aberto depois de um dia fechado.
+  // "longo": "Segunda a sexta, 8h30–18h30"; "curto": "Seg a sex, 8h30–18h30".
+  function horas(dias,modo){
+    var L=modo==='curto'?['dom','seg','ter','qua','qui','sex','sáb']:['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+    function t(d){return (dias[d]||[]).map(function(f){return h(f[0])+'–'+h(f[1]);}).join(' e ');}
+    var ini=1;for(var d=0;d<7;d++){if(t(d)&&!t((d+6)%7)){ini=d;break;}}
+    var g=[];for(var i=0;i<7;i++){var k=(ini+i)%7,x=t(k),u=g[g.length-1];if(u&&u.t===x){u.fim=k;u.n++;}else g.push({ini:k,fim:k,n:1,t:x});}
+    return g.filter(function(x){return x.t;}).map(function(x){
+      var n=L[x.ini].charAt(0).toUpperCase()+L[x.ini].slice(1);
+      if(x.n>1)n+=(x.n===2?' e ':' a ')+L[x.fim];
+      return n+', '+x.t;
+    });
+  }
+  var dias=(S.horarios.principal||{}).dias||{};
+  document.getElementById('horas').textContent=horas(dias,'longo').join('. ')+'.';
+  document.getElementById('horas-curto').textContent=horas(dias,'curto').join('. ');
+
+  var SV=S.servicos||[],PL=(S.clube&&S.clube.planos)||[];
+  function porNome(n){for(var i=0;i<SV.length;i++)if(SV[i].nome===n)return SV[i];}
+  // primeira tela: tempo do primeiro serviço e outros preços
+  if(SV[0]){
+    var det=(S.textos.corteDetalhe||'').replace('{duracao}',SV[0].duracao);
+    var outros=(E.outrosPrecos||[]).map(function(o){var s=porNome(o.servico);return s?o.rotulo+' '+brl(s.preco,true).replace(' ',NB):'';}).filter(Boolean);
+    document.getElementById('det').textContent=det+(outros.length?' '+outros.join(', ')+'.':'');
+  }
+  // livros da primeira tela: os que sobraram descem para não deixar buraco
+  [].filter.call(document.querySelectorAll('.livro'),function(l){return !l.hidden;}).forEach(function(l,i,a){l.style.setProperty('--i',i+(4-a.length));});
+
+  // sem carta e sem equipe, sobra só o canhoto com o endereço
+  if(!E.carta&&!(S.equipe||[]).length)document.getElementById('carta').hidden=true;
+
+  // fotos ao lado do livro de ocorrências
+  var H=E.historia||[];
+  [].forEach.call(document.querySelectorAll('#lado figure'),function(fg,i){var f=foto(H[i]&&H[i].foto);fg.querySelector('figcaption').textContent=f&&f.legenda||'';if(fg.hidden)fg.remove();});
+
+  // tabela de preços: um bloco por categoria, e o plano mensal no fim
+  var miolo=document.querySelector('.precos .miolo'),antes=document.getElementById('horas');
+  var tt=document.getElementById('tpl-tabela'),tl=document.getElementById('tpl-linha'),tab=null,cat=null,n=0;
+  function nova(titulo){tab=tt.content.firstElementChild.cloneNode(true);tab.querySelector('caption').textContent=titulo||'';if(n++)tab.querySelector('thead').remove();miolo.insertBefore(tab,antes);}
+  function linha(nome,desc,tempo,preco){var tr=tl.content.firstElementChild.cloneNode(true),td=tr.children;tr.querySelector('.nome').textContent=nome;tr.querySelector('small').textContent=desc||'';td[1].textContent=tempo;td[2].textContent=brl(preco,true).replace(' ',NB);tab.querySelector('tbody').appendChild(tr);}
+  SV.forEach(function(s){if(!tab||s.categoria!==cat){cat=s.categoria;nova(cat);}linha(s.nome,s.desc,s.duracao+NB+'min',s.preco);});
+  if(PL.length){nova(S.clube.titulo);PL.forEach(function(p){linha(p.nome,p.desc,p.inclui||'',p.preco);});}
+
+  // galeria: etiqueta de cada foto, com as cores alternadas
+  var cores=[['field','field-ink'],['paper-2','ink'],['field-2','field-ink'],['surface','ink'],['paper-2','ink'],['field','field-ink'],['surface','ink'],['field-2','field-ink']];
+  [].forEach.call(document.querySelectorAll('.tile'),function(t,i){
+    var f=foto((S.galeria||[])[i])||{},e=t.querySelector('.etq'),c=cores[i%cores.length],sp=e.querySelectorAll('span span');
+    e.style.setProperty('--e','var(--'+c[0]+')');e.style.setProperty('--et','var(--'+c[1]+')');
+    e.querySelector('b').textContent=f.legenda||'';sp[0].textContent=f.local||'';sp[1].textContent=f.licenca||'';
+  });
+  document.querySelectorAll('.preco').forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode()))x.nodeValue=x.nodeValue.replace(/R\$ /g,'R$'+NB);});
+
+  // "Anote o seu horário": monta a próxima linha do livro e a mensagem do WhatsApp
+  var servicos=SV.map(function(s){return [s.nome,s.preco];}).concat(PL.map(function(p){return [p.nome+(p.inclui?' ('+p.inclui+')':''),p.preco];}));
+  var fs=document.getElementById('f-serv'),fd=document.getElementById('f-dia'),fp=document.getElementById('f-per'),fn=document.getElementById('f-nome');
+  var form=document.getElementById('form');form.action=MOTOR.wa('');
+  fs.innerHTML='';fd.innerHTML='';
+  servicos.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s[0]+', '+brl(s[1],true);fs.appendChild(o);});
+  var nomes=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  var hoje=new Date(),lista=[];
+  for(var d=0;lista.length<6&&d<10;d++){
+    var dt=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+d),hd=dias[dt.getDay()];
+    if(!hd||!hd.length)continue;
+    if(d===0&&hoje.getHours()+hoje.getMinutes()/60>=hd[hd.length-1][1]-1)continue;
+    lista.push(dt);
+  }
+  function dm(dt){return String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0');}
+  lista.forEach(function(dt,i){var o=document.createElement('option');o.value=i;var dif=Math.round((dt-new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()))/864e5);o.textContent=(dif===0?'hoje':dif===1?'amanhã':nomes[dt.getDay()])+', '+dm(dt);fd.appendChild(o);});
+  // dia que fecha até as 14h não tem tarde; dia que abre depois do meio-dia não tem manhã
+  function ajustaPeriodo(){
+    var dt=lista[fd.value],hd=dt&&dias[dt.getDay()],sem=[false,false];
+    if(hd){sem[1]=hd[hd.length-1][1]<=14;sem[0]=hd[0][0]>=12;}
+    fp.options[0].disabled=sem[0];fp.options[1].disabled=sem[1];
+    if(sem[1])fp.value='manhã';else if(sem[0])fp.value='tarde';
+  }
+  function escreve(){
+    ajustaPeriodo();
+    var s=servicos[fs.value]||['',''],dt=lista[fd.value],nome=fn.value.trim();
+    document.getElementById('l-data').textContent=dt?dm(dt):'—';
+    document.getElementById('l-nome').textContent=nome||'—';
+    document.getElementById('l-serv').textContent=s[0];
+    document.getElementById('l-valor').textContent=brl(s[1],true);
+    var quando=dt?(fd.options[fd.selectedIndex].text.split(',')[0]+' ('+dm(dt)+')'):'';
+    var msg=(S.wa.agendar||S.wa.pedido).replace('{nome}',nome?'aqui é '+nome+'. ':'').replace('{servico}',String(s[0]).toLowerCase()).replace('{quando}',quando?', '+quando+', de '+fp.value:'');
+    document.getElementById('f-text').value=msg;
+    return msg;
+  }
+  form.addEventListener('input',escreve);form.addEventListener('change',escreve);
+  form.addEventListener('submit',function(e){e.preventDefault();window.open(MOTOR.wa(escreve()),'_blank','noopener');});
+  escreve();
+})();
+</script>
+</body>
+</html>

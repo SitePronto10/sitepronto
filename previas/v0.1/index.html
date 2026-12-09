@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévias v0.1 · modelos de sites</title>
+<style>
+:root{--bg:#f4f4f2;--surface:#e9e9e6;--ink:#1b1b1a;--muted:#5c5c58;--m:clamp(16px,3vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding:56px var(--m) 40px;max-width:1100px}
+header h1{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.03em;line-height:1}
+header p{margin-top:16px;max-width:64ch}
+header ul{margin-top:16px;padding-left:20px;max-width:70ch;display:grid;gap:6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--m) 48px}
+nav.indice a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;background:var(--surface);text-decoration:none;font-weight:500}
+nav.indice a:hover{background:#dcdcd8}
+.var{padding:56px var(--m) 72px}
+.var:nth-of-type(even){background:var(--surface)}
+.cab{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:baseline;max-width:1200px}
+.letra{font-size:clamp(4rem,8vw,7rem);font-weight:700;line-height:.8;letter-spacing:-.05em;grid-row:1/4}
+.cab h2{font-size:clamp(1.5rem,2.4vw,2.25rem);letter-spacing:-.02em;line-height:1.1}
+.cab .meta{color:var(--muted)}
+.cab dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin-top:8px;max-width:90ch}
+.cab dt{font-weight:600}
+.telas{display:flex;gap:24px;align-items:flex-start;margin-top:32px;flex-wrap:wrap}
+.tela{flex:none}
+.tela p{font-size:14px;color:var(--muted);margin-top:8px}
+.janela{overflow:hidden;background:#fff}
+.janela iframe{border:0;transform-origin:0 0;display:block}
+.pc .janela{width:900px;height:562px}
+.pc iframe{width:1440px;height:900px;transform:scale(.625)}
+.cel .janela{width:293px;height:633px}
+.cel iframe{width:390px;height:844px;transform:scale(.75)}
+.abrir{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.abrir:hover{background:#333}
+footer{padding:48px var(--m);color:var(--muted);font-size:15px;max-width:90ch}
+@media (max-width:1280px){.pc .janela{width:640px;height:400px}.pc iframe{transform:scale(.4444)}}
+@media (max-width:720px){.pc{display:none}.cab{grid-template-columns:1fr}.letra{grid-row:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Prévias dos modelos, v0.1</h1>
+  <p>Seis direções diferentes, uma por nicho, todas com negócios fictícios. Role cada janela para ver a página inteira ou abra em tela cheia. A ideia aqui é escolher o caminho visual. O conteúdo é de exemplo.</p>
+  <ul>
+    <li>Escolha a letra que mais combina com o que você quer vender, ou mais de uma.</li>
+    <li>Dá para misturar, por exemplo a composição da C com as cores da A.</li>
+    <li>Cada uma tem uma interação ligada ao próprio negócio, marcada como “coisa viva”.</li>
+    <li>As fotos são de acervos abertos, com crédito no rodapé de cada página. No site de um cliente de verdade entram as fotos dele.</li>
+  </ul>
+</header>
+<nav class="indice" aria-label="Prévias">
+  <a href="#a">A · Hamburgueria</a><a href="#b">B · Pastelaria</a><a href="#c">C · Barbearia</a><a href="#d">D · Advocacia</a><a href="#e">E · Contabilidade</a><a href="#f">F · Pet shop</a>
+</nav>
+<main>
+<section class="var" id="a">
+  <div class="cab">
+    <span class="letra">A</span>
+    <h2>Chapa 47, hamburgueria</h2>
+    <p class="meta">Direção: a página é o objeto. Switzer, verde-oliva sobre osso</p>
+    <dl>
+      <dt>Ideia</dt><dd>A comanda de papel do balcão vira o cardápio e o pedido</dd>
+      <dt>Coisa viva</dt><dd>Toca nos itens, a comanda soma e vai pronta para o WhatsApp</dd>
+      <dt>Bom para</dt><dd>Hamburgueria, lanchonete, sorveteria, padaria com delivery</dd>
+    </dl>
+  </div>
+  <div class="telas">
+    <div class="tela pc"><div class="janela"><iframe src="a-hamburgueria.html" title="Prévia A no computador" loading="lazy"></iframe></div><p>Computador</p></div>
+    <div class="tela cel"><div class="janela"><iframe src="a-hamburgueria.html" title="Prévia A no celular" loading="lazy"></iframe></div><p>Celular</p></div>
+  </div>
+  <a class="abrir" href="a-hamburgueria.html" target="_blank" rel="noopener">Abrir a A em tela cheia</a>
+</section>
+
+<section class="var" id="b">
+  <div class="cab">
+    <span class="letra">B</span>
+    <h2>Pastel da Olga, pastelaria de feira</h2>
+    <p class="meta">Direção: o nome como monumento. Unbounded e Onest, preto e bronze</p>
+    <dl>
+      <dt>Ideia</dt><dd>O nome pintado na barraca vira o título, com o pastel no lugar do “O”</dd>
+      <dt>Coisa viva</dt><dd>Diz onde a Olga está agora: na feira ou no balcão, até que horas</dd>
+      <dt>Bom para</dt><dd>Pastelaria, food truck, quem trabalha em feira ou em mais de um ponto</dd>
+    </dl>
+  </div>
+  <div class="telas">
+    <div class="tela pc"><div class="janela"><iframe src="b-pastelaria.html" title="Prévia B no computador" loading="lazy"></iframe></div><p>Computador</p></div>
+    <div class="tela cel"><div class="janela"><iframe src="b-pastelaria.html" title="Prévia B no celular" loading="lazy"></iframe></div><p>Celular</p></div>
+  </div>
+  <a class="abrir" href="b-pastelaria.html" target="_blank" rel="noopener">Abrir a B em tela cheia</a>
+</section>
+
+<section class="var" id="c">
+  <div class="cab">
+    <span class="letra">C</span>
+    <h2>Três Cadeiras, barbearia</h2>
+    <p class="meta">Direção: um motivo só, o arco do espelho. Pilcrow Rounded, verde-garrafa e amarelo</p>
+    <dl>
+      <dt>Ideia</dt><dd>As três cadeiras viram três pastas, uma por barbeiro, cada uma com a sua agenda</dd>
+      <dt>Coisa viva</dt><dd>Escolhe cadeira e serviços, vê tempo e preço, manda a mensagem pronta</dd>
+      <dt>Bom para</dt><dd>Barbearia, salão, estúdio de unha, tatuagem, qualquer serviço com horário</dd>
+    </dl>
+  </div>
+  <div class="telas">
+    <div class="tela pc"><div class="janela"><iframe src="c-barbearia.html" title="Prévia C no computador" loading="lazy"></iframe></div><p>Computador</p></div>
+    <div class="tela cel"><div class="janela"><iframe src="c-barbearia.html" title="Prévia C no celular" loading="lazy"></iframe></div><p>Celular</p></div>
+  </div>
+  <a class="abrir" href="c-barbearia.html" target="_blank" rel="noopener">Abrir a C em tela cheia</a>
+</section>
+
+<section class="var" id="d">
+  <div class="cab">
+    <span class="letra">D</span>
+    <h2>Moura Teles, advocacia</h2>
+    <p class="meta">Direção: só tipografia. Schibsted Grotesk, três tons de pedra</p>
+    <dl>
+      <dt>Ideia</dt><dd>Sem foto de escritório nem promessa, como pede a OAB: o sobrenome grande e informação clara</dd>
+      <dt>Coisa viva</dt><dd>Escolhe o assunto e vê os documentos para levar na primeira conversa</dd>
+      <dt>Bom para</dt><dd>Advocacia, consultoria, psicologia, profissões com regras de publicidade</dd>
+    </dl>
+  </div>
+  <div class="telas">
+    <div class="tela pc"><div class="janela"><iframe src="d-advocacia.html" title="Prévia D no computador" loading="lazy"></iframe></div><p>Computador</p></div>
+    <div class="tela cel"><div class="janela"><iframe src="d-advocacia.html" title="Prévia D no celular" loading="lazy"></iframe></div><p>Celular</p></div>
+  </div>
+  <a class="abrir" href="d-advocacia.html" target="_blank" rel="noopener">Abrir a D em tela cheia</a>
+</section>
+
+<section class="var" id="e">
+  <div class="cab">
+    <span class="letra">E</span>
+    <h2>Dia 20, contabilidade</h2>
+    <p class="meta">Direção: vestido de outra coisa, um cartaz de rua. TikTok Sans larga, noite e azul</p>
+    <dl>
+      <dt>Ideia</dt><dd>O dia do vencimento do DAS vira o nome, o título e o grito do cartaz</dd>
+      <dt>Coisa viva</dt><dd>Conta quantos dias faltam para o próximo prazo, a partir da data de hoje</dd>
+      <dt>Bom para</dt><dd>Contabilidade, despachante, corretora, serviço que vive de prazo</dd>
+    </dl>
+  </div>
+  <div class="telas">
+    <div class="tela pc"><div class="janela"><iframe src="e-contabilidade.html" title="Prévia E no computador" loading="lazy"></iframe></div><p>Computador</p></div>
+    <div class="tela cel"><div class="janela"><iframe src="e-contabilidade.html" title="Prévia E no celular" loading="lazy"></iframe></div><p>Celular</p></div>
+  </div>
+  <a class="abrir" href="e-contabilidade.html" target="_blank" rel="noopener">Abrir a E em tela cheia</a>
+</section>
+
+<section class="var" id="f">
+  <div class="cab">
+    <span class="letra">F</span>
+    <h2>Quintal, banho e tosa</h2>
+    <p class="meta">Direção: catálogo de espécimes. Zilla Slab, pastéis de fichário</p>
+    <dl>
+      <dt>Ideia</dt><dd>Os cães atendidos viram uma parede de fichas coloridas, como num guia de campo</dd>
+      <dt>Coisa viva</dt><dd>Escolhe o porte do cão e a tabela troca preço e tempo de cada serviço</dd>
+      <dt>Bom para</dt><dd>Pet shop, veterinária, lavanderia, qualquer serviço com preço por tamanho</dd>
+    </dl>
+  </div>
+  <div class="telas">
+    <div class="tela pc"><div class="janela"><iframe src="f-petshop.html" title="Prévia F no computador" loading="lazy"></iframe></div><p>Computador</p></div>
+    <div class="tela cel"><div class="janela"><iframe src="f-petshop.html" title="Prévia F no celular" loading="lazy"></iframe></div><p>Celular</p></div>
+  </div>
+  <a class="abrir" href="f-petshop.html" target="_blank" rel="noopener">Abrir a F em tela cheia</a>
+</section>
+</main>
+<footer>
+  Todos os negócios, nomes, endereços e telefones são fictícios (DDD 00). Registros de OAB e CRC são de exemplo. Fotos de acervos abertos (Wikimedia Commons, Flickr, Rawpixel e WordPress Photos), com licença e autor no rodapé de cada prévia.
+</footer>
+</body>
+</html>

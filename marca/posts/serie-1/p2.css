@@ -1,0 +1,26 @@
+/* Série 1, post 2 (webcardápio D em 5 telas). Carrega depois de ../post.css e serie.css.
+   O celular fica no mesmo lugar nas telas 1 a 4: ao arrastar, só a tela dele muda.
+   Tela do celular: x 604, y 446, escala 0,995 (1 px do print de 390 px = 0,995 px aqui).
+
+   PRINTS (ficam fora do projeto, de propósito):
+   C:/Users/Micro/AppData/Local/Temp/claude/s/597970895266/scratchpad/posts-serie1/prints/
+     inicio.png, lanches.png, pedido-rot-tipo.png  (d.html?modo=pedido, 390 x 844, escala 3,
+     relógio do navegador fixo numa sexta às 20h, carrinho montado pelo localStorage)
+     mensagem.txt (texto exato que o motor manda para o WhatsApp; copiado na tela 5)
+   Regenerar:  node .../posts-serie1/scripts/capturar.mjs
+   Exportar:   node .../posts-serie1/scripts/exportar-serie.mjs p2
+   (abre os HTML por file:// para os prints de fora do projeto carregarem; o marca/exportar.mjs
+   serve por http e não lê subpastas). Se a pasta temporária sumir, recrie os scripts com o mesmo
+   estado: Bauru da casa + Batata frita média + Suco de laranja, entrega no Centro,
+   "Rua das Acácias, 120", Marina, Pix. */
+.fone{position:absolute;right:72px;top:430px;width:420px}
+.titulo{position:absolute;left:72px;right:72px;top:150px;font-size:124px}
+.texto{position:absolute;left:72px;top:430px;width:470px;font-size:42px}
+
+/* chamada sobre fundo tinta: texto claro, fio e ponto amarelos; o fio termina no ponto exato da tela */
+.chamada{color:var(--papel);width:auto;border-bottom-color:var(--amarelo)}
+.chamada::after{background:var(--amarelo)}
+.chamada span{max-width:440px}
+.nota-ficticio{position:absolute;left:72px;bottom:72px;width:470px;font-size:32px;line-height:1.3;font-weight:500;font-stretch:95%;color:var(--prata)}
+/* moldura amarela em volta de uma parte da tela (quando o fio não pode cruzar o conteúdo) */
+.marca{position:absolute;border:4px solid var(--amarelo)}

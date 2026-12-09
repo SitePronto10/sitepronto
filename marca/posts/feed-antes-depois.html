@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1350">
+<title>Feed: antes e depois</title>
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+// Use só com cliente real e com autorização do dono do negócio.
+window.POST = {
+  titulo: "Mesmo negócio, agora com site",
+  antes_rotulo: "Antes",
+  depois_rotulo: "Depois",
+  antes_print: "",          // caminho do print do antes (perfil, site antigo); vazio = espaço reservado
+  depois_print: "",         // print do depois; vazio = usa a prévia abaixo
+  depois_modelo: "../../previas/v0.2/barbearia/direto-1.html",
+  legenda: "Barbearia, modelo Parede Verde",
+  arroba: "@sitepronto.ofc"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="post.css">
+<style>
+.titulo{position:absolute;left:72px;right:72px;top:72px;max-width:15ch}
+.par{position:absolute;left:72px;right:72px;top:340px;height:850px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.rot{margin-bottom:24px}
+.depois .rot{color:var(--amarelo)}
+.fone{padding:14px;border-radius:56px}
+.pe{position:absolute;left:72px;right:72px;bottom:0;height:160px;padding-bottom:20px;display:flex;justify-content:space-between;align-items:center;background:var(--tinta)}
+.pe .nota{color:var(--prata)}
+</style>
+</head>
+<body class="feed">
+<main id="arte">
+  <h1 class="titulo t-2 com-ponto" data-campo="titulo"></h1>
+  <div class="par">
+    <div class="antes"><p class="nota rot" data-campo="antes_rotulo"></p><div class="fone"><div class="tela" data-print="antes_print" data-vazio="Print do antes"></div></div></div>
+    <div class="depois"><p class="nota rot" data-campo="depois_rotulo"></p><div class="fone"><div class="tela" data-print="depois_print" data-modelo="depois_modelo"></div></div></div>
+  </div>
+  <div class="pe"><p class="nota" data-campo="legenda"></p><div class="assina"><img src="../simbolo.svg" alt=""><span data-campo="arroba"></span></div></div>
+</main>
+<script src="post.js"></script>
+</body>
+</html>

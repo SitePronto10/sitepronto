@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete</title>
+<meta name="description" content="">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Nome, contato, cores, fontes, horários, cardápio, entrega e fotos.
+     Preços em número (19 = R$ 19,00). Horários em horas decimais
+     (23.5 = 23h30); dia 0 = domingo, 1 = segunda ... 6 = sábado.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Brasa Baixa",
+    apelido: "Brasa",
+    tipo: "hamburgueria na brasa",      // aparece no rodapé, depois do nome
+    schema: "Restaurant",               // tipo do Google: FastFoodRestaurant, Restaurant, Bakery...
+    resumo: "Hamburgueria de grelha a carvão no Jardim Primavera. A brasa acende às 18h e só abre de quarta a domingo, à noite.",
+    endereco: "Rua Doutor Elói Chaves, 405",
+    bairro: "Jardim Primavera",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000081",          // só números, com 55 e DDD
+    telefone: "(00) 90000-0081",        // como aparece na tela
+    instagram: "",
+    linkInstagram: "#",                 // deixe "" para esconder o link do rodapé
+    linkMapa: "https://www.google.com/maps/search/?api=1&query=Rua%20Doutor%20El%C3%B3i%20Chaves%20405",
+    pagamento: "Pix, débito, crédito"
+  },
+  meta: { titulo: "Brasa Baixa · hamburgueria na brasa no Jardim Primavera (prévia animado 3)" },
+  tema: {
+    cores: {
+      bg: "#100d0b", surface: "#1b1714", "surface-2": "#26201b", ink: "#e9e8e5", muted: "#b3b0ab",
+      accent: "#e9a23b", "accent-hover": "#f2b252", "accent-ink": "#100d0b"
+    },
+    // titulo = fonte dos títulos; texto = fonte do corpo. "Nome:pesos" vem do Google;
+    // sem ":pesos", a fonte vem do link em linkFontes (aqui, a Zodiak do Fontshare).
+    fontes: { titulo: "Zodiak", texto: "Hanken Grotesk:400;500;600" },
+    reserva: { titulo: "Georgia, serif" },
+    linkFontes: "https://api.fontshare.com/v2/css?f[]=zodiak@300,400&display=swap"
+  },
+  horarios: {
+    principal: { rotulo: "Salão", dias: { 0: [[19, 23.5]], 3: [[19, 23.5]], 4: [[19, 23.5]], 5: [[19, 23.5]], 6: [[19, 23.5]] } },
+    entrega: { rotulo: "Delivery", dias: { 0: [[19, 23]], 3: [[19, 23]], 4: [[19, 23]], 5: [[19, 23]], 6: [[19, 23]] } }
+  },
+  links: { ifood: "#", food99: "#" },   // deixe "" para esconder o botão
+  wa: {
+    pedido: "Olá, quero fazer um pedido na Brasa Baixa",
+    // mensagens do combo do dia: {dia} vira o nome do dia; a página junta o combo e o preço no fim
+    comboHoje: "Olá, quero o combo de hoje ({dia}) da Brasa Baixa",
+    comboCombinar: "Olá, quero combinar o combo de {dia} da Brasa Baixa",
+    comboSaber: "Olá, quero saber o combo de {dia} da Brasa Baixa"
+  },
+  textos: {
+    titulo: "Burger na brasa, R$ 29",              // título do topo (  = espaço que não quebra)
+    diaTitulo: "Combo do dia",
+    diaTexto: "Cada noite tem um combo que só vale naquele dia. Arraste a fileira, toque num dia e veja o que vem e quanto custa.",
+    diaNota: "Toque num dia para ver o combo. Os combos valem só no dia, no salão e no delivery.",
+    cardapioNota: "Blend de 150 g moído na casa, grelhado sobre carvão de eucalipto. Pão de fermentação natural, tostado na própria grelha.",
+    entregaTitulo: "Entrega à noite",
+    entregaTexto: "O burger sai da grelha direto para a caixa e a moto sai em seguida. Até 5 km da Rua Doutor Elói Chaves.",
+    visitaTitulo: "Na esquina",
+    referencia: "esquina com a Rua das Tipuanas"        // vem depois do bairro, no cartão do endereço
+  },
+  // Combo de cada dia da semana (0 = domingo). Dia sem preço aparece como "Sem combo", com o texto em desc.
+  diaADia: {
+    3: { desc: "Costela na brasa, batata rústica e mate da casa", preco: 39 },
+    4: { desc: "Dois Brasa clássico e uma batata grande", preco: 64 },
+    5: { desc: "Defumado, anéis de cebola e uma long neck", preco: 52 },
+    6: { desc: "Dois burgers à escolha, batata grande e dois refris", preco: 82 },
+    0: { desc: "Quatro Brasa clássico, duas batatas grandes e refri 2 litros", preco: 139 },
+    1: { desc: "Fechado. A grelha descansa e a casa limpa a chaminé" },
+    2: { desc: "Fechado. Dia de buscar o carvão" }
+  },
+  // Cardápio: "foto" é o nome de uma entrada de fotos; ela aparece parada ao lado enquanto o grupo passa.
+  cardapio: [
+    { categoria: "Na brasa", foto: "grelha", itens: [
+      { nome: "Brasa clássico", desc: "150 g, queijo prato, cebola tostada, maionese de alho", preco: 29 },
+      { nome: "Brasa duplo", desc: "Duas carnes de 150 g, queijo prato dobrado", preco: 39 },
+      { nome: "Defumado", desc: "150 g, provolone, bacon, barbecue de rapadura", preco: 37 },
+      { nome: "Costela", desc: "Blend de costela de 160 g, cheddar, cebola crispy", preco: 38 },
+      { nome: "Picanha", desc: "Blend com picanha, queijo coalho tostado, vinagrete", preco: 42 },
+      { nome: "Cogumelo na brasa", desc: "Portobello grelhado, queijo, rúcula. Vegetariano", preco: 33 }
+    ]},
+    { categoria: "Para acompanhar", foto: "batata", itens: [
+      { nome: "Batata rústica", desc: "Com casca, alecrim e sal grosso", preco: 16 },
+      { nome: "Batata grande", desc: "Para dois ou três", preco: 24 },
+      { nome: "Anéis de cebola", desc: "Dez unidades, empanados na cerveja", preco: 19 },
+      { nome: "Coalho na brasa", desc: "Quatro espetos com melaço", preco: 22 }
+    ]},
+    { categoria: "Bebidas e sobremesas", foto: "mesa", itens: [
+      { nome: "Refrigerante lata", desc: "350 ml", preco: 7 },
+      { nome: "Mate da casa", desc: "Com limão, 500 ml", preco: 9 },
+      { nome: "Suco de abacaxi com hortelã", desc: "400 ml", preco: 11 },
+      { nome: "Long neck", desc: "355 ml, só no salão", preco: 13 },
+      { nome: "Água", desc: "500 ml, com ou sem gás", preco: 5 },
+      { nome: "Banana na brasa", desc: "Sobremesa: com doce de leite e canela", preco: 16 },
+      { nome: "Brownie", desc: "Sobremesa: aquecido na chapa, com sorvete", preco: 15 }
+    ]}
+  ],
+  entrega: {
+    titulo: "Taxa e tempo médio por bairro",
+    bairros: [
+      { nome: "Jardim Primavera", tempo: "25–35 min", taxa: 4 },
+      { nome: "Vila Cardoso", tempo: "30–40 min", taxa: 6 },
+      { nome: "Parque São Jorge", tempo: "35–45 min", taxa: 7 },
+      { nome: "Jardim Itapuã", tempo: "35–50 min", taxa: 8 },
+      { nome: "Residencial Monte Azul", tempo: "40–55 min", taxa: 10 },
+      { nome: "Vila Santa Inês", tempo: "45–60 min", taxa: 12 }
+    ]
+  },
+  // Fotos: troque o src pelas fotos do cliente. Com "credito", a foto entra nos créditos do rodapé.
+  // "legenda" é o texto embaixo da foto na faixa do topo.
+  fotos: {
+    grelha: { src: "https://live.staticflickr.com/65535/49228574801_b664543a1a_b.jpg", alt: "Hambúrgueres na grelha com fumaça (foto ilustrativa)", legenda: "Carne na grelha, foto ilustrativa", credito: "“Close photography of grilled meat on griddle”, homegets.com, CC BY 2.0 (via Flickr)" },
+    batata: { src: "https://upload.wikimedia.org/wikipedia/commons/8/80/Too_hot_fried_french_fries_IMG_0660.JPG", alt: "Batata frita sobre papel (foto ilustrativa)", legenda: "Batata, foto ilustrativa", credito: "“Too hot fried french fries”, Hans Haase, CC BY-SA 3.0" },
+    mesa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Fried_cheese%2C_french_fries%2C_and_beer.jpg/960px-Fried_cheese%2C_french_fries%2C_and_beer.jpg", alt: "Queijo empanado, batata frita e cerveja (foto ilustrativa)", legenda: "Mesa de fim de noite, foto ilustrativa", credito: "“Fried cheese, french fries, and beer”, Herr Kriss, CC BY-SA 3.0" },
+    // as quatro fotos do Rawpixel têm um crédito só, escrito aqui
+    brasa: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3MTc5ODEtaW1hZ2Uta3d2eGhndDAuanBn.jpg", alt: "Carvão em brasa (foto ilustrativa)", legenda: "Carvão em brasa, foto ilustrativa", credito: "“Charcoal grill”, “charcoal grill meat, burgers, hot” e “Free charcoal grill photo”, domínio público CC0 (via Rawpixel)" },
+    fogo: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxNDU0MTAzLWltYWdlLWt3dnh2eXlzLmpwZw.jpg", alt: "Fogo subindo do carvão numa churrasqueira redonda (foto ilustrativa)", legenda: "O fogo antes da grelha, foto ilustrativa" },
+    grelhaCheia: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYxNjY2OTk0LXdpa2ltZWRpYS1pbWFnZS1rb3dseWIyMi5qcGc.jpg", alt: "Carnes e legumes numa grelha a carvão (foto ilustrativa)", legenda: "Grelha cheia, foto ilustrativa" },
+    grelhaFria: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxNDU0MDg1LWltYWdlLWt3dnZ0Zjh5LmpwZw.jpg", alt: "Grelha sobre carvão apagado (foto ilustrativa)", legenda: "A grelha fria, foto ilustrativa" },
+    visita: { src: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3MTc5ODEtaW1hZ2Uta3d2eGhndDAuanBn.jpg", alt: "Carvão em brasa de perto (foto ilustrativa)" }
+  },
+  aviso: "Exemplo fictício: negócio, pessoas, endereço, telefone, cardápio, combos e preços são de exemplo. iFood e 99Food são links de exemplo.",
+  extra: {
+    // faixa de fotos do topo, na ordem (nomes de entradas de fotos; a legenda de cada foto aparece embaixo)
+    faixa: ["brasa", "grelha", "fogo", "batata", "grelhaCheia", "mesa", "grelhaFria"],
+    // seção "como é feito": título, fatos curtos ao lado, parágrafos e a foto pequena no começo do texto.
+    // Apague a historia para esconder a seção.
+    historia: {
+      titulo: "A grelha",
+      foto: "fogo",
+      fatos: [
+        { rotulo: "Carvão", texto: "de eucalipto, 12 kg por noite" },
+        { rotulo: "Desde", texto: "2019, na mesma esquina" },
+        { rotulo: "Lugares", texto: "22 no salão" }
+      ],
+      paragrafos: [
+        "O Tiago acende o carvão às 18h e espera a chama baixar. A primeira carne só vai à grelha quando sobra brasa, por isso a casa abre às 19h.",
+        "A gordura pinga no carvão e volta como fumaça. É esse gosto que a chapa não dá, e é por isso que o delivery leva uns minutos a mais."
+      ]
+    }
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<script>(function(l){[].concat(l||[]).forEach(function(h){var e=document.createElement('link');e.rel='stylesheet';e.href=h;document.head.appendChild(e);});})(SITE.tema&&SITE.tema.linkFontes);</script>
+<style>
+:root{
+  --bg:#100d0b;--surface:#1b1714;--surface-2:#26201b;--ink:#e9e8e5;--muted:#b3b0ab;
+  --accent:#e9a23b;--accent-hover:#f2b252;--accent-ink:#100d0b;
+  --step-small:clamp(.9375rem,.85rem + .35vw,1rem);
+  --step-body:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.25rem,1.3rem + 3.4vw,4.25rem);
+  --m:clamp(20px,4.6vw,72px);
+  --serif:var(--fonte-titulo,"Zodiak",Georgia,serif);--sans:var(--fonte-texto,"Hanken Grotesk",system-ui,sans-serif);
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in-out:cubic-bezier(.76,0,.24,1);--ease-soft:cubic-bezier(.33,1,.68,1);
+  --t-press:140ms;--t-hover:180ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty;max-width:66ch}
+.preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--sans);text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:transform var(--t-press) var(--ease-out),background-color var(--t-hover) ease}
+.btn:active{transform:scale(.97)}
+.lk{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em;text-decoration-thickness:.07em;transition:text-decoration-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-hover)}.lk:hover{text-decoration-color:currentColor}}
+.foto{filter:brightness(.86) contrast(1.05)}
+
+/* entradas: reduzido = só acende (opacidade) */
+.io [data-g] [data-r]{opacity:0;transition:opacity 900ms ease;transition-delay:calc(var(--i,0) * 80ms + 80ms)}
+.io [data-g].in [data-r]{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .io [data-g] [data-r]{transform:translateY(22px);transition:opacity 900ms var(--ease-out),transform 1000ms var(--ease-out);transition-delay:calc(var(--i,0) * 80ms + 80ms)}
+  .io [data-g].in [data-r]{transform:none}
+}
+.js .hero [data-h]{opacity:0;animation:acende 900ms ease forwards;animation-delay:calc(var(--i,0) * 110ms + 200ms)}
+@keyframes acende{to{opacity:1}}
+
+/* ===== hero: a faixa acesa, quatro cantos ===== */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto 1fr auto;padding:40px 0 44px}
+.canto{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:0 var(--m)}
+.marca{font-family:var(--serif);font-size:var(--step-lead);text-decoration:none}
+.canto nav{display:flex;gap:24px;font-weight:500}
+.canto nav a{text-decoration:none;padding:8px 0}
+.faixa{grid-row:3;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m);scrollbar-width:none;cursor:grab}
+.faixa::-webkit-scrollbar{display:none}
+.faixa figure{flex:none;height:34vh;min-height:220px;scroll-snap-align:center;position:relative}
+.faixa img{height:100%;width:auto;object-fit:cover;filter:brightness(.5);transition:filter 500ms ease}
+.faixa figure.luz img{filter:brightness(.95) contrast(1.05)}
+.faixa figcaption{position:absolute;left:0;top:100%;padding-top:8px;font-size:var(--step-small);opacity:0;transition:opacity 400ms ease}
+.faixa figure.luz figcaption{opacity:1}
+@media (hover:hover) and (pointer:fine){.faixa figure:hover img{filter:brightness(.95)}}
+@media (prefers-reduced-motion:no-preference){
+  .js .faixa figure{opacity:0;transform:translateX(60px);animation:entra 1000ms var(--ease-out) forwards;animation-delay:calc(var(--i) * 70ms + 150ms)}
+}
+@keyframes entra{to{opacity:1;transform:none}}
+.base{grid-row:5;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px;padding:0 var(--m)}
+.hero h1{font-size:clamp(2.5rem,1.6rem + 3.4vw,4.75rem)}
+.base .apoio{margin-top:14px;max-width:46ch}
+.status{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px;font-weight:500}
+.status span{display:flex;align-items:center;gap:10px}
+.status span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--surface-2);flex:none}
+.status span.aberto::before{background:var(--accent)}
+.base .acao{display:grid;gap:12px;justify-items:end}
+.apps{font-size:var(--step-small)}
+.apps a{padding:10px 0;margin-left:16px}
+
+/* ===== combo do dia: a fileira dos dias ===== */
+.dia{padding:200px 0 0}
+.dia-top{padding:0 var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.dia h2{font-size:var(--step-head)}
+.dia-top p{max-width:42ch}
+.dias{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px var(--m) 12px;scroll-padding-inline:var(--m);scrollbar-width:thin;scrollbar-color:var(--surface-2) transparent}
+.dias button{flex:none;width:clamp(240px,24vw,340px);min-height:280px;scroll-snap-align:start;background:var(--surface);color:var(--ink);border:0;text-align:left;padding:24px;display:flex;flex-direction:column;gap:10px;font:inherit;cursor:pointer;transition:background-color var(--t-hover) ease,transform var(--t-press) var(--ease-out)}
+.dias button:active{transform:scale(.98)}
+.dias button b{font-family:var(--serif);font-weight:300;font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);line-height:1}
+.dias button .c{font-size:var(--step-small)}
+.dias button .p{margin-top:auto;font-size:var(--step-lead);font-weight:600}
+.dias button.fechado{background:var(--bg);color:var(--muted)}
+.dias button.hoje b::after{content:" (hoje)";font-family:var(--sans);font-size:var(--step-small);font-weight:500}
+.dias button[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink)}
+@media (hover:hover) and (pointer:fine){.dias button:not([aria-pressed="true"]):hover{background:var(--surface-2)}}
+.escolhido{margin:28px var(--m) 0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;background:var(--surface);padding:24px 28px}
+.escolhido p{flex:1 1 320px}
+.escolhido .t{display:inline-block}
+.escolhido .t.troca{animation:troca 500ms var(--ease-out)}
+@keyframes troca{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== cardápio: foto acesa, lista ===== */
+.cardapio{padding:200px var(--m) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 clamp(32px,7vw,120px)}
+.c-foto{position:sticky;top:12vh;align-self:start;aspect-ratio:4/5;overflow:hidden}
+.c-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 600ms ease}
+.c-foto img.on{opacity:1}
+.c-foto p{position:absolute;left:0;bottom:0;padding:8px 14px;background:var(--bg);font-size:var(--step-small)}
+@media (prefers-reduced-motion:no-preference){.c-foto img.on{animation:deriva 14s var(--ease-soft) both}}
+@keyframes deriva{from{transform:scale(1.08)}to{transform:scale(1)}}
+.cardapio h2{font-size:var(--step-head)}
+.lista>p{margin-top:16px}
+.grupo{margin-top:72px}
+.grupo h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);margin-bottom:12px}
+.grupo ul{list-style:none}
+.grupo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0}
+.grupo li b{font-weight:500;font-size:var(--step-lead);line-height:1.25}
+.grupo li .preco{font-size:var(--step-lead);color:var(--muted)}
+.grupo li .d{grid-column:1/-1;font-size:var(--step-small);color:var(--muted);max-width:48ch}
+
+/* ===== a grelha: foto como capitular ===== */
+.grelha{padding:200px var(--m) 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:40px}
+.grelha .fatos{list-style:none;display:grid;gap:18px;font-size:var(--step-small);align-content:start;padding-top:8px}
+.grelha .fatos b{display:block;color:var(--ink);font-weight:600}
+.grelha .fatos li{color:var(--muted)}
+.grelha .corpo p{font-family:var(--serif);font-weight:300;font-size:clamp(1.5rem,1.1rem + 1.3vw,2.25rem);line-height:1.25;max-width:none}
+.grelha .corpo p+p{margin-top:1.2em;color:var(--muted)}
+.grelha .cap{float:left;width:3.75em;height:3.75em;margin:.2em .5em 0 0;overflow:hidden}
+.grelha .cap img{width:100%;height:100%;object-fit:cover}
+.grelha h2{font-size:var(--step-head);margin-bottom:32px}
+
+/* ===== entrega ===== */
+.entrega{padding:200px var(--m) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,7vw,120px)}
+.entrega h2{font-size:var(--step-head)}
+.entrega .lead{margin-top:18px}
+.horas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.horas div{background:var(--surface);padding:22px}
+.horas b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--step-lead);margin-bottom:6px}
+.taxas{width:100%;border-collapse:collapse;font-size:var(--step-lead);align-self:start}
+.taxas caption{text-align:left;font-size:var(--step-small);color:var(--muted);padding-bottom:10px}
+.taxas td{padding:14px 0;border-bottom:1px solid #2c2622}
+.taxas td+td{text-align:right;padding-left:16px}
+.taxas td.t{font-size:var(--step-small);color:var(--muted);white-space:nowrap}
+
+/* ===== visita: cartão sobre a foto ===== */
+.visita{position:relative;margin-top:200px;min-height:100svh;overflow:hidden}
+.visita>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cartao{position:relative;z-index:1;margin:60px var(--m) 60px auto;width:400px;max-width:calc(100% - 2 * var(--m));background:var(--ink);color:var(--accent-ink);padding:32px 32px 0;display:grid;gap:14px}
+.cartao h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem)}
+.cartao dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.cartao dt{font-weight:600}
+.cartao dd{text-align:right}
+.cartao .btn{margin:14px -32px 0;width:calc(100% + 64px)}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){.visita>img{animation:deriva linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}
+}
+
+/* ===== rodapé: uma linha quieta ===== */
+footer{padding:30svh var(--m) 30px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px 24px;align-items:end;font-size:var(--step-small)}
+footer nav{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+footer nav a{padding:8px 0}
+footer .dir{justify-self:end;text-align:right;color:var(--muted)}
+footer .esq{color:var(--muted)}
+.creditos{grid-column:1/-1}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:8px;color:var(--muted)}
+
+/* ===== celular ===== */
+@media (max-width:860px){
+  .hero{padding:20px 0 32px;grid-template-rows:auto 24px auto 28px auto}
+  .canto nav{display:none}
+  .faixa{padding:0 var(--m);gap:var(--m);scroll-padding-inline:var(--m)}
+  .faixa figure{width:calc(100vw - 2 * var(--m));height:42svh;min-height:240px;scroll-snap-align:start}
+  .faixa img{width:100%;filter:brightness(.95) contrast(1.05)}
+  .faixa figcaption{top:0;bottom:auto;padding:6px 12px;background:var(--bg);opacity:1}
+  .base{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hero h1{font-size:10.5vw}
+  .base .acao{justify-items:stretch}
+  .btn{width:100%}
+  .apps a{margin:0 16px 0 0}
+  .dia,.cardapio,.grelha,.entrega{padding-top:120px}
+  .dia-top{grid-template-columns:minmax(0,1fr)}
+  .dias{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:visible;padding:40px var(--m) 0}
+  .dias button{width:auto;min-height:200px;padding:18px}
+  .dias button b{font-size:1.75rem}
+  .cardapio{grid-template-columns:minmax(0,1fr)}
+  .c-foto{position:relative;top:0;aspect-ratio:4/3;margin-bottom:24px}
+  .c-foto p{bottom:auto;top:0}
+  .grelha{grid-template-columns:minmax(0,1fr)}
+  .grelha .fatos{order:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grelha .corpo p{font:400 var(--step-lead)/1.45 var(--sans)}
+  .grelha .cap{width:4.6em;height:4.6em}
+  .entrega{grid-template-columns:minmax(0,1fr)}
+  .horas{grid-template-columns:minmax(0,1fr)}
+  .visita{margin-top:120px;min-height:0;padding-top:62svh}
+  .visita>img{height:70svh}
+  .cartao{margin:0 var(--m);width:auto}
+  footer{grid-template-columns:minmax(0,1fr);padding-top:20svh}
+  footer nav{justify-content:flex-start}
+  footer .dir{justify-self:start;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero" id="topo">
+  <div class="canto">
+    <a class="marca" href="#topo" data-texto="negocio.nome"></a>
+    <nav aria-label="Seções"><a class="lk" href="#dia" data-se="diaADia" data-texto="textos.diaTitulo"></a><a class="lk" href="#cardapio">Cardápio</a><a class="lk" href="#entrega">Entrega</a><a class="lk" href="#visita">Endereço</a></nav>
+  </div>
+  <div class="faixa" id="faixa" aria-label="Fotos ilustrativas" tabindex="0"></div>
+  <div class="base">
+    <div>
+      <h1 data-h style="--i:0" data-texto="textos.titulo"></h1>
+      <p class="apoio" data-h style="--i:1" data-texto="negocio.resumo"></p>
+      <p class="status" data-h style="--i:2"><span id="st-salao"></span><span id="st-deliv"></span></p>
+    </div>
+    <div class="acao" data-h style="--i:3">
+      <a class="btn" data-wa="wa.pedido">Pedir no WhatsApp</a>
+      <p class="apps"><a class="lk" data-se="links.ifood" data-attr="href:links.ifood">iFood</a><a class="lk" data-se="links.food99" data-attr="href:links.food99">99Food</a></p>
+    </div>
+  </div>
+</header>
+
+<section class="dia" id="dia" aria-labelledby="t-dia" data-se="diaADia">
+  <div class="dia-top" data-g>
+    <h2 id="t-dia" data-r style="--i:0" data-texto="textos.diaTitulo"></h2>
+    <p data-r style="--i:1" data-texto="textos.diaTexto"></p>
+  </div>
+  <div class="dias" id="dias" aria-label="Combos da semana"></div>
+  <div class="escolhido" aria-live="polite">
+    <p><span class="t" id="esc-txt" data-texto="textos.diaNota"></span></p>
+    <a class="btn" id="esc-btn" data-wa="wa.pedido">Pedir o combo</a>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="t-card">
+  <div class="c-foto" id="cfoto">
+    <p>Foto ilustrativa</p>
+  </div>
+  <div class="lista">
+    <div data-g><h2 id="t-card" data-r style="--i:0">Cardápio</h2>
+    <p data-r style="--i:1" data-texto="textos.cardapioNota"></p></div>
+    <div data-lista="cardapio">
+    <template>
+    <div class="grupo" data-g data-attr="data-cat:.foto"><h3 data-r data-texto=".categoria"></h3><ul data-lista=".itens">
+      <template><li data-r><b data-texto=".nome"></b><span class="preco" data-preco-curto=".preco"></span><span class="d" data-texto=".desc"></span></li></template>
+    </ul></div>
+    </template>
+    </div>
+  </div>
+</section>
+
+<section class="grelha" aria-labelledby="t-grelha" data-g data-se="extra.historia">
+  <ul class="fatos" data-r style="--i:2" data-lista="extra.historia.fatos">
+    <template><li><b data-texto=".rotulo"></b><span data-texto=".texto"></span></li></template>
+  </ul>
+  <div class="corpo" id="corpo">
+    <h2 id="t-grelha" data-r style="--i:0" data-texto="extra.historia.titulo"></h2>
+  </div>
+</section>
+
+<section class="entrega" id="entrega" aria-labelledby="t-ent" data-g>
+  <div>
+    <h2 id="t-ent" data-r style="--i:0" data-texto="textos.entregaTitulo"></h2>
+    <p class="lead" data-r style="--i:1" data-texto="textos.entregaTexto"></p>
+    <div class="horas" data-r style="--i:2">
+      <div id="h-ent" data-se="horarios.entrega"><b data-texto="horarios.entrega.rotulo"></b><span></span></div>
+      <div id="h-pri"><b data-texto="horarios.principal.rotulo"></b><span></span></div>
+    </div>
+  </div>
+  <table class="taxas" data-r style="--i:3" data-se="entrega.bairros">
+    <caption data-texto="entrega.titulo"></caption>
+    <tbody data-lista="entrega.bairros">
+      <template><tr><td data-texto=".nome"></td><td class="t" data-texto=".tempo"></td><td class="preco" data-preco-curto=".taxa"></td></tr></template>
+    </tbody>
+  </table>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-vis">
+  <img class="foto" data-foto="visita" width="1024" height="679" loading="lazy">
+  <div class="cartao" data-g>
+    <h2 id="t-vis" data-r style="--i:0" data-texto="textos.visitaTitulo"></h2>
+    <p data-r style="--i:1"><span data-texto="negocio.endereco"></span><br><span data-texto="negocio.bairro"></span><span data-se="textos.referencia">, <span data-texto="textos.referencia"></span></span></p>
+    <dl data-r style="--i:2" id="v-dl">
+      <dt data-se="negocio.pagamento">Pagamento</dt><dd data-se="negocio.pagamento" data-texto="negocio.pagamento"></dd>
+      <dt>Telefone</dt><dd><a class="lk preco" data-tel data-texto="negocio.telefone"></a></dd>
+    </dl>
+    <a class="btn" data-r style="--i:3" data-attr="href:negocio.linkMapa">Como chegar</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="esq"><span data-texto="negocio.nome"></span><span data-se="negocio.tipo">, <span data-texto="negocio.tipo"></span></span></p>
+  <nav aria-label="Rodapé"><a class="lk" data-wa="wa.pedido">WhatsApp</a><a class="lk" data-se="negocio.linkInstagram" data-attr="href:negocio.linkInstagram">Instagram</a><a class="lk" href="#cardapio">Cardápio</a><a class="lk" href="#topo">Topo</a></nav>
+  <p class="dir"><span data-texto="negocio.bairro"></span>, <span id="ano"></span></p>
+  <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+</footer>
+
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+(function(){
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S=SITE,X=S.extra||{},F=S.fotos||{},H=S.horarios||{},P=H.principal,E=H.entrega,brl=MOTOR.brl;
+
+  // ----- horários: agrupa dias seguidos com o mesmo horário; a semana começa no primeiro dia aberto depois de um fechado
+  var NOMES=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],CURTO=['dom','seg','ter','qua','qui','sex','sáb'];
+  function hh(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'');}
+  function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+  function inicio(tem){var ini=1;for(var d=0;d<7;d++){if(!tem(d)&&tem((d+1)%7)){ini=(d+1)%7;break;}}return ini;}
+  function grupos(dias){
+    dias=dias||{};
+    function t(d){return (dias[d]||[]).map(function(f){return hh(f[0])+'–'+hh(f[1]);}).join(' e ');}
+    var ini=inicio(t),gs=[];
+    for(var k=0;k<7;k++){var dd=(ini+k)%7,h=t(dd),g=gs[gs.length-1];
+      if(g&&g.h===h)g.dias.push(dd);else gs.push({h:h,dias:[dd]});}
+    gs.forEach(function(g){var a=g.dias[0],b=g.dias[g.dias.length-1];
+      g.nome=cap(g.dias.length===1?NOMES[a]:CURTO[a]+(g.dias.length===2?' e ':' a ')+CURTO[b]);});
+    return {abertos:gs.filter(function(g){return g.h;}),fechados:gs.filter(function(g){return !g.h;})};
+  }
+  function linhas(el,partes){el.textContent='';partes.forEach(function(t,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(t));});}
+  function status(id,h){
+    var el=document.getElementById(id);
+    if(!h){el.hidden=true;return;}
+    if(!window.statusAberto)return;
+    var r=statusAberto(h.dias||{});
+    el.textContent=(h.curto||h.rotulo)+': '+r.texto.charAt(0).toLowerCase()+r.texto.slice(1);el.classList.toggle('aberto',r.aberto);
+  }
+  status('st-salao',P);status('st-deliv',E);
+  function quadro(id,h,fechados){
+    if(!h)return;var g=grupos(h.dias),p=[];
+    g.abertos.forEach(function(x){p.push(x.nome,x.h);});
+    if(fechados)g.fechados.forEach(function(x){p.push(x.nome+', fechado');});
+    if(h.obs)p.push(h.obs);
+    linhas(document.querySelector('#'+id+' span'),p);
+  }
+  quadro('h-ent',E,false);quadro('h-pri',P,true);
+  if(P){
+    var dl=document.getElementById('v-dl'),ref=dl.firstElementChild,gp=grupos(P.dias);
+    gp.abertos.concat(gp.fechados).forEach(function(x){
+      var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=x.nome;dd.textContent=x.h||'fechado';
+      dl.insertBefore(dt,ref);dl.insertBefore(dd,ref);
+    });
+  }
+  document.getElementById('ano').textContent=new Date().getFullYear();
+
+  // ----- faixa de fotos do topo
+  var fx=document.getElementById('faixa');
+  (X.faixa||[]).forEach(function(k){
+    var f=F[k];if(!f||!f.src)return;
+    var fig=document.createElement('figure'),im=document.createElement('img'),n=fx.children.length;
+    fig.style.setProperty('--i',n);im.className='foto';im.src=f.src;im.alt=f.alt||'';
+    if(!n)im.setAttribute('fetchpriority','high');else if(n>2)im.loading='lazy';
+    fig.appendChild(im);
+    if(f.legenda){var fc=document.createElement('figcaption');fc.textContent=f.legenda;fig.appendChild(fc);}
+    fx.appendChild(fig);
+  });
+  if(!fx.children.length)fx.hidden=true;
+
+  // ----- cardápio: uma foto parada por grupo
+  var cf=document.getElementById('cfoto'),chaves=[];
+  (S.cardapio||[]).forEach(function(c){if(c.foto&&F[c.foto]&&chaves.indexOf(c.foto)<0)chaves.push(c.foto);});
+  chaves.forEach(function(k,i){
+    var im=document.createElement('img');im.className='foto'+(i?'':' on');im.src=F[k].src;im.alt=F[k].alt||'';im.loading='lazy';im.setAttribute('data-f',k);
+    cf.insertBefore(im,cf.lastElementChild);
+  });
+  if(!chaves.length)cf.hidden=true;
+  document.querySelectorAll('.grupo ul').forEach(function(ul){[].forEach.call(ul.children,function(li,i){li.style.setProperty('--i',i+1);});});
+
+  // ----- seção da história: parágrafos, com a foto pequena no começo do primeiro
+  var hi=X.historia,corpo=document.getElementById('corpo');
+  if(hi)(hi.paragrafos||[]).forEach(function(t,i){
+    var p=document.createElement('p');p.setAttribute('data-r','');p.style.setProperty('--i',i+1);
+    var fh=F[hi.foto];
+    if(!i&&fh&&fh.src){var c=document.createElement('span'),im=document.createElement('img');c.className='cap';im.className='foto';im.src=fh.src;im.alt='';im.loading='lazy';c.appendChild(im);p.appendChild(c);}
+    p.appendChild(document.createTextNode(t));corpo.appendChild(p);
+  });
+
+  // ----- a coisa viva: combo do dia (monta a fileira a partir de SITE.diaADia)
+  var DD=S.diaADia||{},wrap=document.getElementById('dias'),txt=document.getElementById('esc-txt'),btn=document.getElementById('esc-btn');
+  function temCombo(d){return DD[d]&&DD[d].preco!=null&&DD[d].preco!=='';}
+  var ini=inicio(temCombo),hoje=new Date().getDay();
+  for(var k=0;k<7;k++){
+    var d=(ini+k)%7,it=DD[d];if(!it)continue;
+    var bt=document.createElement('button'),b=document.createElement('b'),c=document.createElement('span'),p=document.createElement('span');
+    bt.type='button';bt.setAttribute('data-d',d);b.textContent=cap(NOMES[d]);c.className='c';c.textContent=it.desc||'';
+    if(temCombo(d)){p.className='p preco';p.textContent=brl(it.preco,true);}else{p.className='p';p.textContent='Sem combo';bt.className='fechado';}
+    bt.appendChild(b);bt.appendChild(c);bt.appendChild(p);wrap.appendChild(bt);
+  }
+  function artigo(d){return d===0||d===6?'no ':'na ';}
+  function msgDe(modelo,dia){return String(modelo||S.wa.pedido).replace('{dia}',dia);}
+  var bts=wrap.querySelectorAll('button');
+  function escolhe(bt,rolar){
+    bts.forEach(function(x){x.setAttribute('aria-pressed',x===bt?'true':'false');});
+    var d=+bt.getAttribute('data-d'),combo=bt.querySelector('.c').textContent,preco=bt.querySelector('.p').textContent,fechado=bt.classList.contains('fechado');
+    var frase,msg;
+    if(fechado){
+      var prox=null;for(var j=1;j<7;j++){if(temCombo((d+j)%7)){prox=NOMES[(d+j)%7];break;}}
+      var aberta=P&&P.dias&&(P.dias[d]||[]).length;
+      frase=cap(artigo(d))+NOMES[d]+(aberta?' não tem combo.':' a casa fica fechada.')+(prox?' O próximo combo é o de '+prox+'.':'');
+      msg=prox?msgDe(S.wa.comboSaber,prox):S.wa.pedido;
+      btn.textContent='Perguntar no WhatsApp';
+    }else if(d===hoje){
+      frase='Hoje, '+NOMES[d]+': '+combo.toLowerCase()+', por '+preco+'.';
+      msg=msgDe(S.wa.comboHoje,NOMES[d])+': '+combo+', '+preco;
+      btn.textContent='Pedir o combo de hoje';
+    }else{
+      frase='O combo de '+NOMES[d]+' ('+combo.toLowerCase()+', '+preco+') só vale '+artigo(d)+NOMES[d]+'. Dá para deixar o pedido combinado.';
+      msg=msgDe(S.wa.comboCombinar,NOMES[d])+': '+combo+', '+preco;
+      btn.textContent='Combinar pelo WhatsApp';
+    }
+    txt.textContent=frase;
+    if(!reduz){txt.classList.remove('troca');void txt.offsetWidth;txt.classList.add('troca');}
+    btn.href=MOTOR.wa(msg);
+    if(rolar&&wrap.scrollWidth>wrap.clientWidth)wrap.scrollLeft=bt.offsetLeft-bts[0].offsetLeft;
+  }
+  bts.forEach(function(bt){
+    if(+bt.getAttribute('data-d')===hoje)bt.classList.add('hoje');
+    bt.setAttribute('aria-pressed','false');
+    bt.addEventListener('click',function(){escolhe(bt,false);});
+  });
+  var bh=wrap.querySelector('.hoje');if(bh)escolhe(bh,true);
+
+  // ----- entradas
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.05});
+    document.querySelectorAll('[data-g]').forEach(function(g){io.observe(g);});
+    document.documentElement.classList.add('io');
+    // faixa: acende a foto que está no meio
+    var io3=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('luz',e.isIntersecting);});},{root:fx,rootMargin:'0px -38% 0px -38%'});
+    fx.querySelectorAll('figure').forEach(function(f){io3.observe(f);});
+    // cardápio: foto do grupo no meio da tela
+    var fotos=document.querySelectorAll('#cfoto img');
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target.getAttribute('data-cat');fotos.forEach(function(f){f.classList.toggle('on',f.getAttribute('data-f')===c);});});},{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.grupo[data-cat]').forEach(function(g){io2.observe(g);});
+  }
+  // faixa começa no meio, para as duas pontas ficarem cortadas
+  // (as fotos vêm do bloco sem medidas: recentra a cada foto carregada, até a pessoa mexer na faixa)
+  var mexeu=false;
+  function centra(){if(!mexeu)fx.scrollLeft=(fx.scrollWidth-fx.clientWidth)/2;}
+  centra();
+  fx.querySelectorAll('img').forEach(function(im){if(!im.complete)im.addEventListener('load',centra);});
+  ['wheel','touchstart','keydown'].forEach(function(ev){fx.addEventListener(ev,function(){mexeu=true;},{passive:true});});
+  // arrastar com o mouse (no toque, a rolagem nativa já basta)
+  var arr=null;
+  fx.addEventListener('pointerdown',function(e){mexeu=true;if(e.pointerType!=='mouse')return;arr={x:e.clientX,s:fx.scrollLeft};fx.style.scrollSnapType='none';});
+  window.addEventListener('pointermove',function(e){if(arr)fx.scrollLeft=arr.s-(e.clientX-arr.x);});
+  window.addEventListener('pointerup',function(){if(arr){arr=null;fx.style.scrollSnapType='';}});
+})();
+</script>
+</body>
+</html>

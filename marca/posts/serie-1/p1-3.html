@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="tamanho" content="1080x1440">
+<title>Série 1, post 1, tela 3: o que dá para ter</title>
+<script>
+/* ===== TEXTO EDITÁVEL ===== */
+window.POST = {
+  posicao: [3, 5],
+  titulo: "O que dá para ter",
+  i1: "Site completo",
+  i2: "Cardápio ou catálogo",
+  i3: "Pedidos e agendamentos",
+  i4: "Atendimento pelo WhatsApp",
+  i5: "Horário e localização",
+  i6: "Outras funções sob medida"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../post.css">
+<link rel="stylesheet" href="serie.css">
+<style>
+.titulo{position:absolute;left:72px;right:72px;top:150px;font-size:124px}
+.lista{position:absolute;left:72px;right:72px;top:360px;list-style:none}
+.lista li{display:flex;align-items:center;gap:40px;height:150px;border-top:3px solid var(--grafite);font-weight:700;font-stretch:88%;font-size:56px;letter-spacing:-.015em}
+.lista .ico{width:80px;height:80px}
+</style>
+</head>
+<body class="feed34">
+<main id="arte">
+  <div class="topo-pos" data-posicao aria-hidden="true"></div>
+  <h1 class="titulo com-ponto" data-campo="titulo"></h1>
+  <ul class="lista">
+    <li><svg class="ico" data-ico="site"></svg><span data-campo="i1"></span></li>
+    <li><svg class="ico" data-ico="cardapio"></svg><span data-campo="i2"></span></li>
+    <li><svg class="ico" data-ico="agenda"></svg><span data-campo="i3"></span></li>
+    <li><svg class="ico" data-ico="pedido"></svg><span data-campo="i4"></span></li>
+    <li><svg class="ico" data-ico="horario"></svg><span data-campo="i5"></span></li>
+    <li><svg class="ico" data-ico="outros"></svg><span data-campo="i6"></span></li>
+  </ul>
+  <div class="emenda esq" style="top:1290px"></div>
+  <div class="emenda dir" style="top:270px"></div>
+</main>
+<script src="../post.js"></script>
+<script src="serie.js"></script>
+</body>
+</html>

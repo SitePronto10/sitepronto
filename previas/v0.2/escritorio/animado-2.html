@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- =====================================================================
+     BLOCO DE CONFIGURAÇÃO: troque aqui e a página inteira muda.
+     Serve para contabilidade ou advocacia: mude negocio.profissao e os
+     rótulos mudam sozinhos ("CRC" ou "OAB", "Serviços" ou "Áreas").
+     Horários em horas decimais (17.5 = 17h30); dia 0 = domingo ... 6 = sábado.
+     Contabilidade (CFC): publicidade informativa, nome e CRC visíveis, sem
+     conselho tributário personalizado. Advocacia (OAB): nada de preço,
+     promessa de resultado, autoelogio, casos ou depoimentos.
+     Não precisa mexer em nada abaixo deste bloco.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Mattos Teodoro Contabilidade",
+    apelido: "Mattos Teodoro",
+    profissao: "contabilidade",         // "contabilidade" ou "advocacia"
+    tipo: "escritório de contabilidade",
+    schema: "AccountingService",        // AccountingService (contabilidade) ou LegalService (advocacia)
+    resumo: "Abertura de empresa, MEI, Simples Nacional, folha de pagamento e imposto de renda, no Parque das Palmeiras.",
+    endereco: "Rua Coronel Bento Lima, 77",
+    bairro: "Parque das Palmeiras",
+    cidade: "",
+    uf: "",
+    whatsapp: "5500900000020",
+    telefone: "(00) 90000-0020",
+    email: "contato@exemplo.com.br",
+    instagram: "",
+    linkInstagram: "",
+    linkMapa: "#",
+    pagamento: "Mensalidade por boleto ou Pix, com vencimento no dia 10."
+  },
+  tema: {
+    cores: {
+      garrafa: "#133621", "garrafa-2": "#1a4429", "garrafa-3": "#0e2a19",
+      ouro: "#f4d96c", "ouro-2": "#e9cc5c", "ouro-3": "#ddbf4c", "ouro-suave": "#b3a55e"
+    },
+    fontes: { titulo: "Libre Franklin:700", texto: "Source Serif 4:400;600" },
+    reserva: { titulo: "Arial, sans-serif", texto: "Georgia, serif" }
+  },
+  horarios: {
+    principal: { rotulo: "Atendimento", dias: { 1: [[8.5, 17.5]], 2: [[8.5, 17.5]], 3: [[8.5, 17.5]], 4: [[8.5, 17.5]], 5: [[8.5, 17.5]] }, obs: "Atendimento presencial com hora marcada" }
+  },
+  wa: {
+    conversa: "Olá, gostaria de conversar com o escritório",
+    calendario: "Olá, quero ajuda com uma obrigação do mês",
+    formulario: "Olá, gostaria de conversar com o escritório"
+  },
+  textos: {
+    titulo: ["Contabilidade", "de bairro"],          // duas linhas do título grande
+    servicosTexto: "O que o escritório faz por MEI, pequenas empresas e pessoas físicas. Atendimento no escritório, por telefone ou pelo WhatsApp.",
+    calendarioTitulo: "Vence neste mês",
+    calendarioAviso: "Informação geral, válida para a maioria dos casos. Quando o dia cai em fim de semana ou feriado, o prazo muda conforme a guia. Para o seu caso, confirme com o escritório.",
+    etapasTitulo: "Trocar de contador",
+    sobre: "O escritório atende MEI, comércio, prestadores de serviço e pessoas físicas do Parque das Palmeiras e dos bairros vizinhos. Cada cliente tem um contador de referência, que conhece o histórico da empresa e responde pelo WhatsApp em horário de expediente. As guias do mês seguem com antecedência, junto com o resumo do que foi pago.",
+    perguntasTitulo: "Perguntas",
+    contatoFrase: "Conte o que você precisa: abrir empresa, regularizar o MEI ou trocar de contador.",
+    contatoNota: "Respondemos no mesmo dia útil."
+  },
+  areas: [
+    { nome: "Abertura de empresa", resumo: "Do CNPJ ao alvará: escolha do tipo de empresa, contrato social e inscrições.", cobre: ["Escolha entre MEI, ME ou EPP", "Contrato social", "Inscrição municipal e estadual", "Alvará e licenças"], documentos: ["RG e CPF dos sócios", "Comprovante de endereço", "IPTU do imóvel da empresa", "Descrição da atividade"] },
+    { nome: "MEI", resumo: "Formalização, guias mensais, declaração anual e passagem para ME quando o faturamento crescer.", cobre: ["Abertura do MEI", "DAS do mês", "Declaração anual (DASN-SIMEI)", "Desenquadramento"], documentos: ["RG e CPF", "Título de eleitor ou recibo do IR", "Comprovante de endereço"] },
+    { nome: "Simples Nacional", resumo: "Apuração do imposto do mês, notas fiscais, livros e declarações da empresa.", cobre: ["Cálculo do DAS", "Declaração anual (DEFIS)", "Livro caixa", "Certidões negativas"], documentos: ["CNPJ", "Notas fiscais emitidas e recebidas", "Extratos bancários"] },
+    { nome: "Folha de pagamento", resumo: "Admissão, folha mensal, férias, 13º e rescisão dos empregados.", cobre: ["eSocial", "FGTS Digital", "Férias e 13º salário", "Rescisão"], documentos: ["Documentos do empregado", "Carteira de trabalho digital", "Ponto do mês"] },
+    { nome: "Imposto de renda", resumo: "Declaração de pessoa física, carnê-leão e ganho de capital.", cobre: ["Declaração anual", "Carnê-leão", "Retificação", "Ganho de capital"], documentos: ["Informes de rendimentos", "Recibos médicos e de escola", "Declaração do ano anterior"] },
+    { nome: "Troca de contador", resumo: "A transferência dos arquivos e do histórico da empresa, sem parar o mês.", cobre: ["Levantamento das pendências", "Transferência de arquivos", "Conferência das guias"], documentos: ["Certificado digital", "Últimas declarações", "Contato do contador anterior"] }
+  ],
+  equipe: [
+    { nome: "Regina Mattos Teodoro", registro: "CRC-XX 000000/O-0", formacao: "Contadora, responsável técnica", areas: "Empresas do Simples e abertura" },
+    { nome: "Paulo Teodoro Neto", registro: "CRC-XX 000001/O-0", formacao: "Contador", areas: "Folha de pagamento" },
+    { nome: "Juliana Mattos", registro: "CRC-XX 000002/O-0", formacao: "Contadora", areas: "MEI e imposto de renda" }
+  ],
+  faq: [
+    { pergunta: "MEI precisa de contador?", resposta: "A lei não obriga, mas o contador cuida das guias, da declaração anual e avisa quando o faturamento se aproxima do limite." },
+    { pergunta: "Qual é o limite de faturamento do MEI?", resposta: "Hoje é de R$ 81 mil por ano, ou proporcional aos meses desde a abertura. Passar do limite muda o enquadramento." },
+    { pergunta: "Quando vence a declaração anual do MEI?", resposta: "A DASN-SIMEI vai até 31 de maio, sobre o faturamento do ano anterior." },
+    { pergunta: "Esqueci de pagar o DAS. E agora?", resposta: "A guia pode ser emitida de novo com multa e juros. Quanto antes, menor o acréscimo." },
+    { pergunta: "Atendem fora do bairro?", resposta: "Sim. Quase tudo é feito por WhatsApp e e-mail; a visita ao escritório é opcional." },
+    { pergunta: "Trocar de contador interrompe alguma coisa?", resposta: "Não. As guias do mês seguem normalmente enquanto os arquivos são transferidos." },
+    { pergunta: "Fazem imposto de renda de quem não tem empresa?", resposta: "Sim. A declaração de pessoa física é atendida de março a maio, com hora marcada." },
+    { pergunta: "Como mando os documentos?", resposta: "Por WhatsApp, e-mail ou no escritório. O que é original volta no mesmo dia." }
+  ],
+  artigos: [
+    { titulo: "O que muda quando o MEI vira ME", resumo: "Impostos, notas e obrigações depois do desenquadramento.", data: "abril de 2026" },
+    { titulo: "Carnê-leão: quem precisa pagar", resumo: "Aluguel e serviço prestado a pessoa física sem retenção.", data: "março de 2026" },
+    { titulo: "Pró-labore e distribuição de lucros", resumo: "A diferença entre os dois e o que incide sobre cada um.", data: "fevereiro de 2026" },
+    { titulo: "Nota fiscal de serviço: o padrão nacional", resumo: "Como fica a emissão para quem presta serviço.", data: "janeiro de 2026" }
+  ],
+  planos: [],                           // opcional, só contabilidade: [{ nome, preco, desc }]; vazio = sem preço na página
+  privacidade: "Os dados enviados pelo formulário (nome, telefone e assunto) servem só para responder ao seu contato e não são repassados. Responsável: Regina Mattos Teodoro. Esta página não usa rastreadores. Para corrigir ou apagar seus dados, peça pelo WhatsApp.",
+  formulario: { assuntos: ["Abrir empresa", "MEI", "Simples Nacional", "Folha de pagamento", "Imposto de renda", "Trocar de contador", "Outro assunto"] },
+  fotos: {
+    mosaico1: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Agence_Rol%2C_24.4.21%2C_concours_de_machines_-_BnF.jpg/1280px-Agence_Rol%2C_24.4.21%2C_concours_de_machines_-_BnF.jpg", alt: "Concurso de datilografia em Paris, 1921: mulher numa máquina de escrever", credito: "“Concours de machines”, Agence Rol, 1921, BnF, domínio público" },
+    mosaico2: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Greene_Family_Account_Book_-_DPLA_-_64870ca7f64f7b875a008c3bff10328f_%28page_3%29.jpg/960px-Greene_Family_Account_Book_-_DPLA_-_64870ca7f64f7b875a008c3bff10328f_%28page_3%29.jpg", alt: "Página manuscrita de um livro de contas antigo", credito: "“Greene Family Account Book”, página 3, DPLA, domínio público" },
+    mosaico3: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Czech_office_timestamp.jpg/960px-Czech_office_timestamp.jpg", alt: "Carimbo datador de escritório sobre uma folha", credito: "“Czech office timestamp”, Jiří Sedláček, CC BY 3.0" },
+    mosaico4: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Mechanical-calculator-Brunsviga-15-01.jpg/1280px-Mechanical-calculator-Brunsviga-15-01.jpg", alt: "Calculadora mecânica antiga com manivela", credito: "“Mechanical calculator Brunsviga 15”, CEphoto, Uwe Aranas, CC BY-SA 3.0" },
+    contato: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/2019-08-04_Mechanical_calculator_2.jpg/500px-2019-08-04_Mechanical_calculator_2.jpg", alt: "Teclado de uma calculadora mecânica", credito: "“Mechanical calculator 2”, Maksym Kozlenko, CC BY-SA 4.0" }
+  },
+  aviso: "Exemplo fictício: escritório, nomes, números de CRC, endereço e telefone são de exemplo. As datas do calendário são informação geral.",
+  extra: {
+    // Calendário do mês (a coisa viva). dia = dia do mês; quando = rótulo opcional no lugar de "dia N".
+    calendario: {
+      perfis: ["MEI", "Simples Nacional", "Empregador", "Pessoa física"],
+      itens: [
+        { dia: 5, quando: "5º dia útil", nome: "Salário dos empregados", nota: "Pagamento até o quinto dia útil do mês", perfis: ["Empregador"] },
+        { dia: 15, nome: "eSocial: folha do mês anterior", nota: "Fechamento dos eventos da folha", perfis: ["Empregador"] },
+        { dia: 15, nome: "EFD-Reinf", nota: "Para empresas com retenções na fonte", perfis: ["Simples Nacional"] },
+        { dia: 20, nome: "DAS do MEI", nota: "Guia única do mês, paga mesmo sem faturamento", perfis: ["MEI"] },
+        { dia: 20, nome: "DAS do Simples Nacional", nota: "Sobre o faturamento do mês anterior", perfis: ["Simples Nacional"] },
+        { dia: 20, nome: "FGTS Digital", nota: "Depósito do FGTS dos empregados", perfis: ["Empregador"] },
+        { dia: 20, nome: "INSS da folha (DCTFWeb)", nota: "Contribuição previdenciária da folha", perfis: ["Empregador"] },
+        { dia: 31, quando: "último dia útil", nome: "Carnê-leão", nota: "Para quem recebe de pessoa física sem retenção", perfis: ["Pessoa física"] }
+      ]
+    },
+    // Passo a passo em uma barra: peso = tamanho relativo da etapa.
+    etapas: {
+      texto: "A troca acontece sem parar o mês. Você só precisa avisar e assinar.",
+      itens: [
+        { nome: "Você avisa o contador atual", quando: "Um dia", peso: 1 },
+        { nome: "Levantamos as pendências e os acessos", quando: "Uma semana", peso: 3 },
+        { nome: "Os arquivos e o histórico chegam ao escritório", quando: "Até 30 dias", peso: 6 },
+        { nome: "As guias passam a sair daqui", quando: "Todo mês", peso: 4 }
+      ]
+    }
+  }
+};
+</script>
+<!-- ===================== fim do bloco de configuração ===================== -->
+<style>
+:root{
+  --garrafa:#133621;--garrafa-2:#1a4429;--garrafa-3:#0e2a19;
+  --ouro:#f4d96c;--ouro-2:#e9cc5c;--ouro-3:#ddbf4c;--ouro-suave:#b3a55e;
+  --step-small:clamp(.9375rem,.92rem + .1vw,1rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.125rem,1.3rem + 3.2vw,4rem);
+  --step-display:clamp(2.25rem,.6rem + 6.4vw,6.5rem);
+  --m:clamp(16px,2.2vw,32px);
+  --eixo:42%;
+  --ft:var(--fonte-titulo,"Libre Franklin",Arial,sans-serif);
+  --fx:var(--fonte-texto,"Source Serif 4",Georgia,serif);
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in-out:cubic-bezier(.76,0,.24,1);--ease-soft:cubic-bezier(.33,1,.68,1);
+  --t-press:140ms;--t-hover:180ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--garrafa);color:var(--ouro);font:400 var(--step-body)/1.55 var(--fx);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--ft);font-weight:700;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+p{text-wrap:pretty;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--ouro);color:var(--garrafa);font:700 var(--step-small)/1.1 var(--ft);letter-spacing:-.01em;text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:transform var(--t-press) var(--ease-out),background-color var(--t-hover) ease}
+.btn:active{transform:scale(.97)}
+.btn.verde{background:var(--garrafa);color:var(--ouro)}
+.lk{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.2em;transition:text-decoration-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#fbe48a}.btn.verde:hover{background:var(--garrafa-2)}.lk:hover{text-decoration-color:transparent}}
+.tabnum{font-variant-numeric:tabular-nums}
+
+/* entradas por grupo; reduzido = só opacidade */
+.io [data-g] [data-r]{opacity:0;transition:opacity 700ms ease;transition-delay:calc(var(--i,0) * 70ms + 60ms)}
+.io [data-g].in [data-r]{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .io [data-g] [data-r]{transform:translateY(22px);transition:opacity 700ms var(--ease-out),transform 850ms var(--ease-out);transition-delay:calc(var(--i,0) * 70ms + 60ms)}
+  .io [data-g].in [data-r]{transform:none}
+}
+
+/* ===== topo: mosaico + título no eixo ===== */
+.cabeca{position:relative;min-height:100svh;display:grid;grid-template-rows:52svh auto}
+.mosaico{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;overflow:hidden}
+.mosaico>*{min-width:0;min-height:0;overflow:hidden}
+.mosaico img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.t1{grid-column:1/3;grid-row:1}.t2{grid-column:3;grid-row:1/3;background:var(--ouro-3)}.t3{grid-column:4;grid-row:1}.t4{grid-column:5/7;grid-row:1;background:var(--garrafa-2)}
+.t5{grid-column:1;grid-row:2;background:var(--garrafa-3)}.t6{grid-column:2;grid-row:2}.t7{grid-column:4/6;grid-row:2}.t8{grid-column:6;grid-row:2;background:var(--ouro)}
+.mosaico .cor{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .js .mosaico>*{clip-path:inset(0 0 100% 0);animation:abre-tile 1000ms var(--ease-in-out) both;animation-delay:calc(var(--i,0) * 80ms)}
+  .mosaico .t1 img,.mosaico .t7 img{animation:deriva 16s var(--ease-soft) both}
+}
+@media (prefers-reduced-motion:reduce){.js .mosaico>*{opacity:0;animation:aparece 800ms ease both;animation-delay:calc(var(--i,0) * 70ms)}}
+@keyframes abre-tile{to{clip-path:inset(0)}}
+@keyframes deriva{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes aparece{to{opacity:1}}
+.barra-topo{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:stretch}
+.marca{display:flex;align-items:center;padding:0 20px;min-height:56px;background:var(--ouro);color:var(--garrafa);font:700 var(--step-small)/1 var(--ft);letter-spacing:-.01em;text-decoration:none}
+.barra-topo nav{display:flex;align-items:center;gap:24px;padding:0 20px;background:var(--garrafa);width:calc(var(--eixo) - 0px);flex:none;max-width:fit-content;min-width:0}
+.barra-topo nav a{font-size:var(--step-small);padding:12px 0;text-decoration:none}
+.barra-topo .direita{margin-left:auto;display:flex;align-items:center;padding:0 var(--m) 0 0}
+.barra-topo .direita a{background:var(--garrafa);padding:12px 16px;font-size:var(--step-small);text-decoration:none}
+.capa{display:grid;grid-template-columns:var(--eixo) 1fr;padding:56px var(--m) 48px;gap:0}
+.capa .esq{padding-right:40px;display:grid;gap:18px;align-content:start;min-width:0}
+.capa .esq .apoio{font-size:var(--step-lead);line-height:1.3;max-width:30ch}
+.capa .resp{font-size:var(--step-small)}
+.capa .st{font-size:var(--step-small)}
+.capa .st b{font-weight:600;color:var(--ouro)}
+.capa .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.capa .acoes a.lk{font-size:var(--step-small);padding:10px 0}
+.capa h1{font-size:var(--step-display);text-transform:uppercase;letter-spacing:-.045em;line-height:.9;min-width:0}
+.linha{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.linha>span{display:block}
+@media (prefers-reduced-motion:no-preference){.js .capa h1 .linha>span{transform:translateY(105%);animation:linha-sobe 900ms var(--ease-out) forwards;animation-delay:calc(var(--i,0) * 110ms + 450ms)}}
+@media (prefers-reduced-motion:reduce){.js .capa h1 .linha>span{opacity:0;animation:aparece 800ms ease forwards;animation-delay:calc(var(--i,0) * 110ms + 300ms)}}
+@keyframes linha-sobe{to{transform:none}}
+.js .capa [data-h]{opacity:0;animation:aparece 700ms ease forwards;animation-delay:calc(var(--i,0) * 80ms + 900ms)}
+@media (prefers-reduced-motion:reduce){.js .capa [data-h]{animation-delay:calc(var(--i,0) * 80ms + 300ms)}}
+
+/* ===== serviços: página de texto, título no eixo ===== */
+.servicos{padding:180px var(--m) 0;display:grid;grid-template-columns:var(--eixo) 1fr}
+.servicos .lado{padding-right:40px;display:grid;gap:20px;align-content:start}
+.servicos .lado p{max-width:30ch}
+.servicos .lado figure{max-width:340px}
+.servicos .lado img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.servicos .lado figcaption{font-size:var(--step-small);color:var(--ouro-suave);margin-top:8px}
+.servicos h2{font-size:var(--step-head)}
+.serv-lista{margin-top:48px;columns:2;column-gap:56px}
+.serv{break-inside:avoid;padding-bottom:36px}
+.serv h3{font-family:var(--fx);font-weight:600;font-size:var(--step-lead);letter-spacing:-.01em;line-height:1.2}
+.serv p{margin-top:6px}
+.serv .cobre{margin-top:8px}
+.planos{margin-top:24px;column-span:all}
+.planos ul{list-style:none;display:grid;gap:4px}
+.planos li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;background:var(--garrafa-2)}
+
+/* ===== calendário: página de cor ===== */
+.cal{margin-top:200px;background:var(--ouro);color:var(--garrafa);padding:140px var(--m) 150px}
+.cal-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.cal h2{font-size:var(--step-head)}
+.cal h2 .suave{display:block;color:#5d6b3a}
+.perfis{margin-top:40px;border:0;display:flex;flex-wrap:wrap;gap:6px}
+.perfis legend{font-weight:600;margin-bottom:10px;font-size:var(--step-small)}
+.perfis label{position:relative;cursor:pointer}
+.perfis input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.perfis span{display:flex;align-items:center;min-height:46px;padding:6px 16px;background:var(--ouro-2);font-size:var(--step-small);font-weight:600;transition:background-color var(--t-hover) ease,color var(--t-hover) ease,transform var(--t-press) var(--ease-out)}
+.perfis label:active span{transform:scale(.97)}
+.perfis input:checked+span{background:var(--garrafa);color:var(--ouro)}
+.perfis input:focus-visible+span{outline:3px solid var(--garrafa);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.perfis input:not(:checked)+span:hover{background:var(--ouro-3)}}
+.agenda{margin-top:40px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px}
+.dias{display:grid;gap:6px;align-content:start}
+.dias button{display:grid;justify-items:start;gap:2px;min-height:68px;padding:10px 16px;border:0;border-radius:0;background:var(--ouro-2);color:var(--garrafa);font:700 var(--step-lead)/1 var(--ft);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:background-color var(--t-hover) ease,transform var(--t-press) var(--ease-out)}
+.dias button small{font:400 var(--step-small)/1.2 var(--fx);letter-spacing:0}
+.dias button:active{transform:scale(.97)}
+.dias button[aria-pressed="true"]{background:var(--garrafa);color:var(--ouro)}
+@media (hover:hover) and (pointer:fine){.dias button[aria-pressed="false"]:hover{background:var(--ouro-3)}}
+.faixas{display:grid;gap:6px;align-content:start;min-width:0}
+.faixa{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:6px 24px;min-height:84px;padding:14px 22px;background:var(--ouro-2)}
+.faixa:nth-child(even){background:var(--ouro-3)}
+.faixa .quem{font-size:var(--step-small);font-weight:600}
+.faixa b{display:block;font-weight:600;font-size:var(--step-lead);line-height:1.2}
+.faixa .nota{font-size:var(--step-body)}
+.faixa .falta{font:700 var(--step-lead)/1 var(--ft);letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.faixa .falta small{display:block;font:400 var(--step-small)/1.3 var(--fx);letter-spacing:0}
+@media (prefers-reduced-motion:no-preference){.faixa.nova{animation:faixa-entra 560ms var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}}
+@media (prefers-reduced-motion:reduce){.faixa.nova{animation:aparece 400ms ease both;animation-delay:calc(var(--i,0) * 60ms)}}
+@keyframes faixa-entra{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+.cal-pe{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.cal-pe p{font-size:var(--step-small);max-width:70ch}
+.vazio{padding:22px;background:var(--ouro-2)}
+
+/* ===== trocar de contador: uma barra ===== */
+.etapas{padding:200px var(--m) 0}
+.etapas h2{font-size:var(--step-display);text-transform:none;letter-spacing:-.045em}
+.etapas .sub{margin-top:20px;max-width:40ch;font-size:var(--step-lead);line-height:1.35}
+.barra-etapas{margin-top:64px;display:flex;gap:6px;height:22vh;min-height:150px}
+.seg{position:relative;min-width:12%;padding:20px;color:var(--garrafa);transform-origin:left center}
+.seg:nth-child(4n+1){background:var(--ouro)}.seg:nth-child(4n+2){background:var(--ouro-3)}.seg:nth-child(4n+3){background:var(--ouro-suave)}.seg:nth-child(4n+4){background:#d9c98a}
+.seg b{font:700 var(--step-lead)/1 var(--ft);letter-spacing:-.02em}
+.legendas{display:flex;gap:6px;margin-top:16px}
+.legendas p{min-width:12%;font-size:var(--step-body);max-width:22ch;padding-right:12px}
+@media (prefers-reduced-motion:no-preference){
+  .io .barra-etapas .seg{transform:scaleX(0);transition:transform 900ms var(--ease-in-out);transition-delay:calc(var(--i,0) * 160ms)}
+  .io .barra-etapas.in .seg{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .io .barra-etapas .seg{opacity:0;transition:opacity 600ms ease;transition-delay:calc(var(--i,0) * 120ms)}
+  .io .barra-etapas.in .seg{opacity:1}
+}
+
+/* ===== quem atende: fatos ao lado, parágrafo largo ===== */
+.sobre{padding:200px var(--m) 0;display:grid;grid-template-columns:var(--eixo) 1fr;row-gap:120px}
+.fatos{display:grid;gap:20px;align-content:start;font-size:var(--step-small)}
+.fatos span{display:block;color:var(--ouro-suave)}
+.sobre .par{font-size:clamp(1.25rem,1rem + .9vw,1.625rem);line-height:1.35;max-width:46ch}
+.palavra{font-size:var(--step-small);font-weight:600}
+.listas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
+.listas h3{font:600 var(--step-small)/1.3 var(--fx);color:var(--ouro-suave);margin-bottom:12px}
+.listas ul{list-style:none;display:grid;gap:14px}
+.listas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.listas li b{font-weight:600}
+.listas li span{color:var(--ouro-suave);font-size:var(--step-small);text-align:right}
+.listas li small{grid-column:1/-1}
+
+/* ===== perguntas: texto corrido em duas colunas ===== */
+.perguntas{padding:200px var(--m) 0;display:grid;grid-template-columns:var(--eixo) 1fr}
+.perguntas h2{font-size:var(--step-head)}
+.qs{columns:2;column-gap:56px}
+.qs p{break-inside:avoid;margin-bottom:20px;max-width:38ch}
+.qs b{font-weight:600}
+
+/* ===== contato: frase, foto, formulário ===== */
+.contato{padding:200px var(--m) 140px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.contato .frase{grid-column:1/6;font-size:var(--step-lead);line-height:1.3;max-width:26ch}
+.contato figure{grid-column:6/8}
+.contato figure img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.contato .caixa{grid-column:8/13;display:grid;gap:12px;align-content:start}
+.contato form{display:grid;gap:12px}
+.contato label{display:grid;gap:4px;font-size:var(--step-small);font-weight:600}
+.contato input,.contato select{width:100%;min-height:48px;padding:0 12px;font:400 var(--step-body) var(--fx);color:var(--garrafa);background:var(--ouro);border:2px solid var(--ouro);border-radius:0}
+.contato .erro{font-size:var(--step-small);color:#ffd2b8}
+.contato .links{display:grid;gap:4px;margin-top:6px}
+.contato .links a{padding:6px 0;width:fit-content}
+.contato .nota{font-size:var(--step-small);color:var(--ouro-suave)}
+
+/* ===== rodapé: invertido, nome embaixo ===== */
+footer{background:var(--ouro);color:var(--garrafa);min-height:78svh;display:grid;grid-template-rows:auto 1fr auto;padding:40px var(--m) 24px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:var(--step-small)}
+.cols b{display:block;font-weight:600;margin-bottom:4px}
+.cols a{display:inline-block;padding:3px 0}
+.nome-pe{font:700 clamp(2.5rem,.4rem + 8.6vw,10rem)/.85 var(--ft);letter-spacing:-.055em;white-space:nowrap;align-self:end;margin-top:48px;overflow:hidden}
+.legal{font-size:var(--step-small);margin-top:14px}
+.creditos summary{cursor:pointer;padding:10px 0}
+.creditos p{max-width:75ch;margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .io footer .nome-pe span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1000ms var(--ease-out),opacity 800ms ease}
+  .io footer.in .nome-pe span{transform:none;opacity:1}
+}
+
+/* ===== celular ===== */
+@media (max-width:860px){
+  .cabeca{grid-template-rows:auto auto;min-height:0}
+  .mosaico{grid-template-columns:repeat(3,minmax(0,1fr));height:38svh;margin-top:56px}
+  .t1{grid-column:1/3;grid-row:1}.t2{grid-column:3;grid-row:1}.t3{display:none}.t4{display:none}
+  .t5{grid-column:1;grid-row:2}.t6{display:none}.t7{grid-column:2;grid-row:2}.t8{grid-column:3;grid-row:2}
+  .barra-topo nav{display:none}
+  .barra-topo .direita a{background:none}
+  .capa{grid-template-columns:minmax(0,1fr);padding:28px var(--m) 40px}
+  .capa .esq{order:2;padding-right:0;margin-top:20px}
+  .capa h1{font-size:9.6vw}
+  .capa .acoes .btn{width:100%}
+  .servicos,.sobre,.perguntas{grid-template-columns:minmax(0,1fr);padding-top:120px}
+  .servicos .lado{padding-right:0;order:2;margin-top:40px}
+  .serv-lista{columns:1}
+  .cal{margin-top:120px;padding:96px var(--m)}
+  .cal-cab .btn{width:100%}
+  .agenda{grid-template-columns:minmax(0,1fr)}
+  .dias{position:sticky;top:0;z-index:2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--ouro);padding:8px 0}
+  .dias button{min-height:60px;padding:8px 10px;font-size:1.25rem}
+  .faixa{grid-template-columns:minmax(0,1fr) auto;padding:16px}
+  .faixa .quem{grid-column:1/-1}
+  .etapas{padding-top:120px}
+  .etapas h2{font-size:11vw}
+  .barra-etapas{flex-direction:column;height:auto;min-height:0}
+  .seg{min-height:var(--alt,72px);transform-origin:center top}
+  .seg p{font:400 var(--step-body)/1.4 var(--fx);margin-top:6px}
+  .legendas{display:none}
+  .sobre{row-gap:56px}
+  .fatos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px;order:2}
+  .sobre .par{order:1}
+  .palavra{display:none}
+  .listas{grid-template-columns:minmax(0,1fr);order:3}
+  .perguntas h2{margin-bottom:24px}
+  .qs{columns:1}
+  .contato{grid-template-columns:minmax(0,1fr);padding-top:120px}
+  .contato>*{grid-column:1!important}
+  .contato figure{max-width:120px}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .nome-pe{white-space:normal;font-size:15vw}
+}
+@media (min-width:861px){.seg p{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="cabeca" id="topo">
+  <div class="mosaico" aria-hidden="false">
+    <div class="t1" style="--i:0"><img data-foto="mosaico1" width="960" height="640"></div>
+    <div class="t2 cor" style="--i:1"></div>
+    <div class="t3" style="--i:2"><img data-foto="mosaico2" width="960" height="1280"></div>
+    <div class="t4 cor" style="--i:3"></div>
+    <div class="t5 cor" style="--i:4"></div>
+    <div class="t6" style="--i:5"><img data-foto="mosaico3" width="960" height="960"></div>
+    <div class="t7" style="--i:6"><img data-foto="mosaico4" width="960" height="640"></div>
+    <div class="t8 cor" style="--i:7"></div>
+  </div>
+  <div class="barra-topo">
+    <a class="marca" href="#topo" data-texto="negocio.apelido"></a>
+    <nav aria-label="Seções"><a href="#servicos" data-rotulo="areas"></a><a href="#calendario" data-se="extra.calendario.itens">Calendário</a><a href="#contato">Contato</a></nav>
+    <div class="direita"><a data-tel>Ligar <span data-texto="negocio.telefone"></span></a></div>
+  </div>
+  <div class="capa">
+    <div class="esq">
+      <p class="apoio" data-h style="--i:0" data-texto="negocio.resumo"></p>
+      <p class="resp" data-h style="--i:1" id="resp"></p>
+      <p class="st" data-h style="--i:2"><span data-texto="horarios.principal.rotulo"></span>: <b data-status="horarios.principal"></b>. <span data-texto="negocio.endereco"></span></p>
+      <div class="acoes" data-h style="--i:3">
+        <a class="btn" data-wa="wa.conversa">Falar no WhatsApp</a>
+        <a class="lk" href="#calendario" data-se="extra.calendario.itens">Ver o calendário</a>
+      </div>
+    </div>
+    <h1 data-lista="textos.titulo"><template><span class="linha"><span data-texto="."></span></span></template></h1>
+  </div>
+</header>
+
+<main>
+<section class="servicos" id="servicos" aria-labelledby="t-serv">
+  <div class="lado" data-g>
+    <p data-r data-texto="textos.servicosTexto"></p>
+    <figure data-r data-se="fotos.mosaico3.src"><img data-foto="mosaico3" width="960" height="1200" loading="lazy"><figcaption>Foto de arquivo</figcaption></figure>
+  </div>
+  <div data-g>
+    <h2 id="t-serv" data-r data-rotulo="areas"></h2>
+    <div class="serv-lista" data-lista="areas" data-r>
+      <template><div class="serv"><h3 data-texto=".nome"></h3><p data-texto=".resumo"></p><p class="cobre" data-se=".cobre" data-texto=".cobreTexto"></p></div></template>
+      <div class="planos" data-fixo data-se="planos">
+        <h3 class="serv">Planos, exemplo</h3>
+        <ul data-lista="planos"><template><li><span><b data-texto=".nome"></b> <span data-texto=".desc"></span></span><span class="tabnum">a partir de <span data-preco-curto=".preco"></span></span></li></template></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cal" id="calendario" aria-labelledby="t-cal" data-se="extra.calendario.itens">
+  <div class="cal-cab">
+    <h2 id="t-cal"><span class="suave" data-texto="textos.calendarioTitulo"></span><span id="mes"></span></h2>
+  </div>
+  <fieldset class="perfis" id="perfis"><legend>O seu caso</legend></fieldset>
+  <div class="agenda">
+    <div class="dias" id="dias" role="group" aria-label="Dias de vencimento"></div>
+    <div class="faixas" id="faixas" aria-live="polite"></div>
+  </div>
+  <div class="cal-pe">
+    <p data-texto="textos.calendarioAviso"></p>
+    <a class="btn verde" id="cal-wa" data-wa="wa.calendario">Pedir ajuda com esta guia</a>
+  </div>
+</section>
+
+<section class="etapas" aria-labelledby="t-et" data-se="extra.etapas.itens">
+  <div data-g>
+    <h2 id="t-et" data-r data-texto="textos.etapasTitulo"></h2>
+    <p class="sub" data-r style="--i:1" data-texto="extra.etapas.texto"></p>
+  </div>
+  <div class="barra-etapas" id="barra" data-ui></div>
+  <div class="legendas" id="legendas"></div>
+</section>
+
+<section class="sobre" aria-label="Quem atende">
+  <div class="fatos" data-g>
+    <p data-r><span>Endereço</span><span data-texto="negocio.endereco"></span><span data-texto="negocio.bairro"></span></p>
+    <p data-r><span>Atendimento</span><span data-horario="horarios.principal"></span></p>
+    <p data-r data-se="negocio.pagamento"><span>Pagamento</span><span data-texto="negocio.pagamento"></span></p>
+  </div>
+  <p class="par" data-g><span data-r data-texto="textos.sobre"></span></p>
+  <p class="palavra">Quem atende</p>
+  <div class="listas" data-g>
+    <div data-r>
+      <h3>Equipe</h3>
+      <ul data-lista="equipe"><template><li><b data-texto=".nome"></b><span data-texto=".registro"></span><small><span data-texto=".formacao"></span>. <span data-texto=".areas"></span></small></li></template></ul>
+    </div>
+    <div data-r style="--i:1" data-se="artigos">
+      <h3>Para ler</h3>
+      <ul data-lista="artigos"><template><li><b data-texto=".titulo"></b><span data-texto=".data"></span><small data-texto=".resumo"></small></li></template></ul>
+    </div>
+  </div>
+</section>
+
+<section class="perguntas" aria-labelledby="t-perg" data-se="faq">
+  <h2 id="t-perg" data-texto="textos.perguntasTitulo"></h2>
+  <div class="qs" data-lista="faq" data-g>
+    <template><p data-r><b data-texto=".pergunta"></b> <span data-texto=".resposta"></span></p></template>
+  </div>
+</section>
+
+<section class="contato" id="contato" aria-labelledby="t-cont">
+  <h2 class="sr" id="t-cont">Contato</h2>
+  <p class="frase" data-texto="textos.contatoFrase"></p>
+  <figure data-se="fotos.contato.src"><img data-foto="contato" width="500" height="500" loading="lazy"></figure>
+  <div class="caixa">
+    <form id="form" novalidate>
+      <label>Nome<input name="nome" autocomplete="name"></label>
+      <label>Telefone<input name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <label>Assunto<select name="assunto" id="f-assunto"></select></label>
+      <p class="erro" id="erro" role="alert"></p>
+      <a class="btn" id="enviar" data-wa="wa.formulario">Enviar pelo WhatsApp</a>
+    </form>
+    <div class="links">
+      <a class="lk" data-tel>Ligar: <span data-texto="negocio.telefone"></span></a>
+      <a class="lk" data-se="negocio.email" id="email" data-texto="negocio.email"></a>
+    </div>
+    <p class="nota"><span data-texto="negocio.bairro"></span>. <span data-texto="textos.contatoNota"></span></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><b>Endereço</b><a class="lk" data-attr="href:negocio.linkMapa"><span data-texto="negocio.endereco"></span>, <span data-texto="negocio.bairro"></span></a></div>
+    <div><b>Atendimento</b><span data-horario="horarios.principal"></span></div>
+    <div><b>Responsáveis</b><span id="regs-pe"></span></div>
+    <div data-se="privacidade"><b>Privacidade</b><span data-texto="privacidade"></span></div>
+  </div>
+  <p class="nome-pe" aria-hidden="true"><span data-texto="negocio.apelido"></span></p>
+  <div class="legal">
+    <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+  </div>
+</footer>
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script>
+(function(){
+  var S=SITE, N=S.negocio||{}, X=S.extra||{}, cont=N.profissao==='contabilidade';
+  var R={areas:cont?'Serviços':'Áreas de atuação', registro:cont?'CRC':'OAB', resp:cont?'Responsável técnica':'Responsável'};
+  document.querySelectorAll('[data-rotulo]').forEach(function(el){el.textContent=R[el.getAttribute('data-rotulo')]||''});
+  var eq=S.equipe||[];
+  if(eq[0])document.getElementById('resp').textContent=R.resp+': '+eq[0].nome+', '+eq[0].registro;
+  document.getElementById('regs-pe').textContent=eq.map(function(p){return p.nome+', '+p.registro}).join('; ');
+  if(N.email){var em=document.getElementById('email');em.href='mailto:'+N.email}
+  // "o que cobre" vira uma linha de texto
+  document.querySelectorAll('.serv').forEach(function(el,i){var a=(S.areas||[])[i];var c=el.querySelector('.cobre');if(a&&c&&a.cobre)c.textContent=a.cobre.join(' · ')});
+  // planos nunca aparecem em advocacia
+  if(!cont){var pl=document.querySelector('.planos');if(pl)pl.hidden=true}
+
+  // ===== a coisa viva: calendário do mês =====
+  var C=X.calendario;
+  if(C&&C.itens&&C.itens.length){
+    var hoje=new Date(),ano=hoje.getFullYear(),mes=hoje.getMonth(),ult=new Date(ano,mes+1,0).getDate();
+    var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    var SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+    document.getElementById('mes').textContent=MESES[mes].charAt(0).toUpperCase()+MESES[mes].slice(1)+' de '+ano;
+    var perfisEl=document.getElementById('perfis'),diasEl=document.getElementById('dias'),faixasEl=document.getElementById('faixas'),waEl=document.getElementById('cal-wa');
+    var perfis=['Todos'].concat(C.perfis||[]),perfil='Todos',diaSel=null;
+    perfis.forEach(function(p,i){
+      var l=document.createElement('label'),inp=document.createElement('input'),s=document.createElement('span');
+      inp.type='radio';inp.name='perfil';inp.value=p;if(!i)inp.checked=true;s.textContent=p;l.appendChild(inp);l.appendChild(s);perfisEl.appendChild(l);
+    });
+    function diaReal(it){return Math.min(it.dia,ult)}
+    function itensDo(p){return C.itens.filter(function(it){return p==='Todos'||(it.perfis||[]).indexOf(p)>=0})}
+    function desenhaDias(){
+      var its=itensDo(perfil),vistos={},dias=[];
+      its.forEach(function(it){var d=diaReal(it);if(!(d in vistos)){vistos[d]=it.quando||'';dias.push(d)}});
+      dias.sort(function(a,b){return a-b});
+      if(dias.indexOf(diaSel)<0){diaSel=dias.filter(function(d){return d>=hoje.getDate()})[0];if(diaSel==null)diaSel=dias[0]}
+      diasEl.textContent='';
+      dias.forEach(function(d){
+        var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',d===diaSel?'true':'false');
+        b.appendChild(document.createTextNode('Dia '+d));var sm=document.createElement('small');sm.textContent=vistos[d]||SEM[new Date(ano,mes,d).getDay()];b.appendChild(sm);
+        b.addEventListener('click',function(){diaSel=d;desenhaDias()});diasEl.appendChild(b);
+      });
+      desenhaFaixas();
+    }
+    function desenhaFaixas(){
+      faixasEl.textContent='';
+      var its=itensDo(perfil).filter(function(it){return diaReal(it)===diaSel});
+      if(!its.length){var v=document.createElement('p');v.className='vazio';v.textContent='Nenhuma guia para este caso neste mês.';faixasEl.appendChild(v)}
+      var falta=diaSel-hoje.getDate();
+      its.forEach(function(it,i){
+        var f=document.createElement('div');f.className='faixa nova';f.style.setProperty('--i',i);
+        var q=document.createElement('span');q.className='quem';q.textContent=(it.perfis||[]).join(', ');
+        var t=document.createElement('div');var b=document.createElement('b');b.textContent=it.nome;var n=document.createElement('span');n.className='nota';n.textContent=it.nota||'';t.appendChild(b);t.appendChild(n);
+        var r=document.createElement('span');r.className='falta tabnum';
+        r.textContent=falta>1?'faltam '+falta+' dias':falta===1?'amanhã':falta===0?'hoje':'já passou';
+        var sm=document.createElement('small');sm.textContent=it.quando||('dia '+diaSel+' de '+MESES[mes]);r.appendChild(sm);
+        f.appendChild(q);f.appendChild(t);f.appendChild(r);faixasEl.appendChild(f);
+      });
+      var nomes=its.map(function(it){return it.nome}).join(', ');
+      var msg=(S.wa.calendario||S.wa.conversa)+(perfil!=='Todos'?'. Sou '+perfil:'')+(nomes?'. Guia: '+nomes+', dia '+diaSel+' de '+MESES[mes]:'')+'.';
+      waEl.href=MOTOR.wa(msg);
+    }
+    perfisEl.addEventListener('change',function(e){perfil=e.target.value;desenhaDias()});
+    desenhaDias();
+  }
+
+  // ===== etapas em uma barra =====
+  var E=X.etapas,barra=document.getElementById('barra'),leg=document.getElementById('legendas');
+  if(E&&E.itens&&E.itens.length){
+    var tot=E.itens.reduce(function(s,it){return s+(it.peso||1)},0);
+    E.itens.forEach(function(it,i){
+      var g=it.peso||1;
+      var s=document.createElement('div');s.className='seg';s.style.flexGrow=g;s.style.setProperty('--i',i);s.style.setProperty('--alt',Math.max(104,Math.round(g/tot*560))+'px');
+      var b=document.createElement('b');b.textContent=it.quando||'';var p=document.createElement('p');p.textContent=it.nome;s.appendChild(b);s.appendChild(p);barra.appendChild(s);
+      var l=document.createElement('p');l.style.flexGrow=g;l.style.flexBasis='0';l.textContent=it.nome;leg.appendChild(l);
+    });
+    barra.querySelectorAll('.seg').forEach(function(s){s.style.flexBasis='0'});
+  }
+
+  // ===== formulário mínimo pelo WhatsApp =====
+  var f=document.getElementById('form'),sel=document.getElementById('f-assunto'),env=document.getElementById('enviar'),erro=document.getElementById('erro');
+  ((S.formulario&&S.formulario.assuntos)||[]).forEach(function(t){var o=document.createElement('option');o.textContent=t;sel.appendChild(o)});
+  function monta(){var n=f.nome.value.trim(),t=f.tel.value.trim();env.href=MOTOR.wa((S.wa.formulario||S.wa.conversa)+'.'+(n?'\nNome: '+n:'')+(t?'\nTelefone: '+t:'')+(sel.value?'\nAssunto: '+sel.value:''));return{n:n,t:t}}
+  f.addEventListener('input',monta);f.addEventListener('change',monta);monta();
+  env.addEventListener('click',function(e){var v=monta();if(!v.n||!v.t){e.preventDefault();erro.textContent='Falta '+(!v.n?'o nome':'o telefone')+'. Preencha para enviar.';(!v.n?f.nome:f.tel).focus()}else erro.textContent=''});
+
+  // ===== entradas =====
+  if('IntersectionObserver' in window){
+    document.documentElement.classList.add('io');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('[data-g]').forEach(function(g){g.querySelectorAll('[data-r]').forEach(function(r,i){if(!r.style.getPropertyValue('--i'))r.style.setProperty('--i',Math.min(i,6))});io.observe(g)});
+    [barra,document.querySelector('footer')].forEach(function(el){if(el)io.observe(el)});
+  }
+  // o nome do rodapé ocupa a largura toda
+  var np=document.querySelector('.nome-pe'),ns=np&&np.querySelector('span');
+  function ajusta(){if(!ns||innerWidth<861)return;np.style.fontSize='';var w=np.clientWidth,t=ns.offsetWidth;if(t>0)np.style.fontSize=(parseFloat(getComputedStyle(np).fontSize)*w/t*0.98)+'px'}
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(ajusta);addEventListener('resize',ajusta);
+  document.querySelectorAll('.capa h1 .linha>span').forEach(function(s,i){s.style.setProperty('--i',i)});
+})();
+</script>
+</body>
+</html>
