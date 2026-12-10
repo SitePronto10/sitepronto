@@ -68,6 +68,16 @@ window.SITE = {
 
 9. **Assinatura:** o `comum.js` põe "Dev by SitePronto" (pequeno, link para o Instagram) logo depois do último texto visível do rodapé. Não escreva a assinatura no HTML; só carregue o `comum.js`.
 
+10. **Marca d'água das prévias:** o `comum.js` põe "Sua foto" sobre cada foto e um selo "Sua marca" ao lado de cada lugar onde aparece `negocio.nome` ou `negocio.apelido`. Não muda nenhum estilo da página. No site entregue ao cliente, desligue com `demo: false` no bloco `window.SITE` (ou abra com `?limpo` para conferir). Para tirar a marca de uma foto específica, ponha `data-sem-marca` nela ou num bloco acima.
+
+## Segurança (GitHub Pages)
+O Pages não deixa configurar cabeçalhos, então a proteção vai no HTML:
+- toda página tem `<meta http-equiv="Content-Security-Policy">` logo depois do `<meta charset>`. Nos modelos ela libera só o próprio site, o Google Fonts, o Fontshare, imagens por https e formulário para o WhatsApp. Fonte, script ou formulário de outro serviço precisa entrar na política, senão é bloqueado;
+- a vitrine (`index.html`) não tem script no HTML: tudo fica em `vitrine/vitrine.js`, e a política só aceita scripts do próprio site. Ela também sai de dentro de iframe de outro domínio;
+- script de CDN só com `integrity` (SRI), como no esboço D;
+- todas as páginas têm `referrer` `strict-origin-when-cross-origin`, e os links externos com `target="_blank"` levam `rel="noopener"`;
+- o HTTPS do Pages está forçado. Nada de chave, senha ou dado de cliente no repositório: ele é público.
+
 ## Teste obrigatório
 Abra o modelo com cada exemplo: `?exemplo=lanchonete`, `?exemplo=barbearia`, `?exemplo=advocacia` e `?exemplo=contabilidade`. Em cada um, confira:
 - não sobra conteúdo do exemplo original do modelo;
