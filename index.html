@@ -11,14 +11,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<script src="vitrine/modelos.js"></script>
+<script src="vitrine/modelos.js?v=3"></script>
 <style>
 :root{
   --tinta:#141414;--papel:#F2F2EE;--amarelo:#FFD100;--grafite:#272725;--nevoa:#DEDED8;--cinza:#686863;--prata:#A3A39C;
   --fonte:"Archivo","Arial Narrow",Arial,sans-serif;--m:clamp(18px,4vw,56px);--larg:1320px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+.palco-cab{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--tinta);color:var(--papel);font:450 17px/1.5 var(--fonte);font-stretch:95%;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -142,6 +143,10 @@ a{color:inherit}
 .pedir li b{display:block;font-size:22px;font-weight:700;font-stretch:85%;letter-spacing:-.015em}
 .pedir .btn{margin-top:28px;background:var(--tinta);color:var(--papel)}
 .pedir .btn:hover{background:var(--grafite)}
+.pedir .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pedir .acoes .btn{margin-top:0}
+.pedir .btn-ig{background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.pedir .btn-ig:hover{background:var(--tinta);color:var(--amarelo)}
 @media (max-width:860px){.pedir .miolo{grid-template-columns:1fr}}
 
 /* rodapé */
@@ -164,7 +169,7 @@ a{color:inherit}
   <div class="miolo">
     <a class="marca" href="#"><img src="marca/simbolo-amarelo.svg" alt=""><span>Site <span class="fim">Pronto<i class="q"></i></span></span></a>
     <nav aria-label="Seções"><a href="#provador">Provador</a><a href="#modelos">Modelos</a><a href="#pedir">Como pedir</a></nav>
-    <a class="btn btn-am" href="https://ig.me/m/sitepronto.ofc" target="_blank" rel="noopener">Quero o meu</a>
+    <a class="btn btn-am" href="https://wa.me/5573999129130?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20da%20Site%20Pronto%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o meu</a>
   </div>
 </header>
 
@@ -195,7 +200,7 @@ a{color:inherit}
       </div>
       <div class="acoes">
         <a class="btn btn-am" id="abrir" target="_blank" rel="noopener">Abrir o modelo inteiro</a>
-        <a class="btn btn-linha" id="quero" href="https://ig.me/m/sitepronto.ofc" target="_blank" rel="noopener">Quero este</a>
+        <a class="btn btn-linha" id="quero" href="https://wa.me/5573999129130?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20da%20Site%20Pronto%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero este</a>
       </div>
       <p class="nota">Nomes, endereços, preços e telefones dos modelos são de exemplo. Os telefones usam DDD 00.</p>
     </div>
@@ -229,10 +234,10 @@ a{color:inherit}
     <div class="sobe">
       <ol>
         <li><div><b>Escolha um modelo</b><p>Pelo provador ou pela lista. Anote o nome dele.</p></div></li>
-        <li><div><b>Mande os dados do seu negócio</b><p>Nome, endereço, horário, preços e fotos, pela mensagem do Instagram.</p></div></li>
+        <li><div><b>Mande os dados do seu negócio</b><p>Nome, endereço, horário, preços e fotos, pelo WhatsApp ou pela mensagem do Instagram.</p></div></li>
         <li><div><b>Confira antes de ir ao ar</b><p>A gente monta o site com os seus dados e manda o link para você ver e pedir ajustes.</p></div></li>
       </ol>
-      <a class="btn" href="https://ig.me/m/sitepronto.ofc" target="_blank" rel="noopener">Chamar no Instagram</a>
+      <div class="acoes"><a class="btn" href="https://wa.me/5573999129130?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20da%20Site%20Pronto%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn btn-ig" href="https://ig.me/m/sitepronto.ofc" target="_blank" rel="noopener">Chamar no Instagram</a></div>
     </div>
   </div>
 </section>
@@ -241,11 +246,11 @@ a{color:inherit}
 <footer class="rodape">
   <div class="miolo">
     <p class="tit grande">Site <span class="fim">Pronto<i class="q"></i></span></p>
-    <div class="linha"><span>Instagram <a href="https://www.instagram.com/sitepronto.ofc/" target="_blank" rel="noopener">@sitepronto.ofc</a></span><span>Os negócios dos modelos são fictícios. Fotos com crédito dentro de cada modelo.</span></div>
+    <div class="linha"><span>WhatsApp <a href="https://wa.me/5573999129130?text=Ol%C3%A1%21%20Vim%20pela%20vitrine%20da%20Site%20Pronto%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">(73) 99912-9130</a> · Instagram <a href="https://www.instagram.com/sitepronto.ofc/" target="_blank" rel="noopener">@sitepronto.ofc</a></span><span>Os negócios dos modelos são fictícios. Fotos com crédito dentro de cada modelo.</span></div>
     <p class="assinatura-sp"><a href="https://www.instagram.com/sitepronto.ofc/" target="_blank" rel="noopener">Dev by SitePronto</a></p>
   </div>
 </footer>
 
-<script src="vitrine/vitrine.js"></script>
+<script src="vitrine/vitrine.js?v=4"></script>
 </body>
 </html>

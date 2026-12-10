@@ -33,7 +33,7 @@
       var info=el('div','info');info.appendChild(el('b','',m.nome));info.appendChild(el('span','ver','Provar →'));
       a.appendChild(tela);a.appendChild(info);a.appendChild(el('span','est',m.estilo));
       a.setAttribute('aria-label',m.nome+', '+m.grupo+': ver no provador');
-      a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();escolhe(m);document.getElementById('provador').scrollIntoView()};
+      a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();escolhe(m);(grande()?document.getElementById('provador'):document.querySelector('.palco-cab')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
       c.appendChild(a)});
     G.appendChild(sec)});
 
@@ -41,11 +41,61 @@
   var fpc=document.getElementById('f-pc'),fcel=document.getElementById('f-cel'),ipc=document.getElementById('i-pc'),icel=document.getElementById('i-cel');
   function escala(){[[fpc,1280],[fcel,390]].forEach(function(p){var w=p[0].parentNode.clientWidth;if(w)p[0].style.transform='scale('+w/p[1]+')'})}
   function grande(){return matchMedia('(min-width:901px)').matches}
+
+  // O modelo roda dentro do provador. Sem isto, um link "#servicos" do modelo (ou um scrollIntoView dele)
+  // rola também a vitrine em volta, e a tela "pula". Aqui a rolagem fica só dentro do modelo.
+  var travaAte=0,travaY=0,travaX=0;
+  function trava(ms){ // segura a vitrine parada por um instante
+    if(performance.now()>travaAte){travaY=scrollY;travaX=scrollX}
+    travaAte=performance.now()+(ms||900);
+  }
+  addEventListener('scroll',function(){
+    if(performance.now()<travaAte&&(scrollY!==travaY||scrollX!==travaX))scrollTo({top:travaY,left:travaX,behavior:'instant'});
+  },{passive:true});
+  // quem mexe na vitrine de verdade solta a trava
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){travaAte=0},{passive:true})});
+
+  function prepara(f){
+    var w,d;
+    try{w=f.contentWindow;d=w.document;if(!d||!d.documentElement||d.location.origin!==location.origin)return}catch(e){return}
+    // a rolagem dentro do modelo não passa para a vitrine quando chega ao fim
+    var st=d.createElement('style');st.textContent='html,body{overscroll-behavior:contain}';(d.head||d.documentElement).appendChild(st);
+    // links para seções do próprio modelo: rola só o modelo
+    d.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;
+      var id=decodeURIComponent(a.getAttribute('href').slice(1)),t=id?d.getElementById(id):null;
+      if(id&&!t)return;
+      e.preventDefault();trava();
+      var topo=0;
+      if(t){var css=w.getComputedStyle(t),html=w.getComputedStyle(d.documentElement);
+        topo=t.getBoundingClientRect().top+w.scrollY-(parseFloat(css.scrollMarginTop)||0)-(parseFloat(html.scrollPaddingTop)||0)}
+      var suave=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+      w.scrollTo({top:Math.max(0,topo),behavior:suave?'smooth':'auto'});
+    },true);
+    // o que o próprio modelo rola por código (abas, galerias, foco) também não move a vitrine
+    var EP=w.Element.prototype,orig=EP.scrollIntoView;
+    EP.scrollIntoView=function(){trava();return orig.apply(this,arguments)};
+    var HP=w.HTMLElement.prototype,foco=HP.focus;
+    HP.focus=function(o){trava();return foco.call(this,Object.assign({preventScroll:false},o||{}))};
+    w.addEventListener('hashchange',function(){trava()});
+    // WhatsApp, Instagram, mapa: abrem numa aba nova, não dentro do provador
+    [].forEach.call(d.querySelectorAll('a[href]'),function(a){
+      if(/^https?:/i.test(a.href)&&new URL(a.href).origin!==location.origin){a.target='_blank';a.rel='noopener'}
+    });
+    if(w.navigation&&w.navigation.addEventListener)w.navigation.addEventListener('navigate',function(e){
+      var u;try{u=new URL(e.destination.url)}catch(x){return}
+      if(e.hashChange){trava();return}
+      if(u.origin!==location.origin&&e.cancelable){e.preventDefault();window.open(u.href,'_blank','noopener')}
+    });
+  }
+  [fpc,fcel].forEach(function(f){f.addEventListener('load',function(){prepara(f)})});
   function mostra(){
     var u=BASE+atual.arq+'.html'+(ex?'?exemplo='+ex:'');
     document.getElementById('p-nome').textContent=atual.nome;
     document.getElementById('p-est').textContent=atual.grupo+' · '+atual.estilo;
     document.getElementById('abrir').href=u;
+    // "Quero este": WhatsApp da Site Pronto com o modelo escolhido na mensagem
+    document.getElementById('quero').href='https://wa.me/5573999129130?text='+encodeURIComponent('Olá! Vim pela vitrine da Site Pronto e quero um site com o modelo '+atual.nome+' ('+atual.grupo+').');
     // o print aparece na hora; o site de verdade carrega por cima
     ipc.src=IMG+atual.img+'-d.webp';icel.src=IMG+atual.img+'-m.webp';
     [ipc,icel].forEach(function(i){i.style.visibility=ex?'hidden':'visible'});
