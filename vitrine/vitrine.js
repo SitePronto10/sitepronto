@@ -22,16 +22,18 @@
 
   // cartões de todos os modelos
   var G=document.getElementById('grupos');
-  grupos.forEach(function(g){
-    var ms=M.filter(function(m){return m.grupo===g}),sec=document.createElement('div');sec.className='grupo sobe';
+  // segmento com um modelo só não ganha linha própria: vão todos juntos em "Outros segmentos"
+  var sos=grupos.filter(function(g){return M.filter(function(m){return m.grupo===g}).length===1}),OUTROS='Outros segmentos';
+  grupos.filter(function(g){return sos.indexOf(g)<0}).concat(sos.length?[OUTROS]:[]).forEach(function(g){
+    var ms=M.filter(function(m){return g===OUTROS?sos.indexOf(m.grupo)>=0:m.grupo===g}),sec=document.createElement('div');sec.className='grupo sobe';
     var h3=document.createElement('h3');h3.className='frase';h3.textContent=g+' ';
-    var sm=document.createElement('small');sm.textContent=ms.length+' modelos';h3.appendChild(sm);
+    var sm=document.createElement('small');sm.textContent=ms.length+(ms.length===1?' modelo':' modelos');h3.appendChild(sm);
     var c=document.createElement('div');c.className='cards';sec.appendChild(h3);sec.appendChild(c);
     ms.forEach(function(m){
       var a=document.createElement('a');a.className='card';a.href=BASE+m.arq+'.html';
       var tela=el('div','tela');tela.appendChild(foto('d',IMG+m.img+'-d.webp',960,600));tela.appendChild(foto('m',IMG+m.img+'-m.webp',390,844));
       var info=el('div','info');info.appendChild(el('b','',m.nome));info.appendChild(el('span','ver','Provar →'));
-      a.appendChild(tela);a.appendChild(info);a.appendChild(el('span','est',m.estilo));
+      a.appendChild(tela);a.appendChild(info);a.appendChild(el('span','est',g===OUTROS?m.grupo+' · '+m.estilo:m.estilo));
       a.setAttribute('aria-label',m.nome+', '+m.grupo+': ver no provador');
       a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();escolhe(m);(grande()?document.getElementById('provador'):document.querySelector('.palco-cab')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
       c.appendChild(a)});

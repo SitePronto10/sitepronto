@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.fontshare.com; img-src 'self' data: https:; media-src 'self' https:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica odontológica</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- BLOCO DE CONFIGURAÇÃO: troque só o que está aqui. Campos em docs/config-modelos.md.
+     Próprios deste modelo: catalogo[].itens[].curto e .quem (nome de quem atende), equipe[].horas {dia: "8h às 18h"}, extra.passos (primeira visita, com minutos).
+     Regras do CFO: sem preço, gratuidade ou forma de pagamento; CRO e responsável técnico sempre visíveis. -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Aroeira Odontologia", apelido: "Aroeira", tipo: "clínica odontológica", profissao: "odontologia", schema: "Dentist",
+    resumo: "Consultório odontológico na Rua das Aroeiras, 214, em frente à praça. Cinco dentistas, com hora marcada.",
+    endereco: "Rua das Aroeiras, 214", bairro: "Jardim Aroeira", cidade: "", uf: "",
+    whatsapp: "5500900000070", telefone: "(00) 90000-0070", email: "contato@exemplo.com",
+    instagram: "", linkInstagram: "", linkMapa: "#", pagamento: "",
+    registro: "Responsável técnica: Dra. Helena Prado, CRO-UF 00001. Clínica: CRO-UF EPAO 0000"
+  },
+  regras: { precos: false },
+  tema: { cores: { tinta: "#0D2629", turq: "#00706E", areia: "#EEE4DB", areia2: "#DCCDC0" }, fontes: { texto: "Wix Madefor Display:400;500;600;700" } },
+  horarios: { principal: { rotulo: "Atendimento", dias: { 1: [[8, 18]], 2: [[8, 18]], 3: [[8, 18]], 4: [[8, 18]], 5: [[8, 18]], 6: [[8, 12]] } } },
+  rotulos: { catalogo: "Tratamentos", equipe: "Dentistas", acao: "Falar no WhatsApp" },
+  wa: { principal: "Olá! Quero marcar uma consulta", agendar: "Olá! Quero um horário" },
+  viva: { tipo: "agendar" },
+  destaques: [{ nome: "Rotina" }, { nome: "Aparelho" }, { nome: "Implante" }],
+  catalogo: [{ categoria: "Tratamentos", itens: [
+    { nome: "Limpeza e revisão", curto: "Rotina", quem: "Dra. Helena Prado", duracao: 40, foto: "extra2", desc: "Remoção de tártaro, polimento e exame de todos os dentes. Se aparecer cárie, a restauração fica para outra consulta, com tempo próprio." },
+    { nome: "Aparelho", curto: "Aparelho", quem: "Dr. Caio Menezes", duracao: 50, foto: "detalhe", desc: "Fixo ou alinhador. A primeira consulta tem fotos e molde digital; o plano, com o tempo previsto, sai na segunda. A manutenção é mensal." },
+    { nome: "Implante", curto: "Implante", quem: "Dra. Lígia Torres", duracao: 60, foto: "ambiente", desc: "Começa com tomografia para medir o osso. Entre colocar o pino e a coroa costumam passar de três a seis meses, conforme a cicatrização." },
+    { nome: "Tratamento de canal", curto: "Canal", quem: "Dr. Rui Sampaio", duracao: 90, foto: "conversa", desc: "Feito com anestesia local, em uma ou duas sessões. Depois o dente recebe restauração ou coroa. Dor forte entra no primeiro encaixe do dia." },
+    { nome: "Dentista infantil", curto: "Criança", quem: "Dra. Nina Couto", duracao: 30, foto: "extra1", desc: "A partir do primeiro dente. Na primeira visita a criança conhece a cadeira e os aparelhos; o tratamento só começa quando ela aceita." }
+  ] }],
+  pacotes: {}, montar: [], planos: {}, historia: [], area: {}, artigos: [], links: [],
+  equipe: [
+    { nome: "Dra. Helena Prado", papel: "Clínica geral", registro: "CRO-UF 00001", artigo: "a", dias: [1, 3, 5], horas: { 1: "8h às 18h", 3: "8h às 12h", 5: "13h às 18h" } },
+    { nome: "Dr. Caio Menezes", papel: "Ortodontia", registro: "CRO-UF 00002", artigo: "o", dias: [2, 4], horas: { 2: "8h às 18h", 4: "8h às 18h" } },
+    { nome: "Dra. Lígia Torres", papel: "Implantodontia", registro: "CRO-UF 00003", artigo: "a", dias: [3, 4], horas: { 3: "13h às 18h", 4: "8h às 12h" } },
+    { nome: "Dr. Rui Sampaio", papel: "Endodontia", registro: "CRO-UF 00004", artigo: "o", dias: [1, 5], horas: { 1: "13h às 18h", 5: "8h às 12h" } },
+    { nome: "Dra. Nina Couto", papel: "Odontopediatria", registro: "CRO-UF 00005", artigo: "a", dias: [2, 6], horas: { 2: "13h às 18h", 6: "8h às 12h" } }
+  ],
+  faq: [
+    { pergunta: "Estou com dor hoje. Tem como encaixar?", resposta: "Escreva \"dor\" no WhatsApp com o seu nome. A recepção guarda um horário por turno para isso e responde com o primeiro que estiver livre." },
+    { pergunta: "O que levo na primeira consulta?", resposta: "Documento com foto e, se tiver, radiografias dos últimos dois anos. Quem toma remédio todo dia traz o nome e a dose anotados." },
+    { pergunta: "Preciso desmarcar. Até quando aviso?", resposta: "Até as 18h do dia anterior, pelo WhatsApp. Assim o horário vai para quem está na lista de espera." },
+    { pergunta: "O consultório tem acesso para cadeira de rodas?", resposta: "Tem. A entrada é no nível da rua, e o banheiro e a sala 1 são adaptados." }
+  ],
+  privacidade: "Pelo WhatsApp, mande só nome, tratamento e melhor horário. Informações de saúde ficam para a consulta.",
+  fotos: {
+    capa: { src: "fotos/conversa.webp", alt: "Dentista conversa com paciente sentada na cadeira do consultório", credito: "TDG Philippines (Unsplash)" },
+    conversa: { src: "fotos/conversa.webp", alt: "Dentista e paciente conversam antes do exame", credito: "TDG Philippines (Unsplash)" },
+    ambiente: { src: "fotos/sala.webp", alt: "Sala de atendimento clara, com janela para o jardim", credito: "Jose Vazquez (Unsplash)" },
+    detalhe: { src: "fotos/explica.webp", alt: "Dentista mostra um molde e explica o tratamento", credito: "Caroline LM (Unsplash)" },
+    extra1: { src: "fotos/espera.webp", alt: "Paciente lê na sala de espera", credito: "Caroline Badran (Unsplash)" },
+    extra2: { src: "fotos/cadeira.webp", alt: "Dentista examina um paciente que sorri", credito: "D Dental Office (Unsplash)" }
+  },
+  galeria: ["detalhe", "extra1"],
+  textos: {
+    titulo: ["Dentista com", "hora marcada"],
+    apoio: "Escolha o tratamento e veja em que dias o dentista atende. O consultório fica na Rua das Aroeiras, 214, em frente à praça.",
+    passosTitulo: "A primeira consulta leva 40 minutos",
+    fotosTitulo: "Para quem tem medo de dentista",
+    fotosTexto: "A gente reserva um horário mais longo e a dentista combina um sinal com você: levantou a mão, ela para. Dá para trazer fone de ouvido e alguém para ficar do lado.",
+    equipeTitulo: "Quem atende em cada dia",
+    faqTitulo: "Antes de marcar"
+  },
+  extra: {
+    desenho: true,
+    passos: [
+      { min: 10, titulo: "Conversa", texto: "O que incomoda, remédios que você toma e tratamentos que já fez." },
+      { min: 20, titulo: "Exame", texto: "Dente por dente, com radiografia se precisar. A imagem aparece na tela ao lado." },
+      { min: 10, titulo: "Plano", texto: "Você sai com o plano por escrito: o que fazer, em que ordem e em quantas consultas." }
+    ]
+  },
+  aviso: "Exemplo fictício: nomes, registros, endereço e telefone são de exemplo."
+};
+</script>
+<script src="../exemplo.js"></script>
+<link rel="stylesheet" href="../nicho.css">
+<style>
+:root{--fundo:#fff;--acento:var(--turq);--sobre-acento:#fff;--tom:#F6F0EA;--pad:48px;--raio:20px}
+body{font-family:var(--fonte-texto)}
+.tela{min-height:100svh;display:grid;grid-template-rows:auto minmax(280px,1fr) auto;overflow:hidden}
+main nav{padding:16px 48px}
+.nome{font-weight:700;font-size:22px;letter-spacing:-.035em}
+/* a foto atravessa a tela e o título entra por um recorte no canto */
+.capa{position:relative;overflow:hidden;background:var(--areia)}
+.capa img{position:absolute;inset:0;object-position:50% 9%;animation:abre 1.3s cubic-bezier(.16,1,.3,1) both}
+.recorte{position:absolute;left:0;bottom:0;background:#fff;padding:30px 56px 6px 48px;max-width:min(100%,860px)}
+h1{font-weight:600;font-size:clamp(44px,5.1vw,84px);line-height:1;letter-spacing:-.05em;word-spacing:.06em}
+h1 span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+h1 i{display:block;font-style:normal;animation:sobe .9s .25s cubic-bezier(.16,1,.3,1) both}
+h1 span+span i{animation-delay:.34s}
+.agenda{padding:14px 48px 24px}
+.linha{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.linha p{max-width:29em;font-size:18px;line-height:1.45}
+.op{display:flex;gap:4px;flex:none;max-width:100%}
+.op button{min-height:48px;padding:0 18px;font-weight:600;font-size:16px;white-space:nowrap}
+.dias{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:22px}
+.dia{display:flex;flex-direction:column;text-align:left;padding:14px 18px 16px;min-height:150px;background:var(--areia);animation:sobe2 .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.35s + var(--i)*.06s)}
+.dia .d{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;font-size:16px}
+.dia b{font-weight:600;font-size:42px;line-height:1.05;letter-spacing:-.05em}
+.dia .h{margin-top:auto;font-size:16px;line-height:1.3;font-weight:500}
+.dia:disabled{cursor:default}.dia:disabled b{font-weight:400}
+.dia[aria-pressed=true]{color:#fff}
+.fim{display:flex;align-items:center;gap:36px;margin-top:20px}
+.fim .q{margin-right:auto}
+.fim .q b{display:block;font-weight:600;font-size:21px;letter-spacing:-.025em;line-height:1.25}
+.fim .acao{color:#fff}
+.fim .st{line-height:1.4;font-size:16px}
+.simples{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.simples p{max-width:30em;font-size:20px}
+.viva-propria .simples,body:not(.viva-propria) .nativo{display:none}
+
+/* tratamentos: lista que abre, com a foto de cada um ao lado */
+.trat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,6vw,96px);align-items:start}
+.trat .ft{position:sticky;top:32px;aspect-ratio:4/5;max-height:calc(100svh - 64px);width:100%;border-radius:var(--raio);overflow:hidden;background:var(--areia)}
+.trat .ft img{position:absolute;inset:0;transition:opacity .6s,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.trat .ft img.sai{opacity:0;transform:scale(1.04)}
+.trat h2{margin-bottom:24px}
+.trat .cat{font-weight:600;font-size:18px;margin:26px 0 8px 26px}
+.trat details{border-radius:var(--raio);transition:background-color .35s}
+.trat details[open]{background:var(--tom)}
+.trat summary{list-style:none;display:flex;align-items:baseline;gap:20px;padding:18px 26px;font-weight:600;font-size:clamp(25px,2.7vw,40px);line-height:1.1;letter-spacing:-.04em;transition:color .25s,padding .5s cubic-bezier(.22,1,.36,1)}
+.trat summary::-webkit-details-marker{display:none}
+.trat summary span{margin-left:auto;font-weight:500;font-size:17px;letter-spacing:0;white-space:nowrap}
+.trat summary:hover{color:var(--turq)}
+.trat details[open] summary{color:var(--turq);padding-top:26px}
+.trat .txt{padding:0 26px 28px;max-width:37em}
+.trat details[open] .txt{animation:abre-faq .45s cubic-bezier(.22,1,.36,1)}
+.trat .txt a{display:inline-block;margin-top:14px;padding:8px 0;font-weight:600;color:var(--turq);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 2px no-repeat;transition:background-size .45s cubic-bezier(.22,1,.36,1)} /* taste-skill-ignore: linha de uma cor só ou véu da foto */
+.trat .txt a:hover{background-size:0 2px;background-position:100% calc(100% - 6px)}
+
+/* primeira consulta: a largura de cada parte é o tempo dela */
+.passos{background:var(--areia);padding-block:clamp(72px,8vw,120px)}
+.tempo{display:flex;gap:8px}
+.tempo li{flex:var(--m) 1 0;min-width:0;border-radius:var(--raio);padding:26px 28px 30px;min-height:300px;display:flex;flex-direction:column;background:#fff}
+.tempo li:nth-of-type(2){background:var(--turq);color:#fff}
+.tempo li:nth-of-type(3){background:var(--tinta);color:#fff}
+.tempo b{font-weight:600;font-size:clamp(44px,5.4vw,84px);line-height:1;letter-spacing:-.06em;white-space:nowrap}
+.tempo b small{font-size:.32em;letter-spacing:-.02em;font-weight:500;margin-left:.25em}
+.tempo h3{margin-top:auto;padding-top:32px;font-weight:600;font-size:24px;letter-spacing:-.03em}
+.tempo p{max-width:26em}
+
+/* fotos com texto no recorte */
+.duas{display:grid;grid-template-columns:7fr 5fr;gap:8px;padding:0 48px}
+.duas figure{position:relative;min-height:clamp(360px,64vh,680px);border-radius:var(--raio);overflow:hidden;background:var(--areia)}
+.duas figure:only-of-type{grid-column:1/-1}
+.duas img{position:absolute;inset:0}
+.medo{display:grid;grid-template-columns:7fr 5fr;gap:24px 8px;padding-bottom:clamp(28px,3vw,44px)}
+.medo h2{margin:0;max-width:11em}.medo p{align-self:end;font-size:19px;max-width:30em}
+
+/* escala da semana */
+.escala{display:grid;gap:8px}
+.escala li,.escala .cab{display:grid;grid-template-columns:minmax(250px,1.7fr) repeat(var(--nd),minmax(0,1fr));gap:6px;align-items:stretch}
+.escala .cab{font-size:16px;font-weight:500}.escala .cab span{padding-left:14px}
+.escala h3{font-weight:600;font-size:23px;line-height:1.15;letter-spacing:-.03em}
+.escala .p{align-self:center;padding:12px 20px 12px 0}.escala .p p{line-height:1.35;font-size:17px}
+.escala .c{min-height:84px;border-radius:14px;background:#FAF7F3;padding:12px 14px;font-weight:600;font-size:16px;line-height:1.25;display:flex;align-items:flex-end;transition:background-color .3s,transform .5s cubic-bezier(.34,1.5,.5,1)}
+.escala .c.sim{background:var(--turq);color:#fff}
+.escala .c.sim:hover{background:#0B8683;transform:translateY(-3px)}
+.escala .c small{display:none}
+.semdias .escala{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.semdias .escala li{display:block;background:var(--tom);border-radius:var(--raio);padding:18px 24px}
+
+.perg{display:grid;align-items:start;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,6vw,96px)}
+
+/* onde fica */
+.onde{background:var(--turq);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,96px);align-items:end}
+.onde .rua{font-weight:600;letter-spacing:-.05em;font-size:clamp(40px,5vw,84px);line-height:.98;text-wrap:balance}
+.onde .dir{display:grid;gap:26px;justify-items:start}.onde .horas-lista{width:100%;font-size:19px}
+.onde .acao{background:#fff;color:#00504E;--cheio:#CBE4E0}
+.onde .mapa{font-weight:600;padding:10px 0;margin-top:20px;display:inline-block;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/100% 2px no-repeat;transition:background-size .45s cubic-bezier(.22,1,.36,1)} /* taste-skill-ignore: linha de uma cor só ou véu da foto */
+.onde .mapa:hover{background-size:0 2px;background-position:100% calc(100% - 7px)}
+.rodape-site .marca{font-weight:700;letter-spacing:-.06em}
+.legal{margin-top:22px;max-width:60em;font-size:16px}
+
+@keyframes abre{from{transform:scale(1.09)}}
+@keyframes sobe{from{transform:translateY(105%)}}
+@keyframes sobe2{from{transform:translateY(26px);opacity:0}}
+@media (max-width:1180px) and (min-width:901px){.linha{display:block}.op{margin-top:14px;width:max-content}.escala .c{font-size:14px;padding:10px}}
+@media (max-width:900px){
+  :root{--pad:20px}
+  .tela{display:block}
+  main nav{padding:12px 20px}
+  .so-pc{display:none}
+  .capa{height:39svh}.capa img{object-position:50% 40%}
+  .recorte{padding:20px 26px 4px 20px;max-width:88%}
+  h1{font-size:clamp(38px,11vw,72px)}
+  .agenda{padding:12px 20px 28px}
+  .linha{display:block}.linha p{font-size:17px}
+  .op,.dias{overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;max-width:none}
+  .op{margin-top:18px}.op button{flex:none}
+  .dias{display:flex;margin-top:10px}.dia{flex:0 0 136px;min-height:138px;padding:12px 14px 14px}
+  .fim{flex-wrap:wrap;gap:14px;margin-top:18px}.fim .q,.fim .acao,.fim .st{width:100%}
+  .simples{display:grid;gap:18px}.simples p{font-size:18px}
+  .trat,.perg,.onde,.medo{grid-template-columns:1fr}
+  .trat .ft{position:relative;top:0;aspect-ratio:4/3}
+  .trat summary{padding:14px 18px}.trat .txt{padding:0 18px 22px}.trat summary span{font-size:15px}
+  .trat details{margin-inline:-18px;border-radius:0}.trat .cat{margin-left:0}
+  .tempo{flex-direction:column}.tempo li{flex:none;min-height:calc(var(--m)*11px + 90px);padding:20px 22px 22px}.tempo h3{padding-top:18px}
+  .duas{padding:0 20px;grid-template-columns:1fr}.duas figure{min-height:58vw}
+  .escala .cab{display:none}
+  .escala li{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--tom);border-radius:var(--raio);padding:18px}
+  .escala .p{grid-column:1/-1;padding:0 0 8px}
+  .escala .c{display:none;min-height:0;flex-direction:column;align-items:flex-start}.escala .c.sim{display:flex}.escala .c small{display:block;font-size:15px;font-weight:500}
+}
+@media (max-width:380px){.nome{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.tela *,.trat *,.escala *{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../botoes.css">
+</head>
+<body class="clinica">
+<main>
+<div class="tela">
+  <nav aria-label="Principal"><a class="nome" href="#" data-texto="negocio.nome"></a><div class="links"><a href="#tratamentos" data-menu="tratamentos" data-rotulo="catalogo">Tratamentos</a><a href="#equipe" data-menu="equipe" data-rotulo="equipe">Dentistas</a><a href="#onde">Onde fica</a></div><a class="acao" data-ic="zap" data-wa="wa.principal" target="_blank" rel="noopener"><span class="so-pc">Falar no&nbsp;</span>WhatsApp</a></nav>
+  <div class="capa"><img data-foto="fotos.capa" width="1600" height="1067"><div class="recorte"><h1 id="h1"></h1></div></div>
+  <section class="agenda" aria-label="Agenda">
+    <div class="nativo" data-viva-nativo="agendar">
+      <div class="linha"><p data-t="textos.apoio|negocio.resumo"></p><div class="op" id="op" data-desliza></div></div>
+      <div class="dias" id="dias" data-desliza></div>
+      <div class="fim"><p class="q" aria-live="polite"><b id="quem"></b><span id="papel"></span></p><p class="st"><span data-hora-status></span><br><a data-tel data-texto="negocio.telefone"></a></p><a class="acao" data-ic="agenda" id="ir" target="_blank" rel="noopener"></a></div>
+    </div>
+    <div class="simples"><p><span data-t="textos.apoio|negocio.resumo"></span><br><span data-hora-status></span></p><div class="fim" style="margin:0"><a class="acao" data-ic="zap" data-wa="wa.principal" data-rotulo="acao" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div>
+  </section>
+</div>
+
+<section class="sec" id="montar" data-viva-secao><div data-viva></div></section>
+
+<section class="sec trat" id="tratamentos" data-se="catalogo">
+  <div class="ft"><img id="tf" alt="" loading="lazy" width="1200" height="1500"></div>
+  <div><h2 class="tit" data-rotulo="catalogo">Serviços</h2><div id="lista"></div></div>
+</section>
+
+<section class="sec passos" id="passos" data-se="extra.passos">
+  <h2 data-t="textos.passosTitulo">Como funciona</h2>
+  <ol class="tempo" id="tempo" data-sobe></ol>
+</section>
+
+<section id="fotos" data-se="galeria">
+  <div class="sec medo" style="padding-bottom:clamp(28px,3vw,44px)" data-se="textos.fotosTitulo"><h2 class="tit" data-texto="textos.fotosTitulo"></h2><p data-texto="textos.fotosTexto"></p></div>
+  <div class="duas" id="duas"></div>
+</section>
+
+<section class="sec" id="equipe" data-se="equipe">
+  <h2 data-t="textos.equipeTitulo|rotulos.equipe">Quem atende</h2>
+  <ul class="escala" id="escala"></ul>
+</section>
+
+<section class="sec" id="mais"><div class="resto" data-resto="pacotes planos area historia artigos links"></div></section>
+
+<section class="sec perg" id="perguntas"><h2 data-t="textos.faqTitulo">Perguntas</h2><div class="faq" data-faq></div></section>
+
+<section class="sec onde" id="onde">
+  <div><h2 class="oculto">Onde fica</h2><p class="rua" id="rua"></p><a class="mapa" data-mapa>Abrir no mapa</a></div>
+  <div class="dir"><div style="width:100%" data-horas></div><a class="acao" data-ic="zap" data-wa="wa.principal" data-rotulo="acao" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</section>
+</main>
+<footer class="rodape-site">
+  <div class="contatos"><a data-tel data-texto="negocio.telefone"></a><a data-mail></a><a data-se="negocio.instagram" data-attr="href:negocio.linkInstagram">Instagram</a><a href="#tratamentos" data-menu="tratamentos" data-rotulo="catalogo">Serviços</a><a href="#equipe" data-menu="equipe" data-rotulo="equipe">Equipe</a><a href="#perguntas" data-menu="perguntas">Perguntas</a></div>
+  <p class="legal" data-se="negocio.registro" data-texto="negocio.registro"></p>
+  <p class="legal" data-se="privacidade" data-texto="privacidade" style="margin-top:6px"></p>
+  <p class="marca" aria-hidden="true" data-texto="negocio.apelido"></p>
+  <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+</footer>
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script src="../viva.js"></script>
+<script src="../nicho.js"></script>
+<script src="../botoes.js"></script>
+<script>
+(function () {
+  const { S, M, X, F, $, el, some } = N;
+  N.titulo($('h1'));
+  document.querySelectorAll('[data-hora-status]').forEach((e) => { e.textContent = N.status(); });
+  $('rua').textContent = N.local || S.negocio.nome;
+
+  /* agenda: item + quem atende + dias; tudo sai de catalogo, equipe e horarios */
+  const eq = (S.equipe || []).filter((p) => p.nome), it = N.itens.slice(0, 6);
+  const horas = (p, d) => p && p.horas ? p.horas[d] || '' : (!p || !p.dias || p.dias.includes(d)) && (N.dias[d] || []).length ? N.dias[d].map((f) => N.hd(f[0]) + ' às ' + N.hd(f[1])).join(' e ') : '';
+  const quem = (i, d) => { const l = i.quem ? eq.filter((p) => p.nome === i.quem) : eq; return l.filter((p) => horas(p, d)); };
+  if (N.nativo && it.length) {
+    const sem = []; for (let i = 0; sem.length < 6 && i < 14; i++) { const d = new Date(N.data); d.setDate(d.getDate() + i); const h = N.dias[d.getDay()]; if (h && h.length && (i || N.h < h[h.length - 1][1] - 1)) sem.push(d); }
+    const hora = (i, d) => eq.length ? [...new Set(quem(i, d).map((p) => horas(p, d)))][0] || '' : horas(null, d);
+    let e = 0, s = -1;
+    sem.forEach((d, i) => { const b = el('button', 'dia'); b.type = 'button'; b.style.setProperty('--i', i); const c = el('span', 'd'); c.append(el('span', '', N.NOMES[d.getDay()]), el('span', '', N.MES[d.getMonth()])); b.append(c, el('b', '', d.getDate()), el('span', 'h')); b.onclick = () => { s = i; ver(); }; $('dias').append(b); });
+    it.forEach((x, i) => { const b = el('button', '', x.curto || x.nome); b.type = 'button'; b.onclick = () => { e = i; s = -1; ver(); }; $('op').append(b); });
+    function ver() {
+      const x = it[e]; if (s < 0 || !hora(x, sem[s].getDay())) s = Math.max(0, sem.findIndex((d) => hora(x, d.getDay())));
+      [...$('op').querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', k === e));
+      [...$('dias').querySelectorAll('button')].forEach((b, k) => { const h = hora(x, sem[k].getDay()); b.disabled = !h; b.setAttribute('aria-pressed', k === s); b.querySelector('.h').textContent = h || 'Não atende'; });
+      const d = sem[s], nd = N.NOMES[d.getDay()], q = quem(x, d.getDay()), nomes = q.map((p) => p.nome).join(' ou ');
+      $('quem').textContent = nomes || S.negocio.nome;
+      $('papel').textContent = q.length === 1 ? [q[0].papel, q[0].registro].filter(Boolean).join(', ') : [x.nome, N.real(x.preco), N.dur(x.duracao)].filter(Boolean).join(', ');
+      BOTAO.texto($('ir'), 'Pedir horário ' + N.no(nd));
+      $('ir').href = M.wa(((S.wa && (S.wa.agendar || S.wa.principal)) || 'Olá! Quero um horário') + `: ${(x.curto || x.nome).toLowerCase()} ${N.no(nd)}, dia ${d.getDate()}${nomes ? ', com ' + nomes : ''}.`);
+    }
+    ver();
+  }
+
+  /* tratamentos */
+  const cats = S.catalogo || [], tf = $('tf'), padrao = ['extra1', 'detalhe', 'ambiente', 'extra2', 'capa'].filter((k) => F[k] && F[k].src);
+  let troca;
+  const mostra = (k, ja) => { const f = F[k]; if (!f || !f.src) return; if (ja) { tf.src = f.src; tf.alt = f.alt || ''; return; } if (tf.getAttribute('src') === f.src) return; tf.classList.add('sai'); clearTimeout(troca); troca = setTimeout(() => { tf.src = f.src; tf.alt = f.alt || ''; tf.classList.remove('sai'); }, 320); };
+  let n = 0;
+  cats.forEach((c) => {
+    if (cats.length > 1) $('lista').append(el('p', 'cat', c.categoria));
+    (c.itens || []).forEach((x) => {
+      const k = x.foto || c.foto || padrao[n % Math.max(1, padrao.length)], d = el('details'), s = el('summary', '', x.nome), t = el('div', 'txt'), a = el('a', '', 'Perguntar no WhatsApp');
+      const v = [N.real(x.preco), N.dur(x.duracao)].filter(Boolean).join(', '); if (v) s.append(el('span', 'num', v));
+      if (x.desc) t.append(el('p', '', x.desc)); a.href = M.wa(`Olá! Quero saber sobre ${x.nome.toLowerCase()}.`); a.target = '_blank'; a.rel = 'noopener'; t.append(a);
+      d.name = 'trat'; d.append(s, t); d.ontoggle = () => { if (d.open) mostra(k); }; if (!n) { d.open = true; mostra(k, true); } $('lista').append(d); n++;
+    });
+  });
+  if (!tf.getAttribute('src')) { some(tf.parentElement); $('tratamentos').style.gridTemplateColumns = '1fr'; }
+
+  /* primeira consulta */
+  (X.passos || []).forEach((p) => { const l = el('li'); l.style.setProperty('--m', p.min || 10); if (p.min) { const b = el('b', 'num', p.min); b.append(el('small', '', 'min')); l.append(b); } l.append(el('h3', '', p.titulo), el('p', '', p.texto)); $('tempo').append(l); });
+
+  /* fotos */
+  (S.galeria || []).filter((k) => F[k] && F[k].src && k !== 'capa').slice(0, 2).forEach((k) => { const f = el('figure'), i = el('img'); i.src = F[k].src; i.alt = F[k].alt || ''; i.loading = 'lazy'; i.width = 1200; i.height = 900; f.append(i); $('duas').append(f); });
+
+  /* escala */
+  const ab = [1, 2, 3, 4, 5, 6, 0].filter((d) => (N.dias[d] || []).length), comDias = eq.some((p) => p.dias && p.dias.length);
+  if (!comDias) $('equipe').classList.add('semdias');
+  else { $('escala').style.setProperty('--nd', ab.length); const c = el("li", "cab"); c.setAttribute('aria-hidden', 'true'); c.append(el('i'), ...ab.map((d) => el('span', '', N.NOMES[d]))); $('escala').append(c); }
+  const ul = $('escala');
+  eq.forEach((p) => { const l = el('li'), q = el('div', 'p'); q.append(el('h3', '', p.nome), el('p', '', [p.papel, p.registro].filter(Boolean).join(', '))); if (p.desc) q.append(el('p', '', p.desc)); l.append(q); if (comDias) ab.forEach((d) => { const h = horas(p, d), c = el('span', 'c num' + (h ? ' sim' : '')); if (h) c.append(el('small', '', N.NOMES[d]), h); else c.append(el('span', 'oculto', N.NOMES[d] + ': não atende')); l.append(c); }); ul.append(l); });
+})();
+</script>
+</body>
+</html>

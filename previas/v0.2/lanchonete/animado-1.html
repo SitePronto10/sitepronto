@@ -399,6 +399,8 @@ footer{padding:120px var(--m) 28px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../btn.css">
+<style>:root{--btn-raio:99px}</style>
 </head>
 <body>
 <main>
@@ -740,5 +742,6 @@ footer{padding:120px var(--m) 28px}
 })();
 (function(){var n=document.querySelector(".rod-nome");if(!n)return;function caber(){n.style.fontSize="";var max=n.clientWidth,t=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&t>24){t-=2;n.style.fontSize=t+"px"}}caber();addEventListener("resize",caber)})();
 </script>
+<script src="../btn.js"></script>
 </body>
 </html>

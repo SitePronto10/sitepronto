@@ -264,6 +264,9 @@ footer .col a:hover{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="../btn.css">
+<style>:root{--btn-raio:99px}
+.abas a{border-radius:99px}</style>
 </head>
 <body>
 <main class="tela">
@@ -528,5 +531,6 @@ footer .col a:hover{text-decoration:underline}
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){barra.classList.toggle('some',e[0].isIntersecting)}).observe(document.querySelector('footer'))}
 })();
 </script>
+<script src="../btn.js"></script>
 </body>
 </html>

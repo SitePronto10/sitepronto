@@ -7,6 +7,9 @@ Escopo atual: os 13 modelos escolhidos (`docs/escolhidos.md`).
 ## Arquivos (em `previas/v0.2/`)
 - **`motor.js`:** monta a página a partir de `window.SITE`. As ligações `data-*` estão documentadas no topo do arquivo.
 - **`viva.js`:** traz as partes interativas genéricas `montar`, `agendar` e `checklist`, escolhidas em `SITE.viva.tipo`.
+- **`btn.css` + `btn.js`:** botões dos modelos de lanchonete, barbearia e escritório. Só CSS por cima da classe `.btn`; a página define `--btn-raio` (e `--btn-vao:0px` se o botão já tiver `gap`). Carregue o CSS depois do `<style>` da página.
+- **`botoes.css` + `botoes.js`:** botões dos modelos de clínica, salão, academia, oficina e imobiliária (classe `.acao`, ícone em `data-ic`, `data-desliza` para o fundo que corre entre as opções).
+- **`nicho.css` + `nicho.js`:** base desses cinco modelos: perguntas, horários, `data-resto` (seções que o modelo não desenhou), nome no rodapé, entrada das seções ao rolar e o objeto `N` com as funções de apoio. Ordem no fim do `<body>`: `motor`, `comum`, `viva`, `nicho`, `botoes`, script da página. `?hora=11:10&data=2027-01-12` fixa o relógio nos testes.
 - **`exemplo.js` e `exemplos/*.js`:** quatro blocos prontos (lanchonete, barbearia, advocacia, contabilidade). Para ver qualquer modelo com outro negócio sem editar nada, abra `modelo.html?exemplo=barbearia`. O exemplo troca todo o conteúdo e mantém o tema do modelo.
 - **`comum.js`:** entrada `[data-sobe]` e `statusAberto`.
 
@@ -26,7 +29,7 @@ window.SITE = {
               secundario?: { rotulo, dias, obs } },     // ex.: entrega
   rotulos: { catalogo, acao, pacotes, equipe, planos, area, ... },  // todo texto de interface trocável
   wa: { principal, montar?, agendar?, checklist?, ... }, // mensagens de WhatsApp
-  viva: { tipo: "montar" | "agendar" | "checklist" | "nenhum", titulo?, texto? },
+  viva: { tipo: "montar" | "agendar" | "checklist" | "aulas" | "revisao" | "imoveis" | "nenhum", titulo?, texto? },
   destaques: [{ nome, preco? }],                          // primeira tela
   catalogo: [{ categoria, foto?, nota?, itens: [{ nome, desc?, preco?, duracao?, docs?: [...], foto? }] }],
   pacotes: { titulo, foto?, itens: [{ nome, desc, preco, de? }] },   // combos, pacotes
@@ -60,6 +63,7 @@ window.SITE = {
 6. **Parte interativa:**
    - **Marcação:** a seção recebe `data-viva-secao`, a parte própria do modelo recebe `data-viva-nativo="<tipo>"` e o lugar da genérica recebe `data-viva`.
    - **Tipo do modelo:** se `viva.tipo` for o tipo do modelo, aparece a parte própria.
+   - **Tipos próprios de um modelo só:** `aulas` (academia, usa `extra.aulas`), `revisao` (oficina, `extra.revisao`) e `imoveis` (imobiliária, `extra.imoveis`). O comentário no topo de cada página explica os campos.
    - **Tipo diferente:** aparece a genérica do `viva.js`, com as cores `--viva-acento`, `--viva-sobre-acento` e `--viva-raio` definidas no CSS do modelo.
    - **`"nenhum"`:** a seção some.
    - **Dados:** a parte própria lê os dados dos campos universais (`catalogo`, `montar`, `porDia`, `area`, `equipe`).

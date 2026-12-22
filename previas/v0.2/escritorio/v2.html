@@ -330,6 +330,9 @@ footer{padding:0 var(--m) var(--m)}
 .creditos p{max-width:75ch;margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="../btn.css">
+<style>:root{--btn-raio:16px}
+.abas button{border-radius:12px}#orc input:not([type=radio]):not([type=checkbox]),#orc select{border-radius:12px}#orc button{border-radius:var(--btn-raio);transition:transform .5s var(--btn-mola),background-color .35s}#orc button:active{transform:scale(.975)}</style>
 </head>
 <body>
 <main>
@@ -490,5 +493,6 @@ footer{padding:0 var(--m) var(--m)}
     location.href=MOTOR.wa(p.join(' '))});
 })();
 </script>
+<script src="../btn.js"></script>
 </body>
 </html>

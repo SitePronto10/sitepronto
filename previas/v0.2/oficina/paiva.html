@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.fontshare.com; img-src 'self' data: https:; media-src 'self' https:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina mecânica</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- BLOCO DE CONFIGURAÇÃO: troque só o que está aqui. Campos em docs/config-modelos.md.
+     Próprios deste modelo: viva.tipo "revisao" com extra.revisao {min, max, passo, inicio, itens: [[serviço, a cada quantos passos]], nota},
+     extra.faixa e extra.passos [{hora, titulo, texto}], extra.garantia {numero, unidade, texto}, extra.audio {titulo, texto}. -->
+<script>
+window.SITE = {
+  negocio: {
+    nome: "Oficina Paiva", apelido: "Paiva", tipo: "oficina mecânica", schema: "AutoRepair",
+    resumo: "Mecânica geral na Rua das Bigornas, 330, Vila Industrial. O orçamento sai antes do serviço.",
+    endereco: "Rua das Bigornas, 330", bairro: "Vila Industrial", cidade: "", uf: "",
+    whatsapp: "5500900000070", telefone: "(00) 90000-0070", email: "contato@exemplo.com",
+    instagram: "", linkInstagram: "", linkMapa: "#", pagamento: "Pix ou cartão, em até 3 vezes"
+  },
+  regras: { precos: true },
+  tema: { cores: { chapa: "#D9E0E4", placa: "#EEF2F4", petroleo: "#0C2C3A", petroleo2: "#17404F", laranja: "#FF6B1A" }, fontes: { texto: "Schibsted Grotesk:400;500;600;700" } },
+  horarios: { principal: { rotulo: "Funcionamento", dias: { 1: [[8, 18]], 2: [[8, 18]], 3: [[8, 18]], 4: [[8, 18]], 5: [[8, 18]], 6: [[8, 12]] } } },
+  rotulos: { catalogo: "Serviços", equipe: "Quem mexe no seu carro", pacotes: "Revisão com preço fechado", acao: "Chamar no WhatsApp" },
+  wa: { principal: "Olá! Preciso de um mecânico", revisao: "Olá! Quero um orçamento de revisão" },
+  viva: { tipo: "revisao" },
+  destaques: [{ nome: "Troca de óleo", preco: 180 }, { nome: "Alinhamento", preco: 90 }, { nome: "Diagnóstico", preco: 80 }],
+  catalogo: [{ categoria: "Serviços", nota: "Preço de partida para carro popular, com mão de obra. O valor do seu sai no orçamento.", itens: [
+    { nome: "Troca de óleo e filtro", desc: "Óleo na especificação do manual, etiqueta com a próxima troca", preco: 180, duracao: 40 },
+    { nome: "Alinhamento e balanceamento", desc: "Quatro rodas, com a medida impressa antes e depois", preco: 90, duracao: 60 },
+    { nome: "Freio", desc: "Pastilha, disco e fluido", preco: 220, duracao: 120 },
+    { nome: "Suspensão", desc: "Amortecedor, bandeja, bucha e pivô", preco: 260, duracao: 180 },
+    { nome: "Correia dentada", desc: "Troca com tensor e conferência do ponto", preco: 480, duracao: 240 },
+    { nome: "Injeção e luz no painel", desc: "Leitura no scanner e teste do sensor. Desconta se fizer o serviço", preco: 80, duracao: 40 },
+    { nome: "Ar-condicionado", desc: "Carga de gás e procura de vazamento", preco: 190, duracao: 90 } ] }],
+  pacotes: { titulo: "Revisão com preço fechado", itens: [
+    { nome: "Antes da viagem", desc: "Óleo, filtros, freio, pneu, luz e nível de fluido. Pronta no mesmo dia.", preco: 290 },
+    { nome: "Carro recém-comprado", desc: "72 pontos conferidos no elevador e uma lista do que trocar agora e do que pode esperar.", preco: 240 } ] },
+  montar: [], planos: {}, historia: [], area: {}, artigos: [], links: [],
+  equipe: [
+    { nome: "Osvaldo Paiva", papel: "Motor e câmbio", artigo: "o" },
+    { nome: "Renata Paiva", papel: "Injeção e elétrica", artigo: "a" },
+    { nome: "Jonas Lira", papel: "Freio e suspensão", artigo: "o" }
+  ],
+  faq: [
+    { pergunta: "O carro não anda. Vocês buscam?", resposta: "A oficina não tem guincho próprio. Mande a localização e a gente passa o contato de quem atende a região; na chegada, o carro entra direto no box." },
+    { pergunta: "Posso levar a peça?", resposta: "Pode. Nesse caso a garantia cobre a mão de obra, e a da peça fica com a loja onde você comprou." },
+    { pergunta: "Quanto custa só olhar?", resposta: "Ouvir barulho e olhar no elevador não tem custo. Diagnóstico com scanner custa R$ 80 e sai de graça se você fizer o serviço aqui." },
+    { pergunta: "O carro dorme na oficina?", resposta: "Só se a peça atrasar, e você fica sabendo até as 16h. O galpão é fechado e tem câmera." }
+  ],
+  fotos: {
+    capa: { src: "fotos/roda.webp", alt: "Mecânico de luvas encaixa a roda de um carro no elevador", credito: "Jimmy Nilsson Masth (Unsplash)" },
+    ambiente: { src: "fotos/galpao.webp", alt: "Galpão da oficina com carro vermelho no elevador", credito: "Mehmet Talha Onuk (Unsplash)" },
+    detalhe: { src: "fotos/ferramentas.webp", alt: "Gaveta com chaves combinadas", credito: "Isabela Kronemberger (Unsplash)" },
+    extra1: { src: "fotos/capo.webp", alt: "Mecânico confere o motor com o capô aberto", credito: "Dextar Studio (Unsplash)" },
+    extra2: { src: "fotos/motor.webp", alt: "Correia e polias do motor", credito: "Chad Kirchoff (Unsplash)" },
+    painel: { src: "fotos/painel.webp", alt: "Velocímetro iluminado", credito: "CHUTTERSNAP (Unsplash)" }
+  },
+  galeria: ["ambiente", "detalhe", "extra1", "extra2"],
+  textos: { titulo: "O que revisar em cada quilometragem", passosTitulo: "Um dia do seu carro aqui", faqTitulo: "Antes de trazer o carro" },
+  extra: {
+    desenho: true,
+    revisao: { min: 10000, max: 120000, passo: 10000, inicio: 60000, unidade: "km",
+      itens: [["Óleo e filtro de óleo", 1], ["Filtro de ar", 2], ["Pastilhas de freio", 2], ["Alinhamento e balanceamento", 1], ["Fluido de freio", 4], ["Velas", 4], ["Correia dentada", 6], ["Líquido de arrefecimento", 6]],
+      nota: "Intervalos de exemplo. A oficina confere com o manual do seu carro antes de trocar qualquer peça." },
+    faixa: [{ titulo: "Orçamento antes", texto: "O serviço só começa com o seu ok" }, { titulo: "Peça na mão", texto: "A gente mostra a velha e a nova" }, { titulo: "Garantia de 90 dias", texto: "Por escrito, na nota" }, { titulo: "Pix ou cartão", texto: "Em até 3 vezes" }],
+    passos: [
+      { hora: "8h", titulo: "Você deixa a chave", texto: "Conta o que o carro está fazendo. O mecânico dá uma volta com você se o barulho só aparece andando." },
+      { hora: "10h", titulo: "O orçamento chega no WhatsApp", texto: "Com foto da peça, preço de cada item e o que pode esperar." },
+      { hora: "10h30", titulo: "Você responde", texto: "Aprova tudo, uma parte ou nada. Se não fizer, só busca o carro." },
+      { hora: "17h", titulo: "Carro pronto", texto: "Teste na rua, peça velha no porta-malas e garantia na nota." }
+    ],
+    garantia: { numero: "90", unidade: "dias", texto: "Vale para peça e mão de obra, por escrito na nota. Se o mesmo defeito voltar, o carro entra na frente da fila." },
+    audio: { titulo: "Grave o barulho e mande", texto: "Dez segundos com o capô aberto já ajudam o mecânico a dizer se dá para rodar até aqui." }
+  },
+  aviso: "Exemplo fictício: nomes, endereço, telefone e preços são de exemplo."
+};
+</script>
+<script src="../exemplo.js"></script>
+<link rel="stylesheet" href="../nicho.css">
+<style>
+:root{--fundo:var(--chapa);--tinta:var(--petroleo);--acento:var(--laranja);--sobre-acento:#0C1E27;--tom:var(--chapa);--pad:36px;--raio:14px;--raio-op:11px;--ls2:-.05em;--t2:clamp(36px,4.6vw,72px)}
+body{font-family:var(--fonte-texto)}
+/* a página inteira é um quadro de chapas com 8 px entre elas */
+.quadro,.pl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;padding:0 8px 8px}
+.quadro{padding-top:8px;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;min-height:100svh}
+.quadro>*,.pl>*{min-width:0;border-radius:var(--raio);overflow:hidden}
+.ch{background:var(--placa);padding:clamp(24px,3vw,44px)}
+.pet{background:var(--petroleo);color:#fff}
+.lar{background:var(--laranja);color:#0C1E27}
+.pl h2,.pl .tit{font-weight:600;font-size:var(--t2);line-height:1;letter-spacing:-.05em;margin-bottom:clamp(24px,3vw,44px)}
+.ft{position:relative;min-height:220px}.ft img{position:absolute;inset:0;transition:transform 1.3s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.ft:hover img{transform:scale(1.035)}}
+main nav{grid-column:1/-1;background:var(--placa);padding:12px 12px 12px 28px}
+.nome{font-weight:700;font-size:23px;letter-spacing:-.035em}
+.acao{background:var(--laranja);color:#0C1E27;--cheio:#FF8440}
+.km{grid-column:1/8;grid-row:2/4;background:var(--petroleo);color:#fff;padding:36px 36px 32px;display:flex;flex-direction:column}
+h1{font-weight:600;font-size:clamp(34px,4.9vw,78px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+h1 span,h1 i{font-style:normal}
+.km .nativo,.km .simples{display:flex;flex-direction:column;flex:1}
+.km .valor{margin-top:auto;padding-top:28px;font-weight:600;font-size:clamp(54px,6.6vw,106px);line-height:1;letter-spacing:-.06em}
+.km .valor small{font-size:.38em;letter-spacing:-.03em;font-weight:500}
+input[type=range]{appearance:none;width:100%;height:44px;margin:10px 0 14px;background:linear-gradient(var(--laranja),var(--laranja)) 0/var(--p,50%) 10px no-repeat,linear-gradient(var(--petroleo2),var(--petroleo2)) 0/100% 10px no-repeat;background-position:0 50%} /* taste-skill-ignore: linha de uma cor só ou véu da foto */
+input[type=range]::-webkit-slider-thumb{appearance:none}
+.itens{display:flex;flex-wrap:wrap;gap:6px;min-height:100px;align-content:flex-start}
+.itens li{background:var(--petroleo2);padding:10px 16px;font-weight:500;height:46px}
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px}
+.rodape p{max-width:25em;font-size:15px;line-height:1.4}
+.viva-propria .simples,body:not(.viva-propria) .nativo{display:none!important}
+.simples .res-t{margin-top:22px;font-size:20px;max-width:27em}
+.simples ul{margin-top:auto;padding-top:28px;display:grid;gap:6px}
+.simples li{display:flex;justify-content:space-between;gap:20px;background:var(--petroleo2);padding:14px 20px;border-radius:11px;font-weight:600;font-size:20px}
+.simples .acao{align-self:flex-start;margin-top:22px;min-height:58px}
+.f-roda{grid-column:8/13;grid-row:2}.f-roda img{object-position:62% 50%}
+.f-galpao{grid-column:8/11;grid-row:3}.f-galpao img{object-position:84% 50%}
+.aberto{grid-column:11/13;grid-row:3;padding:22px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;font-size:23px;line-height:1.12;letter-spacing:-.03em}
+.aberto span{font-size:16px;font-weight:500;letter-spacing:0;line-height:1.35}
+.faixa{grid-column:1/-1;display:flex;gap:8px;border-radius:0!important}
+.faixa div{flex:1;background:var(--placa);padding:18px 28px}
+.faixa b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em}
+
+/* serviços */
+.sv-l{grid-column:1/9;grid-row:1/3}
+.sv-l li{display:grid;grid-template-columns:minmax(0,1fr) 5em 7.4em;gap:0 20px;align-items:baseline;padding:13px 18px;margin:0 -18px;border-radius:11px;transition:background-color .3s}
+@media (hover:hover){.sv-l li:hover{background:#fff}}
+.sv-l b{font-weight:600;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.03em;line-height:1.2}
+.sv-l small{grid-column:1;font-size:16px;line-height:1.35}
+.sv-l .t{text-align:right}.sv-l .v{text-align:right;font-weight:600;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+.sv-l .cat{font-weight:600;margin:22px 0 6px}
+.sv-l .nota{margin-top:20px;font-size:16px;max-width:36em}
+.sv-f{grid-column:9/13;min-height:380px}
+.sv-a{grid-column:9/13;padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:space-between;align-items:flex-start}
+.sv-a h3{font-weight:600;font-size:clamp(28px,2.6vw,42px);line-height:1.02;letter-spacing:-.045em}
+.sv-a .acao{background:var(--petroleo);color:#fff;--cheio:#17404F;margin-top:14px}
+.semlado .sv-l{grid-column:1/-1}
+
+/* um dia do carro: as chapas descem como degraus */
+.dia-t{grid-column:1/8}
+.dia-f{grid-column:8/13;grid-row:1/3}
+.degraus{grid-column:1/8;display:grid;gap:8px;overflow:visible!important;border-radius:0!important}
+.degraus li{border-radius:var(--raio);background:var(--placa);padding:22px 26px 24px;margin-left:calc(var(--i)*7%);display:grid;grid-template-columns:clamp(112px,11.6vw,184px) 1fr;gap:0 20px;align-items:start}
+.degraus li:last-of-type{background:var(--laranja)}
+.degraus b{font-weight:600;font-size:clamp(34px,3.4vw,54px);line-height:1;letter-spacing:-.06em}
+.degraus h3{font-weight:600;font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.degraus p{line-height:1.42;font-size:17px}
+.semft .dia-t,.semft .degraus{grid-column:1/-1}
+
+/* garantia */
+.gar{grid-column:1/9;padding:clamp(24px,3vw,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px;min-height:min(58svh,520px)}
+.gar strong{font-weight:600;font-size:clamp(150px,24vw,400px);line-height:.74;letter-spacing:-.085em;margin-left:-.04em}
+.gar .g{max-width:21em}.gar .g b{display:block;font-weight:600;font-size:clamp(36px,4.4vw,70px);line-height:1;letter-spacing:-.05em;margin-bottom:16px}
+.gar-f{grid-column:9/13}
+
+.gente{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 40px}
+.gente h2{margin:0!important}
+.gente ul{display:grid;gap:6px}
+.gente li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;background:var(--chapa);border-radius:11px;padding:16px 22px}
+.gente b{font-weight:600;font-size:clamp(22px,2vw,30px);letter-spacing:-.035em}
+.gente span{text-align:right}
+.mais{grid-column:1/-1}
+.perg{grid-column:1/8}
+.onde{grid-column:8/13;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+.onde .rua{font-weight:600;font-size:clamp(38px,3.05vw,56px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance}
+.onde .mapa{display:inline-block;margin-top:14px;padding:10px 0;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/100% 2px no-repeat;transition:background-size .45s cubic-bezier(.22,1,.36,1)} /* taste-skill-ignore: linha de uma cor só ou véu da foto */
+.onde .mapa:hover{background-size:0 2px;background-position:100% calc(100% - 7px)}
+.onde .horas-lista{width:100%}.onde>div:nth-of-type(2){width:100%;margin-top:auto}
+.onde .acao{background:var(--petroleo);color:#fff;--cheio:#17404F}
+#montar .ch{grid-column:1/-1}
+.rodape-site{background:var(--petroleo);color:#fff;margin:0 8px 8px;border-radius:var(--raio);padding:36px 36px 16px}
+.rodape-site .marca{font-weight:700;letter-spacing:-.075em}
+@media (max-width:900px){
+  :root{--pad:18px}
+  .quadro,.pl{gap:6px;padding:0 6px 6px}
+  .quadro{grid-template-columns:1fr 1fr;grid-template-rows:none;padding-top:6px;min-height:0}
+  main nav{padding:8px 8px 8px 16px}.nome{font-size:20px}
+  .km{grid-column:1/-1;grid-row:auto;padding:24px 18px 18px;min-height:0}
+  .km .valor{padding-top:20px}
+  .itens{min-height:154px}.itens li{padding:9px 13px;height:auto}
+  .rodape{flex-direction:column-reverse;align-items:stretch;gap:12px}
+  .f-roda{grid-column:1;grid-row:auto;height:190px;min-height:0}
+  .aberto{grid-column:2;grid-row:auto;padding:16px;font-size:20px}
+  .f-galpao{display:none}
+  .faixa{display:grid;grid-template-columns:1fr 1fr;gap:6px}.faixa div{padding:14px 16px}
+  .pl>*{grid-column:1/-1!important;grid-row:auto!important}
+  .ch{padding:28px 18px}
+  .sv-l li{grid-template-columns:minmax(0,1fr) auto;padding:12px 0;margin:0}.sv-l .t{display:none}
+  .sv-f{min-height:62vw}
+  .degraus li{margin-left:calc(var(--i)*3%);grid-template-columns:1fr;gap:8px;padding:20px 18px}
+  .dia-f{min-height:70vw}
+  .gar{flex-direction:column;align-items:flex-start;min-height:0;padding:36px 18px 28px}.gar strong{font-size:56vw}.gar-f{min-height:56vw}
+  .gente{grid-template-columns:1fr}.gente li{display:block;padding:14px 18px}.gente span{display:block;text-align:left}
+  .onde{padding:28px 18px}
+  .rodape-site{margin:0 6px 6px;padding:28px 18px 12px}
+}
+@media (prefers-reduced-motion:reduce){.quadro *,.pl *{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../botoes.css">
+</head>
+<body class="oficina">
+<main>
+<div class="quadro">
+  <nav aria-label="Principal"><a class="nome" href="#" data-texto="negocio.nome"></a><div class="links"><a href="#servicos" data-menu="servicos" data-rotulo="catalogo">Serviços</a><a href="#dia" data-menu="dia">Como funciona</a><a href="#garantia" data-menu="garantia">Garantia</a><a href="#onde">Onde fica</a></div><a class="acao" data-ic="zap" data-wa="wa.principal" target="_blank" rel="noopener">Chamar no WhatsApp</a></nav>
+  <section class="km">
+    <h1 id="h1"></h1>
+    <div class="nativo" data-viva-nativo="revisao">
+      <p class="valor"><output id="v" for="r"></output> <small id="un"></small></p>
+      <input type="range" id="r" aria-label="Quilometragem do carro">
+      <ul class="itens" id="it" aria-live="polite"></ul>
+      <div class="rodape"><p data-texto="extra.revisao.nota"></p><a class="acao" data-ic="chave" id="ir" target="_blank" rel="noopener">Pedir orçamento</a></div>
+    </div>
+    <div class="simples">
+      <p class="res-t" data-texto="negocio.resumo"></p>
+      <ul data-lista="destaques"><template><li><span data-texto=".nome"></span><span class="num" data-preco-curto=".preco"></span></li></template></ul>
+      <a class="acao" data-ic="zap" data-wa="wa.principal" data-rotulo="acao" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </section>
+  <div class="f-roda ft"><img data-foto="fotos.capa" width="1400" height="933"></div>
+  <div class="f-galpao ft"><img data-foto="fotos.ambiente" width="1600" height="1067"></div>
+  <div class="aberto lar"><p data-hora-status></p><span id="end"></span></div>
+  <div class="faixa" data-se="extra.faixa" data-lista="extra.faixa"><template><div><b data-texto=".titulo"></b><span data-texto=".texto"></span></div></template></div>
+</div>
+
+<section class="pl" id="montar" data-viva-secao><div class="ch" data-viva></div></section>
+
+<section class="pl" id="servicos" data-se="catalogo">
+  <div class="ch sv-l"><h2 data-rotulo="catalogo">Serviços</h2><div id="lista"></div></div>
+  <div class="sv-f ft"><img data-foto="fotos.detalhe" loading="lazy" width="1300" height="1600"></div>
+  <div class="sv-a lar" data-se="extra.audio"><div><h3 data-texto="extra.audio.titulo"></h3><p data-texto="extra.audio.texto" style="margin-top:12px"></p></div><a class="acao" data-ic="zap" data-wa="wa.principal" target="_blank" rel="noopener">Mandar áudio</a></div>
+</section>
+
+<section class="pl" id="dia" data-se="extra.passos">
+  <div class="ch dia-t"><h2 style="margin:0" data-t="textos.passosTitulo">Como funciona</h2></div>
+  <div class="dia-f ft"><img data-foto="fotos.extra1" loading="lazy" width="1300" height="1600"></div>
+  <ol class="degraus" id="degraus" data-sobe></ol>
+</section>
+
+<section class="pl" id="garantia" data-se="extra.garantia">
+  <div class="gar pet"><h2 class="oculto">Garantia</h2><strong class="num" data-texto="extra.garantia.numero"></strong><p class="g"><b data-texto="extra.garantia.unidade"></b><span data-texto="extra.garantia.texto"></span></p></div>
+  <div class="gar-f ft"><img data-foto="fotos.extra2" loading="lazy" width="1200" height="1200"></div>
+</section>
+
+<section class="pl" id="equipe" data-se="equipe"><div class="ch gente"><h2 data-rotulo="equipe">Equipe</h2><ul id="gente"></ul></div></section>
+
+<section class="pl" id="mais"><div class="ch mais"><div class="resto" data-resto="pacotes planos area historia artigos links"></div></div></section>
+
+<div class="pl">
+  <section class="ch perg" id="perguntas"><h2 data-t="textos.faqTitulo">Perguntas</h2><div class="faq" data-faq></div></section>
+  <section class="onde lar" id="onde"><div><h2 class="oculto">Onde fica</h2><p class="rua" id="rua"></p><a class="mapa" data-mapa>Abrir no mapa</a></div><div data-horas></div><p data-se="negocio.pagamento" data-com-preco data-texto="negocio.pagamento"></p><a class="acao" data-ic="zap" data-wa="wa.principal" data-rotulo="acao" target="_blank" rel="noopener">Falar no WhatsApp</a></section>
+</div>
+</main>
+<footer class="rodape-site">
+  <div class="contatos"><a data-tel data-texto="negocio.telefone"></a><a data-mail></a><a data-se="negocio.instagram" data-attr="href:negocio.linkInstagram">Instagram</a><a href="#servicos" data-menu="servicos" data-rotulo="catalogo">Serviços</a><a href="#dia" data-menu="dia">Como funciona</a><a href="#garantia" data-menu="garantia">Garantia</a><a href="#perguntas" data-menu="perguntas">Perguntas</a></div>
+  <p data-se="negocio.registro" data-texto="negocio.registro" style="margin-top:14px"></p>
+  <p data-se="privacidade" data-texto="privacidade"></p>
+  <p class="marca" aria-hidden="true" data-texto="negocio.apelido"></p>
+  <details class="creditos"><summary>Exemplo fictício. Créditos das fotos</summary><p data-creditos></p></details>
+</footer>
+<script src="../motor.js"></script>
+<script src="../comum.js"></script>
+<script src="../viva.js"></script>
+<script src="../nicho.js"></script>
+<script src="../botoes.js"></script>
+<script>
+(function () {
+  const { S, M, X, F, $, el, some } = N;
+  N.titulo($('h1'));
+  document.querySelectorAll('[data-hora-status]').forEach((e) => { e.textContent = N.status(); });
+  $('rua').textContent = $('end').textContent = N.local || S.negocio.nome;
+
+  /* revisão: o que vence em cada marca da régua */
+  const V = X.revisao;
+  if (N.nativo && V) {
+    const r = $('r'), f = (n) => n.toLocaleString('pt-BR'); r.min = V.min; r.max = V.max; r.step = V.passo; r.value = V.inicio || V.min; $('un').textContent = V.unidade || 'km';
+    const ver = () => {
+      const km = +r.value, k = km / V.passo, l = V.itens.filter((x) => k % x[1] === 0).map((x) => x[0]);
+      $('v').textContent = f(km); r.style.setProperty('--p', (km - V.min) / (V.max - V.min) * 100 + '%'); r.setAttribute('aria-valuetext', f(km) + ' ' + (V.unidade || 'km'));
+      $('it').replaceChildren(...l.map((t) => el('li', '', t)));
+      $('ir').href = M.wa(`${(S.wa && (S.wa.revisao || S.wa.principal)) || 'Olá'}. Meu carro está com ${f(km)} km: ${l.join(', ').toLowerCase()}.`);
+    };
+    r.oninput = ver; ver();
+  }
+  if (!N.cheio(X.faixa)) some(document.querySelector('.faixa'));
+
+  /* serviços */
+  const cats = S.catalogo || [];
+  cats.forEach((c) => {
+    if (cats.length > 1) $('lista').append(el('h3', 'cat', c.categoria));
+    const u = el('ul'); (c.itens || []).forEach((x) => { const l = el('li'); l.append(el('b', '', x.nome), el('span', 't num', N.dur(x.duracao)), el('span', 'v num', N.real(x.preco))); if (x.desc) l.append(el('small', '', x.desc)); u.append(l); });
+    $('lista').append(u); if (c.nota) $('lista').append(el('p', 'nota', c.nota));
+  });
+  document.querySelectorAll('.pl .ft').forEach((f) => { if (f.firstElementChild.hidden) { some(f); f.parentElement.classList.add('semft'); } });
+  if (document.querySelector('.sv-f').hidden && document.querySelector('.sv-a').hidden) $('servicos').classList.add('semlado');
+  if (document.querySelector('.sv-a').hidden) document.querySelector('.sv-f').style.gridRow = '1/3';
+
+  /* um dia na oficina */
+  (X.passos || []).forEach((p, i) => { const l = el('li'), d = el('div'); l.style.setProperty('--i', i); d.append(el('h3', '', p.titulo), el('p', '', p.texto)); l.append(el('b', 'num', p.hora || ''), d); $('degraus').append(l); });
+  (S.equipe || []).filter((p) => p.nome).forEach((p) => { const l = el('li'); l.append(el('b', '', p.nome), el('span', '', [p.papel, p.registro].filter(Boolean).join(', '))); $('gente').append(l); });
+})();
+</script>
+</body>
+</html>

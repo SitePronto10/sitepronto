@@ -451,6 +451,8 @@ p{text-wrap:pretty}
 @media (max-width:600px){body{padding-bottom:76px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../btn.css">
+<style>:root{--btn-raio:99px}@media (max-width:480px){.btn{white-space:nowrap;padding-inline:20px}}</style>
 </head>
 <body>
 <header class="topo">
@@ -651,5 +653,6 @@ p{text-wrap:pretty}
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){fixo.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(abre);
 })();
 </script>
+<script src="../btn.js"></script>
 </body>
 </html>

@@ -267,6 +267,8 @@ p{text-wrap:pretty}
 .creditos p{max-width:75ch;margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../btn.css">
+<style>:root{--btn-raio:99px}</style>
 </head>
 <body>
 <main>
@@ -467,5 +469,6 @@ p{text-wrap:pretty}
   if(fotos.length>1)setInterval(function(){if(document.hidden)return;fotos[i].classList.remove('on');i=(i+1)%fotos.length;fotos[i].classList.add('on')},5500);
 })();
 </script>
+<script src="../btn.js"></script>
 </body>
 </html>

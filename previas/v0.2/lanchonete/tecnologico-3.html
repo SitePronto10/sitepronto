@@ -360,6 +360,9 @@ p{text-wrap:pretty}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../btn.css">
+<style>:root{--btn-raio:14px}
+.setas button,.pedir{border-radius:var(--btn-raio)}.setas button:active,.pedir:active{transform:scale(.96)}</style>
 </head>
 <body>
 <main>
@@ -602,5 +605,6 @@ p{text-wrap:pretty}
   $('vai').addEventListener('click',function(){passo(1)});
 })();
 </script>
+<script src="../btn.js"></script>
 </body>
 </html>

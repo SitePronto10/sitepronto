@@ -7,4 +7,4 @@ Modelos de sites (lanchonete, barbearia, escritório etc.) para vender a pequeno
 - Proposta (4–6 variantes + prints) antes de código; o dono escolhe pela AskUserQuestion.
 - Telefones de exemplo sempre com DDD 00. Nunca inventar avaliações, clientes ou números.
 - No PC fica só regra, contexto e código. Arquivos brutos vão para o GitHub e saem do disco.
-- Todo modelo v0.2+ é modificável por bloco de configuração (`window.SITE` + `previas/v0.2/motor.js`): siga `docs/config-modelos.md`. Grupos: lanchonete, barbearia, escritório, pet shop (um modelo serve para todo o grupo).
+- Todo modelo v0.2+ é modificável por bloco de configuração (`window.SITE` + `previas/v0.2/motor.js`): siga `docs/config-modelos.md`. Grupos: lanchonete, barbearia, escritório, pet shop, clínica, salão, academia, oficina, imobiliária (um modelo serve para todo o grupo).

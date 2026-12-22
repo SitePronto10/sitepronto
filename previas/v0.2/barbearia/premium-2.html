@@ -367,6 +367,8 @@ main{padding-bottom:clamp(80px,8vw,120px)}
   }
 }
 </style>
+<link rel="stylesheet" href="../btn.css">
+<style>:root{--btn-raio:99px;--btn-vao:0px}</style>
 </head>
 <body>
 <main>
@@ -720,5 +722,6 @@ main{padding-bottom:clamp(80px,8vw,120px)}
   else{var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;[].forEach.call(e.target.children,function(c,i){c.style.transitionDelay=(i*80)+'ms'});e.target.classList.add('visto');ob.unobserve(e.target)})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){ob.observe(e)})}
 })();
 </script>
+<script src="../btn.js"></script>
 </body>
 </html>

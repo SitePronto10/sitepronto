@@ -77,7 +77,7 @@ py ~/.claude/skills/replica-design/contrast.py tokens.json   # WCAG
   - Uma grade e margens de 16 a 32 px.
   - Entre seções, de 120 a 220 px no desktop, mais do que qualquer espaço interno.
   - Alinhado à esquerda, com no máximo um momento centralizado.
-- **Botões:** cor chapada, ou quadrados ou totalmente redondos (decidir uma vez). Um primário por tela; o secundário vira link. Navegação: nome do negócio, 3 a 5 links e uma ação.
+- **Botões:** cor chapada e canto arredondado (nunca quadrado: parece feito por IA e agressivo), com a mesma curva na página toda e resposta ao cursor e ao toque. Use `botoes.css` ou `btn.css`. Um primário por tela; o secundário vira link. Navegação: nome do negócio, 3 a 5 links e uma ação.
 - **Ícones:** um conjunto só, em SVG. Preferir **Phosphor** ou Tabler (o Lucide é o padrão do shadcn e lembra IA), com um tamanho e um traço, na cor do texto. Ícone só onde ajuda a encontrar algo.
 - **Imagens**, nesta ordem de preferência:
   1. do cliente;
