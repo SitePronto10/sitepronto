@@ -134,12 +134,18 @@
     var f=document.createElement('iframe');f.title='Modelo '+noVisor.nome;
     f.src=BASE+noVisor.arq+'.html'+(com.value?'?exemplo='+com.value:'');
     area.className='v-area'+(grande()&&modo==='cel'?' cel-modo':'');area.replaceChildren(f);
+    // enquanto o site carrega, fica a imagem dele (só no exemplo original: com outro negócio o conteúdo é diferente)
+    if(!com.value){var capa=el('img','capa');capa.alt='';capa.src=IMG+noVisor.img+(grande()&&modo==='pc'?'-d':'-m')+'.webp'+V;area.appendChild(capa)}
+    area.appendChild(el('p','abrindo','Abrindo o site…'));
     void area.offsetWidth;area.classList.add('vai');
-    // aparece assim que o texto está pronto, sem esperar todas as fotos
-    var pronto=false;function liga(){if(pronto||!f.isConnected)return;pronto=true;clearInterval(olho);area.classList.add('ok');prepara(f)}
+    // aparece quando o texto e as fotos do topo estão prontos; as fotos têm no máximo 2,5 s
+    var pronto=false,desde=0;function liga(){if(pronto||!f.isConnected)return;pronto=true;clearInterval(olho);area.classList.add('ok');prepara(f)}
     var olho=setInterval(function(){
       if(!f.isConnected){clearInterval(olho);return}
-      try{var d=f.contentDocument;if(d&&d.location.href!=='about:blank'&&d.readyState!=='loading')liga()}catch(e){}},100);
+      try{var d=f.contentDocument;if(!d||d.location.href==='about:blank'||d.readyState==='loading')return;
+        desde=desde||performance.now();
+        var falta=[].some.call(d.images,function(i){var r=i.getBoundingClientRect();return !i.complete&&r.width&&r.top<f.clientHeight&&r.bottom>0});
+        if(!falta||performance.now()-desde>2500)liga()}catch(e){}},100);
     f.addEventListener('load',function(){liga();externos(f)})}
   com.onchange=carregaSite;
   document.querySelectorAll('.v-modo button').forEach(function(b){b.onclick=function(){modo=b.dataset.modo;
