@@ -32,10 +32,10 @@ window.SITE_EXEMPLO = {
   links: [],
   privacidade: "Os dados enviados servem só para responder ao seu contato e não são compartilhados.",
   fotos: {
-    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Nealon_pp131-132_%283301343384%29.jpg/960px-Nealon_pp131-132_%283301343384%29.jpg", alt: "Livro de contas antigo aberto", legenda: "Foto ilustrativa", credito: "“Nealon pp131-132”, Deseronto Archives, sem restrições conhecidas" },
-    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Mechanical-calculator-Brunsviga-15-01.jpg/960px-Mechanical-calculator-Brunsviga-15-01.jpg", alt: "Calculadora mecânica de manivela", legenda: "Foto ilustrativa", credito: "“Mechanical calculator Brunsviga 15”, CEphoto, Uwe Aranas, CC BY-SA 3.0" },
-    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/2019-08-04_Mechanical_calculator_1.jpg/960px-2019-08-04_Mechanical_calculator_1.jpg", alt: "Calculadora de escritório antiga", legenda: "Foto ilustrativa", credito: "“2019-08-04 Mechanical calculator 1”, Maksym Kozlenko, CC BY-SA 4.0" },
-    extra1: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Backlit_carbon_paper.jpg/960px-Backlit_carbon_paper.jpg", alt: "Papel-carbono contra a luz", legenda: "Foto ilustrativa", credito: "“Backlit carbon paper”, Brent Gilliard, CC BY-SA 2.0" }
+    capa: { src: "../fotos/nealon-pp131-132-3301343384-2c4f.webp", alt: "Livro de contas antigo aberto", legenda: "Foto ilustrativa", credito: "“Nealon pp131-132”, Deseronto Archives, sem restrições conhecidas" },
+    detalhe: { src: "../fotos/mechanical-calculator-brunsviga-15-01-a1aa.webp", alt: "Calculadora mecânica de manivela", legenda: "Foto ilustrativa", credito: "“Mechanical calculator Brunsviga 15”, CEphoto, Uwe Aranas, CC BY-SA 3.0" },
+    ambiente: { src: "../fotos/2019-08-04-mechanical-calculator-1-2c50.webp", alt: "Calculadora de escritório antiga", legenda: "Foto ilustrativa", credito: "“2019-08-04 Mechanical calculator 1”, Maksym Kozlenko, CC BY-SA 4.0" },
+    extra1: { src: "../fotos/backlit-carbon-paper-bab6.webp", alt: "Papel-carbono contra a luz", legenda: "Foto ilustrativa", credito: "“Backlit carbon paper”, Brent Gilliard, CC BY-SA 2.0" }
   },
   galeria: ["capa", "detalhe", "ambiente", "extra1"],
   textos: {}, extra: {},

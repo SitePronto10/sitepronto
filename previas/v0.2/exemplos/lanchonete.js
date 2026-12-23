@@ -40,10 +40,10 @@ window.SITE_EXEMPLO = {
   artigos: [],
   links: [ { rotulo: "iFood", url: "#" } ],
   fotos: {
-    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Smash_burger_-_Cambridge%2C_MA.jpg/960px-Smash_burger_-_Cambridge%2C_MA.jpg", alt: "Hambúrguer com queijo derretido, visto de cima", legenda: "Foto ilustrativa", credito: "“Smash burger - Cambridge, MA”, Daderot, CC0" },
-    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/French_fries_box.jpg/960px-French_fries_box.jpg", alt: "Batata frita em close", legenda: "Foto ilustrativa", credito: "“French fries box”, Benreis, CC BY-SA 4.0" },
-    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Fresh_burger_buns_%286211726607%29.jpg/960px-Fresh_burger_buns_%286211726607%29.jpg", alt: "Pães de hambúrguer num prato", legenda: "Foto ilustrativa", credito: "“Fresh burger buns”, jeffreyw, CC BY 2.0" },
-    extra1: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Chocolate_Milkshake_%28Rudford%27s_Restaurant%29.jpg/960px-Chocolate_Milkshake_%28Rudford%27s_Restaurant%29.jpg", alt: "Milk-shake de chocolate", legenda: "Foto ilustrativa", credito: "“Chocolate Milkshake (Rudford's Restaurant)”, Visitor7, CC BY-SA 3.0" }
+    capa: { src: "../fotos/smash-burger-cambridge-ma-2daa.webp", alt: "Hambúrguer com queijo derretido, visto de cima", legenda: "Foto ilustrativa", credito: "“Smash burger - Cambridge, MA”, Daderot, CC0" },
+    detalhe: { src: "../fotos/french-fries-box-bc26.webp", alt: "Batata frita em close", legenda: "Foto ilustrativa", credito: "“French fries box”, Benreis, CC BY-SA 4.0" },
+    ambiente: { src: "../fotos/fresh-burger-buns-6211726607-5866.webp", alt: "Pães de hambúrguer num prato", legenda: "Foto ilustrativa", credito: "“Fresh burger buns”, jeffreyw, CC BY 2.0" },
+    extra1: { src: "../fotos/chocolate-milkshake-rudford-s-restaurant-cacd.webp", alt: "Milk-shake de chocolate", legenda: "Foto ilustrativa", credito: "“Chocolate Milkshake (Rudford's Restaurant)”, Visitor7, CC BY-SA 3.0" }
   },
   galeria: ["capa", "detalhe", "ambiente", "extra1"],
   textos: {}, extra: {},

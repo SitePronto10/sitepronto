@@ -35,10 +35,10 @@ window.SITE_EXEMPLO = {
   links: [],
   privacidade: "Os dados enviados servem só para responder ao seu contato e não são compartilhados.",
   fotos: {
-    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Hampshire_County_Law_Books.jpg/960px-Hampshire_County_Law_Books.jpg", alt: "Lombadas de livros de registro antigos", legenda: "Foto ilustrativa", credito: "“Hampshire County Law Books”, Whoisjohngalt, CC BY-SA 4.0" },
-    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Remington_typewriter_1907_%2802%29.jpg/960px-Remington_typewriter_1907_%2802%29.jpg", alt: "Máquina de escrever antiga", legenda: "Foto ilustrativa", credito: "“Remington typewriter 1907 (02)”, Gianni Careddu, CC BY-SA 4.0" },
-    ambiente: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Copyright_Card_Catalog_Files.jpg/960px-Copyright_Card_Catalog_Files.jpg", alt: "Sala de arquivo com fichários de madeira", legenda: "Foto ilustrativa", credito: "“Copyright Card Catalog Files”, Michael Holley, domínio público" },
-    extra1: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Card_catalogue_drawers.jpg/1920px-Card_catalogue_drawers.jpg", alt: "Gavetas de fichário", legenda: "Foto ilustrativa", credito: "“Card catalogue drawers”, Carolina Prysyazhnyuk, CC BY-SA 2.0" }
+    capa: { src: "../fotos/hampshire-county-law-books-805a.webp", alt: "Lombadas de livros de registro antigos", legenda: "Foto ilustrativa", credito: "“Hampshire County Law Books”, Whoisjohngalt, CC BY-SA 4.0" },
+    detalhe: { src: "../fotos/remington-typewriter-1907-02-da4c.webp", alt: "Máquina de escrever antiga", legenda: "Foto ilustrativa", credito: "“Remington typewriter 1907 (02)”, Gianni Careddu, CC BY-SA 4.0" },
+    ambiente: { src: "../fotos/copyright-card-catalog-files-c27a.webp", alt: "Sala de arquivo com fichários de madeira", legenda: "Foto ilustrativa", credito: "“Copyright Card Catalog Files”, Michael Holley, domínio público" },
+    extra1: { src: "../fotos/card-catalogue-drawers-d1cd.webp", alt: "Gavetas de fichário", legenda: "Foto ilustrativa", credito: "“Card catalogue drawers”, Carolina Prysyazhnyuk, CC BY-SA 2.0" }
   },
   galeria: ["capa", "ambiente", "detalhe", "extra1"],
   textos: {}, extra: {},

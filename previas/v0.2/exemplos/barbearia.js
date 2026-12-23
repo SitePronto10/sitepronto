@@ -37,10 +37,10 @@ window.SITE_EXEMPLO = {
   artigos: [],
   links: [],
   fotos: {
-    capa: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Old_barbershop_in_West_Texas_IMG_4596.JPG/1920px-Old_barbershop_in_West_Texas_IMG_4596.JPG", alt: "Cadeiras de barbeiro antigas num salão", legenda: "Foto ilustrativa", credito: "“Old barbershop in West Texas”, Billy Hathorn, CC BY-SA 3.0" },
-    detalhe: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Straight_Razor_cropped.jpg/1920px-Straight_Razor_cropped.jpg", alt: "Navalha aberta", legenda: "Foto ilustrativa", credito: "“Straight Razor cropped”, Horst.Burkhardt, CC BY-SA 3.0" },
-    ambiente: { src: "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYyNjktaW1hZ2UuanBn.jpg", alt: "Interior de barbearia antiga", legenda: "Foto ilustrativa", credito: "“Barber shop interior, Shawnee Town”, Carol M. Highsmith, CC0" },
-    extra1: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Shaving_with_a_Wacker_straight_razor.jpg/1920px-Shaving_with_a_Wacker_straight_razor.jpg", alt: "Barba feita com navalha", legenda: "Foto ilustrativa", credito: "“Shaving with a Wacker straight razor”, Frank Schulenburg, CC0" }
+    capa: { src: "../fotos/old-barbershop-in-west-texas-img-4596-62e5.webp", alt: "Cadeiras de barbeiro antigas num salão", legenda: "Foto ilustrativa", credito: "“Old barbershop in West Texas”, Billy Hathorn, CC BY-SA 3.0" },
+    detalhe: { src: "../fotos/straight-razor-cropped-541e.webp", alt: "Navalha aberta", legenda: "Foto ilustrativa", credito: "“Straight Razor cropped”, Horst.Burkhardt, CC BY-SA 3.0" },
+    ambiente: { src: "../fotos/chjpdmf0zs9sci9pbwfnzxmvd2vic2l0zs8ymdiy-1578.webp", alt: "Interior de barbearia antiga", legenda: "Foto ilustrativa", credito: "“Barber shop interior, Shawnee Town”, Carol M. Highsmith, CC0" },
+    extra1: { src: "../fotos/shaving-with-a-wacker-straight-razor-684f.webp", alt: "Barba feita com navalha", legenda: "Foto ilustrativa", credito: "“Shaving with a Wacker straight razor”, Frank Schulenburg, CC0" }
   },
   galeria: ["capa", "ambiente", "detalhe", "extra1"],
   textos: {}, extra: {},
